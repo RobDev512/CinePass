@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panel de administración de CinePass: catálogo, funciones, salas y reservaciones.">
+    <title>Panel de administración | CinePass</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/identidad-cinepass.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="js/version.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="img/logo-cinepass.svg">
+</head>
+
+<body class="pagina-base pagina-admin">
+    <!-- Encabezado compartido entre las páginas -->
+    <header class="cp-site-header">
+        <div class="cp-site-header-inner">
+            <div class="cp-site-brand-group">
+                <a class="cp-site-brand" href="index.html" aria-label="CinePass: ir al inicio">
+                    <img src="img/logo-cinepass.svg" alt="" width="40" height="40">
+                    <span>Cine<span class="cp-site-brand-pass">Pass</span></span>
+                </a>
+                <span class="cp-site-version" data-version-corta>v0.2.0</span>
+            </div>
+            <nav class="cp-site-nav" aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="cartelera.html">Cartelera</a>
+                <a href="mis-boletos.html">Mis boletos</a>
+                <a href="admin.html" class="activo" aria-current="page">Administración</a>
+                <span class="cp-site-avatar" role="img" aria-label="Perfil de usuario próximamente"
+                    title="Perfil de usuario: próximamente">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 21c.3-4.4 3.5-7 8-7s7.7 2.6 8 7" />
+                    </svg>
+                </span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="admin-contenedor">
+        <!-- 1. Encabezado del panel -->
+        <section class="admin-cabecera">
+            <span class="admin-cabecera-icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
+                </svg>
+            </span>
+            <div>
+                <h1>Panel de administración</h1>
+                <p>Gestiona el catálogo, funciones, salas y reservaciones de CinePass.</p>
+            </div>
+        </section>
+
+        <!-- 2. Tarjetas de estadísticas (valores de ejemplo) -->
+        <section class="admin-estadisticas" aria-label="Resumen general">
+            <article class="admin-stat admin-stat-peliculas">
+                <span class="admin-stat-icono" aria-hidden="true">🎬</span>
+                <div>
+                    <h2>Películas</h2>
+                    <p class="admin-stat-valor">4</p>
+                    <p class="admin-stat-cambio">↑ +1 este mes</p>
+                </div>
+            </article>
+            <article class="admin-stat admin-stat-funciones">
+                <span class="admin-stat-icono" aria-hidden="true">🎟️</span>
+                <div>
+                    <h2>Funciones</h2>
+                    <p class="admin-stat-valor">12</p>
+                    <p class="admin-stat-cambio">↑ +4 esta semana</p>
+                </div>
+            </article>
+            <article class="admin-stat admin-stat-reservaciones">
+                <span class="admin-stat-icono" aria-hidden="true">👥</span>
+                <div>
+                    <h2>Reservaciones</h2>
+                    <p class="admin-stat-valor">286</p>
+                    <p class="admin-stat-cambio">↑ +18% vs. mes anterior</p>
+                </div>
+            </article>
+            <article class="admin-stat admin-stat-ingresos">
+                <span class="admin-stat-icono" aria-hidden="true">💰</span>
+                <div>
+                    <h2>Ingresos</h2>
+                    <p class="admin-stat-valor">$42,980</p>
+                    <p class="admin-stat-cambio">↑ +26% vs. mes anterior</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- 3. Contenido principal: columna izquierda (pestañas + tabla) y derecha (formulario + reservaciones) -->
+        <div class="admin-layout">
+            <div class="admin-columna-principal">
+                <!-- Pestañas de módulos (sin lógica todavía) -->
+                <nav class="admin-pestanas" aria-label="Módulos del panel">
+                    <a href="#" class="admin-pestana activa" aria-current="page">🎬 Películas</a>
+                    <a href="#" class="admin-pestana">🎟️ Funciones</a>
+                    <a href="#" class="admin-pestana">💺 Salas</a>
+                    <a href="#" class="admin-pestana">📅 Reservaciones</a>
+                </nav>
+
+                <!-- Tabla de películas -->
+                <section class="admin-panel" aria-labelledby="titulo-peliculas">
+                    <div class="admin-panel-cabecera">
+                        <div>
+                            <h2 id="titulo-peliculas">Películas</h2>
+                            <p>Administra el catálogo de películas del cine.</p>
+                        </div>
+                        <div class="admin-busqueda">
+                            <label for="buscar-admin" class="visualmente-oculto">Buscar película</label>
+                            <input type="search" id="buscar-admin" placeholder="🔍 Buscar película..." autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="admin-tabla-scroll">
+                        <table class="admin-tabla">
+                            <thead>
+                                <tr>
+                                    <th scope="col" colspan="2">Título ⇅</th>
+                                    <th scope="col">Género ⇅</th>
+                                    <th scope="col">Duración ⇅</th>
+                                    <th scope="col">Estado ⇅</th>
+                                    <th scope="col"><span class="visualmente-oculto">Acciones</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="admin-tabla-poster"><img src="img/poster-sombras-noche.svg" alt="" width="64" height="40"></td>
+                                    <td class="admin-tabla-titulo">Sombras de la Noche</td>
+                                    <td>Misterio / Suspenso</td>
+                                    <td>105 min</td>
+                                    <td><span class="admin-estado admin-estado-cartelera">En cartelera</span></td>
+                                    <td>
+                                        <div class="admin-acciones">
+                                        <button type="button" class="admin-boton admin-boton-editar">✎ Editar</button>
+                                        <button type="button" class="admin-boton admin-boton-eliminar">🗑 Eliminar</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="admin-tabla-poster"><img src="img/poster-orbita-9.svg" alt="" width="64" height="40"></td>
+                                    <td class="admin-tabla-titulo">Órbita 9</td>
+                                    <td>Ciencia ficción</td>
+                                    <td>120 min</td>
+                                    <td><span class="admin-estado admin-estado-cartelera">En cartelera</span></td>
+                                    <td>
+                                        <div class="admin-acciones">
+                                        <button type="button" class="admin-boton admin-boton-editar">✎ Editar</button>
+                                        <button type="button" class="admin-boton admin-boton-eliminar">🗑 Eliminar</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="admin-tabla-poster"><img src="img/poster-aventura-pixel.svg" alt="" width="64" height="40"></td>
+                                    <td class="admin-tabla-titulo">Aventura Pixel</td>
+                                    <td>Animación</td>
+                                    <td>95 min</td>
+                                    <td><span class="admin-estado admin-estado-cartelera">En cartelera</span></td>
+                                    <td>
+                                        <div class="admin-acciones">
+                                        <button type="button" class="admin-boton admin-boton-editar">✎ Editar</button>
+                                        <button type="button" class="admin-boton admin-boton-eliminar">🗑 Eliminar</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="admin-tabla-poster"><img src="img/poster-sombras-del-faro.svg" alt="" width="64" height="40"></td>
+                                    <td class="admin-tabla-titulo">El Último Faro</td>
+                                    <td>Drama</td>
+                                    <td>118 min</td>
+                                    <td><span class="admin-estado admin-estado-proximamente">Próximamente</span></td>
+                                    <td>
+                                        <div class="admin-acciones">
+                                        <button type="button" class="admin-boton admin-boton-editar">✎ Editar</button>
+                                        <button type="button" class="admin-boton admin-boton-eliminar">🗑 Eliminar</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="admin-panel-pie">
+                        <p>Mostrando 1 – 4 de 4 películas</p>
+                        <nav class="admin-paginacion" aria-label="Paginación de películas">
+                            <button type="button" aria-label="Página anterior">‹</button>
+                            <button type="button" class="activa" aria-current="page">1</button>
+                            <button type="button" aria-label="Página siguiente">›</button>
+                        </nav>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="admin-columna-lateral">
+                <!-- Formulario: agregar película (sin envío real todavía) -->
+                <section class="admin-panel" aria-labelledby="titulo-agregar">
+                    <h2 id="titulo-agregar">Agregar película</h2>
+                    <form class="admin-formulario" action="#" method="post">
+                        <div class="admin-campo admin-campo-completo">
+                            <label for="pelicula-titulo">Título <span class="requerido">*</span></label>
+                            <input type="text" id="pelicula-titulo" name="titulo" placeholder="Ej. Nueva película" required>
+                        </div>
+                        <div class="admin-campo">
+                            <label for="pelicula-genero">Género <span class="requerido">*</span></label>
+                            <select id="pelicula-genero" name="genero" required>
+                                <option value="">Selecciona un género</option>
+                                <option>Acción</option>
+                                <option>Animación</option>
+                                <option>Aventura</option>
+                                <option>Ciencia ficción</option>
+                                <option>Drama</option>
+                                <option>Misterio</option>
+                            </select>
+                        </div>
+                        <div class="admin-campo">
+                            <label for="pelicula-duracion">Duración (min) <span class="requerido">*</span></label>
+                            <input type="number" id="pelicula-duracion" name="duracion" min="1" placeholder="Ej. 120" required>
+                        </div>
+                        <div class="admin-campo">
+                            <label for="pelicula-clasificacion">Clasificación <span class="requerido">*</span></label>
+                            <select id="pelicula-clasificacion" name="clasificacion" required>
+                                <option value="">Selecciona clasificación</option>
+                                <option>AA</option>
+                                <option>A</option>
+                                <option>B</option>
+                                <option>B15</option>
+                                <option>C</option>
+                                <option>D</option>
+                            </select>
+                        </div>
+                        <div class="admin-campo">
+                            <label for="pelicula-estreno">Estreno <span class="requerido">*</span></label>
+                            <input type="date" id="pelicula-estreno" name="estreno" required>
+                        </div>
+                        <button type="submit" class="admin-boton-guardar admin-campo-completo">Guardar</button>
+                    </form>
+                </section>
+
+                <!-- Reservaciones recientes (datos de ejemplo) -->
+                <section class="admin-panel" aria-labelledby="titulo-recientes">
+                    <div class="admin-recientes-cabecera">
+                        <h2 id="titulo-recientes">🕒 Reservaciones recientes</h2>
+                        <a href="#" class="admin-ver-todas">Ver todas →</a>
+                    </div>
+                    <ul class="admin-recientes">
+                        <li>
+                            <span class="admin-reciente-folio">🎟 #R-4829</span>
+                            <span>Sombras de la Noche</span>
+                            <span>Hoy, 5:10 p. m.</span>
+                            <span class="admin-reciente-boletos">3 boletos</span>
+                        </li>
+                        <li>
+                            <span class="admin-reciente-folio">🎟 #R-4828</span>
+                            <span>Órbita 9</span>
+                            <span>Hoy, 7:30 p. m.</span>
+                            <span class="admin-reciente-boletos">2 boletos</span>
+                        </li>
+                        <li>
+                            <span class="admin-reciente-folio">🎟 #R-4827</span>
+                            <span>Aventura Pixel</span>
+                            <span>Mañana, 4:00 p. m.</span>
+                            <span class="admin-reciente-boletos">4 boletos</span>
+                        </li>
+                        <li>
+                            <span class="admin-reciente-folio">🎟 #R-4826</span>
+                            <span>El Último Faro</span>
+                            <span>Mañana, 9:45 p. m.</span>
+                            <span class="admin-reciente-boletos">2 boletos</span>
+                        </li>
+                    </ul>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="cp-site-footer">
+        <div class="cp-site-footer-inner">
+            <p><strong>CinePass</strong> · <span data-version>v0.2.0 · Primera proyección</span> · Panel de administración</p>
+            <nav class="cp-site-footer-links" aria-label="Enlaces del proyecto">
+                <a href="roadmap.html">Roadmap</a>
+                <a href="demo.html">Video conceptual</a>
+                <a href="index.html">Volver al inicio ↑</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+
+</html>
