@@ -1,10 +1,10 @@
 # CinePass 🎬
 
-**Versión actual: v0.5.0 — Elige tu función** · Prototipo público.
+**Versión actual: v0.6.0 — Tu asiento** · Prototipo público.
 
 Proyecto final de **Programación Web**.
 
-CinePass es una aplicación web para consultar películas, elegir funciones, seleccionar asientos y gestionar reservaciones y boletos digitales. Actualmente se han integrado cinco de las siete interfaces previstas: Inicio, Cartelera, Confirmación, Mis boletos y Detalle de película. Las reservaciones son una demostración temporal en el navegador; el sistema real todavía no está implementado.
+CinePass es una aplicación web para consultar películas, elegir funciones, seleccionar asientos y gestionar reservaciones y boletos digitales. Actualmente se han integrado seis de las siete interfaces previstas: Inicio, Cartelera, Confirmación, Mis boletos, Detalle de película y Selección de asientos. Las reservaciones son una demostración temporal en el navegador; el sistema real todavía no está implementado.
 
 ## Tecnologías
 
@@ -139,7 +139,7 @@ En GitHub, crea un **Pull Request** desde tu rama hacia `main` para revisar e in
 
 ## Versiones y roadmap
 
-CinePass utiliza versiones con nombre. La actual es **v0.5.0 — Elige tu función**. Cada versión hasta v0.7.0 representa la integración de una pantalla; las versiones v0.3.0 y v0.4.0 se publican juntas. Las versiones v0.8.0 a v1.0.0 se reservan para la implementación funcional y las pruebas finales.
+CinePass utiliza versiones con nombre. La actual es **v0.6.0 — Tu asiento**. Cada versión hasta v0.7.0 representa la integración de una pantalla; las versiones v0.3.0 y v0.4.0 se publicaron juntas. Las versiones v0.8.0 a v1.0.0 se reservan para la implementación funcional y las pruebas finales.
 
 | Versión | Nombre | Alcance | Estado |
 | --- | --- | --- | --- |
@@ -148,7 +148,7 @@ CinePass utiliza versiones con nombre. La actual es **v0.5.0 — Elige tu funci�
 | v0.3.0 | Reserva confirmada | Confirmación DEMO | Publicada |
 | v0.4.0 | Boleto en mano | Mis boletos DEMO | Publicada |
 | v0.5.0 | Elige tu función | Detalle | Publicada |
-| v0.6.0 | Tu asiento | Selección de asientos | En desarrollo |
+| v0.6.0 | Tu asiento | Selección de asientos | Publicada |
 | v0.7.0 | Tras bambalinas | Administración (interfaz) | En desarrollo |
 | v0.8.0 | Sistema conectado | Base de datos, API y primer CRUD | Planeada |
 | v0.9.0 | Reservación conectada | CRUD e integración de reservaciones y boletos | Planeada |
@@ -174,7 +174,7 @@ Los siguientes materiales ayudan a organizar el trabajo y visualizar el resultad
 - **Inicio y Cartelera (Robert):** versión V2, seis películas ficticias con carteles temporales, navegación, diseño adaptable y filtros.
 - **Confirmación y Mis boletos (Iván Vladimir, integradas por Robert):** interfaces publicadas con reservaciones DEMO en sessionStorage, validaciones del cliente, boleto digital y QR de ejemplo. No representan un sistema de compra real.
 - **Detalle de película (Lance, integrado por Robert):** ficha dinámica de las seis películas, selección de fechas y horarios DEMO, recomendaciones y navegación desde Inicio y Cartelera.
-- **Selección de asientos (Lance):** pendiente de integración.
+- **Selección de asientos (Lance, integrada por Robert):** mapa de 80 butacas, selección de hasta seis asientos, cálculo del importe y conexión con Confirmación y Mis boletos en modo DEMO.
 - **Administración (Jorge):** interfaz pendiente de integración.
 - **Servidor Express:** operativo con la ruta de prueba `/api/salud`.
 - **Base de datos, API REST completa y CRUD (Robert):** pendientes hasta integrar las siete interfaces.
@@ -186,3 +186,13 @@ La entrega final deberá demostrar las siete pantallas funcionales (la rúbrica 
 https://robdev512.github.io/CinePass/
 
 Esta URL muestra el **frontend estático** publicado con GitHub Pages. No ejecuta el servidor Express ni sustituye la instalación local para desarrollar el proyecto.
+
+
+## Mejoras adicionales
+
+Los recursos opcionales se organizan en subcarpetas extras.
+Actualmente, public/css/extras/asientos-extras.css contiene
+la iluminación cinematográfica decorativa de la sala.
+
+Estas mejoras no sustituyen los requisitos de la rúbrica.
+El funcionamiento base no depende de ellas.

@@ -1,12 +1,12 @@
 # Roadmap de CinePass
 
-**Versión actual: v0.5.0 — Elige tu función**  
+**Versión actual: v0.6.0 — Tu asiento**  
 **Estado:** Prototipo público  
 **Actualizado:** 12 de diciembre de 2026
 
 CinePass se desarrolla en dos fases. De v0.1.0 a v0.7.0 se integran las siete pantallas, una por hito. De v0.8.0 a v1.0.0 se implementa el sistema funcional y se comprueba la rúbrica. Las fechas futuras no están fijadas.
 
-Publicada significa que la interfaz del hito está disponible; no acredita por sí sola el funcionamiento real, la persistencia o el cumplimiento de la rúbrica. Las etapas v0.3.0 y v0.4.0 se publicaron juntas. El progreso actual es de cinco de siete interfaces integradas (no el porcentaje de desarrollo total). GitHub Pages sirve el frontend estático; el backend Express se ejecutará por separado.
+Publicada significa que la interfaz del hito está disponible; no acredita por sí sola el funcionamiento real, la persistencia o el cumplimiento de la rúbrica. Las etapas v0.3.0 y v0.4.0 se publicaron juntas. El progreso actual es de seis de siete interfaces integradas (no el porcentaje de desarrollo total). GitHub Pages sirve el frontend estático; el backend Express se ejecutará por separado.
 
 Las etapas alimentan la vista visual de `roadmap.html`. Estados: Publicada, En desarrollo, Planeada y Objetivo.
 
@@ -68,7 +68,7 @@ Las etapas alimentan la vista visual de `roadmap.html`. Estados: Publicada, En d
 - [x] Flujo provisional Cartelera → Confirmación → Mis boletos.
 
 ### Dependencias
-- No hay persistencia de reservaciones en base de datos, autenticación ni verificación de boletos en el servidor. El flujo provisional se reemplazará al integrar Detalle y Asientos.
+- No hay persistencia de reservaciones en base de datos, autenticación ni verificación de boletos en el servidor. El flujo provisional fue reemplazado en v0.6.0 al integrar Detalle y Asientos.
 
 ---
 
@@ -87,22 +87,36 @@ Las etapas alimentan la vista visual de `roadmap.html`. Estados: Publicada, En d
 - [x] Conservación de las aportaciones originales de Lance.
 
 ### Pendiente
-- [ ] Habilitar la navegación hacia Selección de asientos en v0.6.0.
+- [x] Navegación hacia Selección de asientos habilitada en v0.6.0.
 - [ ] Incorporar tráileres adecuados cuando estén disponibles.
 - [ ] Conectar las funciones y películas a la API en las etapas funcionales.
 
 ---
 
 ## v0.6.0 — Tu asiento
-**Estado:** En desarrollo  
-**Responsables:** Lance (interfaz), Robert (integración)  
-**Objetivo:** Incorporar Selección de asientos y completar el recorrido visual de reservación.
+**Estado:** Publicada
+**Responsables:** Lance (interfaz), Robert (integración)
+**Objetivo:** Integrar Selección de asientos y completar el recorrido del cliente en modo DEMO.
 
-### En desarrollo
-- [ ] Mapa de asientos con estados disponibles, ocupados y seleccionados usando datos temporales.
-- [ ] Selección múltiple y cálculo del total mediante JavaScript.
-- [ ] Conectar Detalle → Asientos → Confirmación → Mis boletos sin atajos DEMO.
-- [ ] Validar selección y navegación en pantallas de distintos tamaños.
+### Implementado en DEMO
+- [x] Mapa de 80 asientos identificados desde A1 hasta H10.
+- [x] Estados disponible, ocupado y seleccionado.
+- [x] Selección múltiple con límite de seis boletos.
+- [x] Cálculo dinámico del importe total.
+- [x] Conexión de Detalle, Asientos, Confirmación y Mis boletos.
+- [x] Compatibilidad con las seis películas del catálogo.
+- [x] Validaciones de película, función y asientos.
+- [x] Diseño responsivo e identidad visual homologada.
+
+### Mejoras adicionales
+- [x] Iluminación cinematográfica lateral mediante CSS.
+- [x] Separación de estilos opcionales en public/css/extras/.
+
+### Dependencias
+- [ ] Implementar disponibilidad real de asientos mediante API y base de datos.
+- [ ] Validar reservaciones en el servidor y prevenir duplicados entre usuarios.
+
+La disponibilidad y las reservaciones actuales son simuladas dentro de la sesión del navegador.
 
 ---
 
