@@ -1,7 +1,7 @@
 {
-  "version": "0.5.0",
-  "nombre": "Elige tu función",
+  "version": "0.6.0",
+  "nombre": "Tu asiento",
   "estado": "Prototipo público",
   "fecha": "2026-12-12",
-  "descripcion": "Cinco de siete pantallas integradas. Detalle de película conectado al catálogo compartido con selección de funciones DEMO. Asientos y Administración pendientes de integración."
+  "descripcion": "Seis de siete pantallas integradas. Flujo completo de reservación DEMO para las seis películas, desde Cartelera hasta Mis boletos. Administración pendiente de integración."
 }

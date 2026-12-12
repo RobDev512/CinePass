@@ -10,6 +10,16 @@
   const $ = id => document.getElementById(id);
   const poner = (id, valor) => { $(id).textContent = valor; };
 
+  if (!ctx) { $('confirmacion-error').hidden=false; return; }
+  const volver='asientos.html?'+new URLSearchParams({pelicula:ctx.pelicula.id,funcion:ctx.funcion.id,fecha:ctx.funcion.fechaISO,asientos:ctx.asientos.join(',')});
+  $('volver-asientos').href=volver;
+  if (API.choqueDeAsientos(ctx.funcion.id,ctx.asientos)) {
+    $('confirmacion-error').hidden=false;
+    $('error-contexto-mensaje').textContent='Uno o más asientos no están disponibles en esta demostración.';
+    const enlace=document.createElement('a'); enlace.href=volver; enlace.textContent='Elegir otros asientos'; $('confirmacion-error').querySelector('div').append(enlace);
+    return;
+  }
+  $('confirmacion-contenido').hidden=false;
   /* ---------- Resumen ---------- */
   const peli = ctx.pelicula;
   $('resumen-poster').src = peli.cartel;
@@ -18,8 +28,10 @@
   poner('resumen-clasificacion', peli.clasificacion);
   poner('resumen-duracion', peli.duracion + ' min');
   poner('resumen-genero', peli.genero);
-  poner('resumen-calificacion', peli.calificacion.toFixed(1));
-  poner('resumen-votos', '(' + new Intl.NumberFormat('en-US').format(peli.votos) + ' calificaciones)');
+  if(Number.isFinite(peli.calificacion)){
+    poner('resumen-calificacion', peli.calificacion.toFixed(1));
+    poner('resumen-votos', '(' + new Intl.NumberFormat('es-MX').format(peli.votos) + ' calificaciones DEMO)');
+  } else { $('resumen-calificacion').parentElement.hidden=true; }
   poner('resumen-sinopsis', peli.sinopsis);
   poner('resumen-fecha', API.fechaLegible(ctx.funcion.fechaISO));
   poner('resumen-hora', API.horaLegible(ctx.funcion.hora));
@@ -106,6 +118,7 @@
       return;
     }
 
+    if (!API.leerContexto()) { toast('La función ya no está disponible. Regresa a Cartelera.',true); return; }
     const reserva = {
       folio: API.folioNuevo(),
       peliculaId: peli.id,

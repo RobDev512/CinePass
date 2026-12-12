@@ -38,13 +38,6 @@
     detalle.setAttribute('aria-label','Ver detalles de ' + p.nombre);
     content.appendChild(detalle);
 
-    if (p.funcionDemo) {
-      const boton = crear('a','enlace-demo-reserva','Probar reserva (DEMO) →');
-      boton.href = '#';
-      boton.dataset.reservaDemo = p.id;
-      boton.setAttribute('aria-label','Probar una reserva simulada de ' + p.nombre);
-      content.appendChild(boton);
-    }
     card.append(poster,content);
     return card;
   }
@@ -78,30 +71,4 @@
   const destacadas = document.getElementById('peliculas-destacadas');
   if (destacadas) destacadas.replaceChildren(...catalogo.peliculas.filter(p=>p.destacada).map(p=>tarjeta(p,'h3')));
 
-  // Para DEMO elegimos dos asientos de muestra libres en ESTA pestaña, sin ocupar los reales.
-  // No reemplaza la disponibilidad de Lance ni la validación en el servidor.
-  function asientosDePrueba(funcionId) {
-    let ocupados = new Set();
-    try {
-      const r = JSON.parse(sessionStorage.getItem('cinepass_reservas_v3_claude'));
-      if (Array.isArray(r)) r.forEach(reserva => {
-        if (reserva && !reserva.ejemplo && reserva.funcionId === funcionId && reserva.estado === 'confirmada') {
-          (reserva.asientos || []).forEach(a => ocupados.add(String(a).toUpperCase()));
-        }
-      });
-    } catch (_) { /* Modo demo aún puede abrirse si no hay almacenamiento. */ }
-    const pares = [['D5','D6'],['D1','D2'],['D3','D4'],['D7','D8'],['A1','A2'],['C1','C2'],['F1','F2'],['G5','G6']];
-    return pares.find(par => par.every(a => !ocupados.has(a)));
-  }
-  document.addEventListener('click', function(e) {
-    const enlace = e.target.closest('[data-reserva-demo]');
-    if (!enlace) return;
-    e.preventDefault();
-    const pelicula = catalogo.porId[enlace.dataset.reservaDemo];
-    if (!pelicula || !pelicula.funcionDemo) return;
-    const asientos = asientosDePrueba(pelicula.funcionDemo);
-    if (!asientos) { window.alert('Ya se usaron los asientos de prueba. Puedes cancelar una reserva desde Mis boletos para volver a intentarlo.'); return; }
-    const parametros = new URLSearchParams({pelicula:pelicula.id,funcion:pelicula.funcionDemo,asientos:asientos.join(',')});
-    location.assign('confirmacion.html?' + parametros.toString());
-  });
 })();

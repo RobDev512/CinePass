@@ -1,0 +1,60 @@
+/* Interacciones de la pantalla original de Lance. Selección DEMO, no bloqueo real. */
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id), API=window.CinePassReserva;
+  const params=new URLSearchParams(location.search), ctx=API?.leerFuncion(params);
+  if(!ctx){$('asientos-error').hidden=false;$('regresar-detalle').textContent='← Volver a Cartelera';return;}
+  const {pelicula,funcion,precio}=ctx;
+  const query={pelicula:pelicula.id,funcion:funcion.id,fecha:funcion.fechaISO};
+  const retorno='detalle-pelicula.html?'+new URLSearchParams(query);
+  $('regresar-detalle').href=retorno;$('volver-funcion').href=retorno;
+  for(const id of ['asientos-poster','resumen-poster-asientos']){$(id).src=pelicula.cartel;$(id).alt='Cartel de '+pelicula.nombre;}
+  for(const id of ['asientos-pelicula','compra-pelicula'])$(id).textContent=pelicula.nombre;
+  for(const id of ['asientos-fecha','compra-fecha'])$(id).textContent=API.fechaLegible(funcion.fechaISO);
+  for(const id of ['asientos-hora','compra-hora'])$(id).textContent=API.horaLegible(funcion.hora);
+  for(const id of ['asientos-sala','compra-sala'])$(id).textContent=funcion.sala;
+  $('compra-precio').textContent=API.dinero(precio);
+  document.title='Asientos · '+pelicula.nombre+' | CinePass';
+  let ocupados=API.asientosOcupados(funcion.id);
+  const elegidos=new Set((API.validarAsientos(params.get('asientos'))||[]).filter(a=>!ocupados.has(a)));
+  const botones=new Map();
+  const orden=()=>Array.from(elegidos).sort((a,b)=>a[0].localeCompare(b[0])||Number(a.slice(1))-Number(b.slice(1)));
+  function actualizar(aviso){
+    const lista=orden();
+    for(const [a,b] of botones){
+      b.disabled=ocupados.has(a);b.setAttribute('aria-pressed',String(elegidos.has(a)));
+      b.setAttribute('aria-label','Asiento '+a+', '+(b.disabled?'ocupado':elegidos.has(a)?'seleccionado':'disponible'));
+    }
+    $('compra-asientos').textContent=lista.length?API.listaAsientos(lista):'—';
+    $('compra-cantidad').textContent=String(lista.length);
+    $('compra-subtotal').textContent=API.dinero(lista.length*precio);
+    $('compra-total').textContent=API.dinero(lista.length*precio);
+    $('continuar-confirmacion').disabled=!lista.length;
+    $('limpiar-asientos').disabled=!lista.length;
+    $('estado-seleccion').textContent=aviso||(lista.length===6?'Máximo de seis asientos alcanzado.':lista.length+' de 6 asientos seleccionados.');
+  }
+  for(const fila of 'ABCDEFGH'){
+    const row=document.createElement('div');row.className='fila';
+    const letra=document.createElement('span');letra.className='fila-letra';letra.textContent=fila;row.append(letra);
+    for(let n=1;n<=10;n++){
+      const a=fila+n,b=document.createElement('button');b.type='button';b.className='butaca';b.textContent=a;b.dataset.asiento=a;botones.set(a,b);
+      b.addEventListener('click',()=>{
+        if(ocupados.has(a))return;
+        if(elegidos.has(a))elegidos.delete(a);
+        else if(elegidos.size>=6){actualizar('Puedes seleccionar un máximo de seis asientos.');return;}
+        else elegidos.add(a);
+        actualizar();
+      });row.append(b);
+    }
+    $('mapa-asientos').append(row);
+  }
+  function refrescar(){ocupados=API.asientosOcupados(funcion.id);let cambio=false;for(const a of elegidos){if(ocupados.has(a)){elegidos.delete(a);cambio=true;}}actualizar(cambio?'Algunos asientos ya están ocupados. Selecciona otros.':undefined);return !cambio;}
+  $('limpiar-asientos').addEventListener('click',()=>{elegidos.clear();actualizar();});
+  $('continuar-confirmacion').addEventListener('click',()=>{
+    if(!API.leerFuncion(params)){actualizar('Esta función ya no está disponible. Regresa a Detalle.');return;}
+    if(!refrescar()||!elegidos.size)return;
+    location.assign('confirmacion.html?'+new URLSearchParams({...query,asientos:orden().join(',')}));
+  });
+  window.addEventListener('pageshow',refrescar);
+  actualizar();$('asientos-contenido').hidden=false;
+})();

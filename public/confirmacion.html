@@ -12,6 +12,7 @@
   <script src="js/version.js" defer></script>
   <script src="js/vendor/qrcode.js" defer></script>
   <script src="js/catalogo-demo.js" defer></script>
+  <script src="js/funciones-demo.js" defer></script>
   <script src="js/reserva-datos.js" defer></script>
   <script src="js/confirmacion.js" defer></script>
 </head>
@@ -46,7 +47,7 @@
           <img src="img/logo-cinepass.svg" alt="" width="40" height="40">
           <span>Cine<span class="cp-site-brand-pass">Pass</span></span>
         </a>
-        <span class="cp-site-version" data-version-corta>v0.5.0</span>
+        <span class="cp-site-version" data-version-corta>v0.6.0</span>
       </div>
       <nav class="cp-site-nav" aria-label="Navegación principal">
           <a href="index.html">Inicio</a>
@@ -61,9 +62,11 @@
   </header>
 
   <main class="cp-main">
-    <div class="cp-columnas conf-columnas">
+    <section id="confirmacion-error" class="cp-columnas" hidden aria-labelledby="error-contexto-titulo"><div><h1 id="error-contexto-titulo" class="cp-titulo">Reservación no disponible</h1><p id="error-contexto-mensaje">Selecciona una película, función y asientos válidos desde Cartelera.</p><p><a href="cartelera.html">← Volver a Cartelera</a></p></div></section>
+    <div class="cp-columnas conf-columnas" id="confirmacion-contenido" hidden>
 
       <section class="conf-reserva" aria-labelledby="titulo-pantalla">
+        <p><a id="volver-asientos" href="cartelera.html">← Cambiar asientos</a></p>
         <h1 id="titulo-pantalla" class="cp-titulo conf-titulo">Confirmar reservación <span class="cp-demo-badge" title="Reservación simulada">DEMO</span></h1>
 
         <ol class="pasos" aria-label="Progreso de la reservación">
@@ -177,7 +180,7 @@
 
   <footer class="cp-site-footer">
     <div class="cp-site-footer-inner">
-      <p><strong>CinePass</strong> · <span data-version>v0.5.0 · Elige tu función</span> · Proyecto final de Programación Web</p>
+      <p><strong>CinePass</strong> · <span data-version>v0.6.0 · Tu asiento</span> · Proyecto final de Programación Web</p>
       <nav class="cp-site-footer-links" aria-label="Enlaces del proyecto">
         <a href="roadmap.html">Roadmap</a>
         <a href="demo.html">Video conceptual</a>

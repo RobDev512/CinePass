@@ -33,7 +33,6 @@
     $('votos-pelicula').textContent = '(' + new Intl.NumberFormat('es-MX').format(pelicula.votos) + ' calificaciones DEMO)';
     $('calificacion-pelicula').hidden = false;
   }
-  $('atajo-demo').hidden = pelicula.id !== 'sombras';
   const imagenTrailer = crear('img'); imagenTrailer.alt = ''; imagenTrailer.src = pelicula.cartel;
   $('trailer-portada').prepend(imagenTrailer);
   const recomendaciones = catalogo.peliculas.filter(p => p.id !== id).slice(0,3);
@@ -47,15 +46,16 @@
   });
   const funciones = proveedor.listar(pelicula.id);
   const fechas = [...new Set(funciones.map(f=>f.fechaISO))];
-  let fecha = fechas[0] || null;
-  let seleccion = null;
+  let seleccion = funciones.find(f=>f.id===params.get('funcion') && (!params.has('fecha') || params.get('fecha')===f.fechaISO)) || null;
+  let fecha = seleccion?.fechaISO || fechas[0] || null;
   function etiquetaFecha(iso) { const [y,m,d] = iso.split('-').map(Number); return new Intl.DateTimeFormat('es-MX',{weekday:'short',day:'numeric',month:'short'}).format(new Date(y,m-1,d,12)); }
   function actualizarResumen() {
     $('resumen-funcion').textContent = seleccion ? `${formatos.fechaLegible(seleccion.fechaISO)} · ${formatos.horaLegible(seleccion.hora)} · ${seleccion.sala} · ${formatos.dinero(pelicula.precioBoleto)} por boleto (DEMO)` : 'Selecciona un horario para consultar los datos de la función.';
     // Contrato para la futura pantalla: ID de película y función, nunca datos personales.
     $('seleccionar-asientos').dataset.pelicula = pelicula.id;
     $('seleccionar-asientos').dataset.funcion = seleccion ? seleccion.id : '';
-    $('seleccionar-asientos').disabled = true; // Asientos aún no está integrado.
+    $('seleccionar-asientos').disabled = !seleccion;
+    $('aviso-asientos').textContent = seleccion ? 'La disponibilidad es simulada; no se apartan asientos reales.' : 'Selecciona una función para continuar.';
   }
   function renderFechas() {
     $('fechas').replaceChildren();
@@ -86,5 +86,6 @@
     });
     actualizarResumen();
   }
+  $('seleccionar-asientos').addEventListener('click',()=>{ if(seleccion) location.assign('asientos.html?'+new URLSearchParams({pelicula:id,funcion:seleccion.id,fecha:seleccion.fechaISO})); });
   renderFechas(); renderFunciones(); $('ficha-pelicula').hidden=false;
 })();

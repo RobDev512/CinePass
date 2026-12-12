@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Selecciona asientos de una función DEMO de CinePass.">
+  <title>Selección de asientos | CinePass</title>
+  <link rel="icon" href="img/logo-cinepass.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/identidad-cinepass.css">
+  <link rel="stylesheet" href="css/asientos.css">
+  <!-- Extras opcionales: retirar este enlace para desactivar la iluminacion lateral. -->
+  <link rel="stylesheet" href="css/extras/asientos-extras.css">
+  <script src="js/version.js" defer></script>
+  <script src="js/catalogo-demo.js" defer></script>
+  <script src="js/funciones-demo.js" defer></script>
+  <script src="js/reserva-datos.js" defer></script>
+  <script src="js/asientos.js" defer></script>
+</head>
+<body class="pagina-base pagina-asientos">
+<header class="cp-site-header">
+    <div class="cp-site-header-inner">
+      <div class="cp-site-brand-group">
+        <a class="cp-site-brand" href="index.html" aria-label="CinePass: ir al inicio">
+          <img src="img/logo-cinepass.svg" alt="" width="40" height="40">
+          <span>Cine<span class="cp-site-brand-pass">Pass</span></span>
+        </a>
+        <span class="cp-site-version" data-version-corta>v0.6.0</span>
+      </div>
+      <nav class="cp-site-nav" aria-label="Navegación principal">
+          <a href="index.html">Inicio</a>
+          <a href="cartelera.html" class="activo" aria-current="location">Cartelera</a>
+          <a href="mis-boletos.html">Mis boletos</a>
+          <a href="index.html#proximamente">Administración</a>
+        <span class="cp-site-avatar" role="img" aria-label="Perfil de usuario próximamente" title="Perfil de usuario: próximamente">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.3-4.4 3.5-7 8-7s7.7 2.6 8 7"/></svg>
+        </span>
+      </nav>
+    </div>
+  </header>
+<main class="asientos-main">
+  <nav class="asientos-ruta" aria-label="Ruta de navegación"><a id="regresar-detalle" href="cartelera.html">← Volver a Detalle</a><span class="asientos-demo">DATOS DE DEMOSTRACIÓN</span></nav>
+  <section id="asientos-error" class="asientos-panel" hidden aria-labelledby="asientos-error-titulo"><h1 id="asientos-error-titulo">Función no disponible</h1><p>Selecciona una película y una función válida desde Cartelera.</p><p><a href="cartelera.html">Volver a Cartelera →</a></p></section>
+  <!-- Distribución original de Lance: ficha y mapa de butacas a la izquierda, resumen de compra a la derecha. -->
+  <div id="asientos-contenido" class="contenedor-principal" hidden>
+    <div class="contenedor-izquierda">
+      <section class="contenedor-poster" aria-labelledby="asientos-titulo">
+        <img id="asientos-poster" class="asientos-cartel" alt="" width="105" height="140">
+        <div class="contenedor-data">
+          <p class="asientos-paso">RESERVACIÓN <span aria-hidden="true">/</span> PASO 2 DE 3</p>
+          <h1 id="asientos-titulo">Selección de asientos</h1>
+          <h2 id="asientos-pelicula"></h2>
+          <div class="contenedor-funcion">
+            <span class="infor"><img src="img/lance/calendar-svgrepo-com.svg" alt=""><span id="asientos-fecha"></span></span>
+            <span class="infor"><img src="img/lance/clock-svgrepo-com.svg" alt=""><span id="asientos-hora"></span></span>
+            <span class="infor"><img src="img/lance/screen-svgrepo-com.svg" alt=""><span id="asientos-sala"></span></span>
+          </div>
+          <p class="asientos-nota">Elige hasta seis butacas para esta función de ejemplo.</p>
+        </div>
+      </section>
+      <section class="contenedor-seleccion asientos-panel" aria-labelledby="mapa-titulo">
+        <h2 id="mapa-titulo" class="asientos-sr">Mapa de asientos</h2>
+        <div class="pantalla">
+          <div class="pantalla-visual" aria-hidden="true"></div>
+          <!-- Extra decorativo: luces laterales de la sala, sin interacción. -->
+          <span class="luz-sala luz-sala-izquierda" aria-hidden="true"></span>
+          <span class="luz-sala luz-sala-derecha" aria-hidden="true"></span>
+          <p>PANTALLA</p>
+        </div>
+        <div class="mapa-guia" aria-hidden="true"><span>ELIGE TUS BUTACAS</span><span>FILAS A–H · 80 ASIENTOS</span></div>
+        <div id="mapa-asientos" class="mapa-asientos" role="group" aria-label="80 butacas, filas A a H"></div>
+        <hr class="separador">
+        <div class="leyenda" aria-label="Leyenda de disponibilidad">
+          <span><i class="color-asiento disponible" aria-hidden="true"></i>Disponible</span>
+          <span><i class="color-asiento ocupado" aria-hidden="true"></i>Ocupado</span>
+          <span><i class="color-asiento seleccionado" aria-hidden="true"></i>Seleccionado</span>
+        </div>
+        <p class="asientos-nota"><img class="asientos-icono" src="img/lance/info-svgrepo-com.svg" alt=""> Disponibilidad simulada en esta pestaña. No se apartan asientos reales.</p>
+        <p class="asientos-nota" id="estado-seleccion" role="status" aria-live="polite">Selecciona de uno a seis asientos.</p>
+      </section>
+    </div>
+    <aside class="contenedor-resumen asientos-panel" aria-labelledby="resumen-compra-titulo">
+      <div class="resumen-encabezado"><p class="asientos-paso">TU FUNCIÓN</p><h2 id="resumen-compra-titulo">Resumen de compra</h2></div>
+      <div class="poster-pago">
+        <img id="resumen-poster-asientos" class="asientos-cartel" alt="" width="78" height="104">
+        <div class="data-resumen"><h3 id="compra-pelicula"></h3><p id="compra-fecha"></p><p id="compra-hora"></p><p id="compra-sala"></p></div>
+      </div>
+      <hr class="separador">
+      <dl class="compra-datos">
+        <div class="dato-compra"><dt><img class="asientos-icono" src="img/lance/armchair-2-svgrepo-com.svg" alt=""> Asientos seleccionados</dt><dd id="compra-asientos">—</dd></div>
+        <div class="dato-compra"><dt><img class="asientos-icono" src="img/lance/ticket-outline-svgrepo-com.svg" alt=""> Precio por boleto</dt><dd id="compra-precio">—</dd></div>
+        <div class="dato-compra"><dt><img class="asientos-icono" src="img/lance/two-user-svgrepo-com.svg" alt=""> Cantidad</dt><dd id="compra-cantidad">0</dd></div>
+      </dl>
+      <hr class="separador">
+      <div class="subtotal"><span>Subtotal</span><strong id="compra-subtotal">$0 MXN</strong></div>
+      <div class="total" aria-live="polite"><strong>Total</strong><strong class="costo" id="compra-total">$0 MXN</strong></div>
+      <p class="asientos-nota">Importe de demostración, sin cobros reales.</p>
+      <div class="contenedor-botones"><a id="volver-funcion" class="volver" href="cartelera.html">Volver</a><button type="button" class="confirmacion" id="continuar-confirmacion" disabled>Continuar a confirmación</button></div>
+      <button type="button" class="limpiar-asientos" id="limpiar-asientos" disabled>Limpiar selección</button>
+    </aside>
+  </div>
+  <noscript><p>Activa JavaScript para seleccionar asientos. <a href="cartelera.html">Volver a Cartelera</a>.</p></noscript>
+</main>
+<footer class="cp-site-footer">
+    <div class="cp-site-footer-inner">
+      <p><strong>CinePass</strong> · <span data-version>v0.6.0 · Tu asiento</span> · Proyecto final de Programación Web</p>
+      <nav class="cp-site-footer-links" aria-label="Enlaces del proyecto">
+        <a href="roadmap.html">Roadmap</a>
+        <a href="demo.html">Video conceptual</a>
+        <a href="index.html">Volver al inicio ↑</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
