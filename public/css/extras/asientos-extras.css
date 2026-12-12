@@ -1,0 +1,44 @@
+/* EXTRA VISUAL: dos luminarias laterales inspiradas en la sala del boceto.
+   Sin JavaScript, sin interacción y sin cambios en los estados de las butacas. */
+.pagina-asientos .pantalla {
+  background: radial-gradient(ellipse at 5% 23%, #ffcf9220, transparent 21%),
+              radial-gradient(ellipse at 95% 23%, #ffcf9220, transparent 21%);
+}
+.pagina-asientos .pantalla > .luz-sala {
+  display: block;
+  position: absolute;
+  top: 9px;
+  bottom: 10px;
+  width: 10%;
+  pointer-events: none;
+  z-index: 0;
+}
+.pagina-asientos .luz-sala-izquierda { left: 0; }
+.pagina-asientos .luz-sala-derecha { right: 0; }
+/* Haz cálido, suave y descendente. */
+.pagina-asientos .luz-sala::after {
+  content: '';
+  position: absolute;
+  inset: 7px 1px 0;
+  background: radial-gradient(ellipse at 50% 0%, #ffe4ad99 0%, #f9c78344 25%, #f1be7b12 57%, transparent 80%);
+  clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+  filter: blur(2px);
+}
+/* Carcasa y pequeño foco luminoso. */
+.pagina-asientos .luz-sala::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(10px, 1.3vw, 19px);
+  height: 7px;
+  border-radius: 4px;
+  background: linear-gradient(to bottom, #617083 0%, #263345 49%, #ffedc8 70%, #ffd38c 100%);
+  box-shadow: 0 4px 9px 1px #ffd1967a, 0 1px 3px #ffebc599;
+}
+@media (max-width: 480px) {
+  .pagina-asientos .luz-sala { top: 8px; bottom: 7px; }
+  .pagina-asientos .luz-sala::before { height: 5px; }
+}
