@@ -12,6 +12,7 @@
   <script src="js/version.js" defer></script>
   <script src="js/vendor/qrcode.js" defer></script>
   <script src="js/catalogo-demo.js" defer></script>
+  <script src="js/funciones-demo.js" defer></script>
   <script src="js/reserva-datos.js" defer></script>
   <script src="js/confirmacion.js" defer></script>
 </head>
@@ -61,9 +62,11 @@
   </header>
 
   <main class="cp-main">
-    <div class="cp-columnas conf-columnas">
+    <section id="confirmacion-error" class="cp-columnas" hidden aria-labelledby="error-contexto-titulo"><div><h1 id="error-contexto-titulo" class="cp-titulo">Reservación no disponible</h1><p id="error-contexto-mensaje">Selecciona una película, función y asientos válidos desde Cartelera.</p><p><a href="cartelera.html">← Volver a Cartelera</a></p></div></section>
+    <div class="cp-columnas conf-columnas" id="confirmacion-contenido" hidden>
 
       <section class="conf-reserva" aria-labelledby="titulo-pantalla">
+        <p><a id="volver-asientos" href="cartelera.html">← Cambiar asientos</a></p>
         <h1 id="titulo-pantalla" class="cp-titulo conf-titulo">Confirmar reservación <span class="cp-demo-badge" title="Reservación simulada">DEMO</span></h1>
 
         <ol class="pasos" aria-label="Progreso de la reservación">

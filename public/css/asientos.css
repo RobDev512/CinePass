@@ -1,0 +1,230 @@
+/* Adaptación de estilosLance.css (mapa, pantalla curva, resumen y botones).
+   Selectores limitados a Asientos; no afectan otros módulos. */
+.pagina-asientos .asientos-main{width:min(1240px,92%);margin:0 auto;padding:26px 0 48px;flex:1;min-width:0}
+.pagina-asientos [hidden]{display:none!important}
+.pagina-asientos h1,.pagina-asientos h2,.pagina-asientos h3{font-family:var(--cp-site-heading);line-height:1.25;margin:0}
+.pagina-asientos h1{font-size:clamp(23px,2.6vw,32px)}
+.pagina-asientos h2{font-size:clamp(18px,2vw,24px)}
+.pagina-asientos h3{font-size:17px}
+.pagina-asientos .asientos-ruta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:24px;font-size:14px}
+.pagina-asientos .asientos-ruta a,.pagina-asientos #asientos-error a{color:#ff97a1;text-decoration:underline}
+.pagina-asientos .asientos-demo{color:#f4cf76;background:#3a3024;border:1px solid #705c3b;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:.4px}
+.pagina-asientos .contenedor-principal{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:26px;align-items:start}
+.pagina-asientos .contenedor-izquierda{display:grid;gap:22px;min-width:0}
+.pagina-asientos .contenedor-poster,.pagina-asientos .poster-pago{display:flex;align-items:flex-start;gap:18px;min-width:0}
+.pagina-asientos .asientos-cartel{object-fit:contain;flex-shrink:0;border:1px solid var(--cp-site-borde);border-radius:9px;background:#0d1425}
+.pagina-asientos .contenedor-data{display:grid;gap:9px;min-width:0}
+.pagina-asientos .contenedor-data h2{color:#ff97a1;font-size:20px}
+.pagina-asientos .contenedor-funcion{display:flex;flex-wrap:wrap;gap:7px}
+.pagina-asientos .infor{display:inline-flex;gap:7px;align-items:center;border:1px solid var(--cp-site-borde);border-radius:7px;padding:7px 9px;font-size:13px;background:#141e31}
+.pagina-asientos .infor img,.pagina-asientos .asientos-icono{width:17px;height:17px;object-fit:contain;filter:brightness(0) invert(1);vertical-align:middle;flex-shrink:0}
+.pagina-asientos .asientos-panel{background:#141e31;border:1px solid var(--cp-site-borde);border-radius:14px;padding:clamp(13px,2vw,24px);min-width:0}
+.pagina-asientos .pantalla{display:flex;flex-direction:column;align-items:center;margin:8px auto 23px;width:100%}
+.pagina-asientos .pantalla-visual{width:85%;height:32px;border-top:3px solid #8acbff;border-radius:50% 50% 0 0 / 100% 100% 0 0;box-shadow:0 -5px 20px rgba(80,170,255,.25)}
+.pagina-asientos .pantalla p{margin:0;color:#bed1e8;font-size:12px;letter-spacing:2px;font-weight:800}
+.pagina-asientos .mapa-asientos{display:grid;gap:clamp(4px,.8vw,10px)}
+.pagina-asientos .fila{display:grid;grid-template-columns:18px repeat(10,minmax(0,1fr));gap:clamp(3px,.65vw,9px);align-items:center}
+.pagina-asientos .fila-letra{text-align:center;font-weight:800;font-size:13px;color:#adb8cb}
+.pagina-asientos .butaca{position:relative;min-width:0;min-height:30px;aspect-ratio:1.1;border:1px solid #526581;border-radius:7px 7px 4px 4px;background:#0d1b31;color:#f3f5f9;font:700 clamp(10px,1.1vw,15px) var(--cp-site-body);padding:0;cursor:pointer;transition:background .15s,border-color .15s}
+.pagina-asientos .butaca:hover:not(:disabled){border-color:#3fe0b0}
+.pagina-asientos .butaca[aria-pressed="true"]{background:#3fe0b0;color:#07231d;border-color:#3fe0b0}
+.pagina-asientos .butaca:disabled{background:#50596b;border-color:#677185;color:#eff2f7;cursor:not-allowed}
+.pagina-asientos .butaca:disabled::after{content:'×';position:absolute;top:-2px;right:2px;font-size:10px}
+.pagina-asientos .leyenda{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:13px}
+.pagina-asientos .leyenda span{display:inline-flex;align-items:center;gap:7px}
+.pagina-asientos .color-asiento{width:17px;height:17px;display:inline-block;border-radius:4px;border:1px solid #526581}
+.pagina-asientos .disponible{background:#0d1b31}.pagina-asientos .ocupado{background:#50596b}.pagina-asientos .seleccionado{background:#3fe0b0;border-color:#3fe0b0}
+.pagina-asientos .asientos-nota{font-size:13px;color:#adb8cb;line-height:1.5;margin:0}
+.pagina-asientos .contenedor-seleccion .asientos-nota{margin-top:12px}
+.pagina-asientos #estado-seleccion{color:#a8ecd7;font-weight:700}
+.pagina-asientos .contenedor-resumen{display:grid;gap:16px}
+.pagina-asientos .poster-pago{gap:12px}
+.pagina-asientos .data-resumen{min-width:0;display:grid;gap:5px}
+.pagina-asientos .data-resumen p{margin:0;font-size:13px;color:#adb8cb}
+.pagina-asientos .separador{height:1px;width:100%;border:0;background:#344158;margin:4px 0}
+.pagina-asientos .compra-datos{margin:0;display:grid;gap:12px;font-size:14px}
+.pagina-asientos .dato-compra,.pagina-asientos .subtotal{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pagina-asientos .dato-compra dt{color:#adb8cb;display:flex;align-items:center;gap:7px}
+.pagina-asientos .dato-compra dd{margin:0;text-align:right;font-weight:800;overflow-wrap:anywhere}
+.pagina-asientos .total{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #3a8f78;background:#173e36;padding:15px;border-radius:9px;font-size:20px}
+.pagina-asientos .costo{color:#3fe0b0;white-space:nowrap;font-size:clamp(17px,2vw,24px)}
+.pagina-asientos .contenedor-botones{display:flex;gap:9px;flex-wrap:wrap}
+.pagina-asientos .volver,.pagina-asientos .confirmacion{display:flex;align-items:center;justify-content:center;border-radius:8px;padding:11px 13px;font:800 14px var(--cp-site-body);text-decoration:none;text-align:center;min-height:44px;cursor:pointer}
+.pagina-asientos .volver{border:1px solid #526581;color:#f3f5f9;background:transparent}
+.pagina-asientos .confirmacion{flex:1;border:1px solid #ef3f52;background:#c82c43;color:white}
+.pagina-asientos .confirmacion:disabled,.pagina-asientos .limpiar-asientos:disabled{opacity:.5;cursor:not-allowed}
+.pagina-asientos .limpiar-asientos{border:0;background:transparent;color:#b9e6d8;text-decoration:underline;font:700 13px var(--cp-site-body);cursor:pointer;padding:7px}
+.pagina-asientos button:focus-visible,.pagina-asientos a:focus-visible{outline:2px solid #3fe0b0;outline-offset:3px}
+.pagina-asientos .asientos-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:920px){.pagina-asientos .contenedor-principal{grid-template-columns:minmax(0,1fr)}.pagina-asientos .contenedor-resumen{width:100%}}
+@media(max-width:480px){.pagina-asientos .asientos-main{width:94%;padding-top:18px}.pagina-asientos .contenedor-poster{gap:11px}.pagina-asientos #asientos-poster{width:76px;height:auto}.pagina-asientos .contenedor-funcion{gap:4px}.pagina-asientos .infor{font-size:11px;padding:5px}.pagina-asientos .fila{grid-template-columns:12px repeat(10,minmax(0,1fr));gap:3px}.pagina-asientos .butaca{min-height:25px;border-radius:4px;font-size:10px}.pagina-asientos .fila-letra{font-size:10px}.pagina-asientos .asientos-panel{padding:12px}.pagina-asientos .leyenda{font-size:11px;gap:7px 9px}}
+
+
+/* Pulido visual de v0.6.0: misma estructura y lógica de Lance.
+   Inspirado en el boceto y el video conceptual de CinePass.
+   Toda regla permanece aislada a esta pantalla. */
+.pagina-asientos .asientos-main {
+  width: min(1370px, 92%); padding: 22px 0 38px;
+}
+.pagina-asientos .asientos-ruta { margin-bottom: 20px; }
+.pagina-asientos .contenedor-principal {
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  gap: clamp(20px, 2.3vw, 34px);
+}
+.pagina-asientos .contenedor-izquierda { gap: 18px; }
+.pagina-asientos .contenedor-poster { align-items: center; gap: 22px; }
+.pagina-asientos .asientos-cartel {
+  border-radius: 12px; border-color: #41516a;
+  box-shadow: 0 8px 24px #05091266;
+}
+.pagina-asientos .contenedor-data { gap: 8px; }
+.pagina-asientos .asientos-paso {
+  margin: 0; color: #a1b8d4; font-size: 10px;
+  font-weight: 800; letter-spacing: 1.7px; line-height: 1.4;
+}
+.pagina-asientos .asientos-paso span { color: #ef6377; padding: 0 4px; }
+.pagina-asientos h1 { font-size: clamp(25px, 2.5vw, 36px); letter-spacing: -.65px; }
+.pagina-asientos .contenedor-data h2 { font-size: clamp(18px, 1.8vw, 23px); color: #f3f5f9; }
+.pagina-asientos .infor {
+  border-radius: 8px; border-color: #394a64; padding: 7px 11px;
+  background: linear-gradient(150deg, #1b293d, #121b2b);
+}
+.pagina-asientos .infor img { opacity: .88; }
+.pagina-asientos .asientos-panel {
+  background: linear-gradient(145deg, #182438 0%, #121b2d 58%, #101827 100%);
+  border-color: #34445d; border-radius: 19px; padding: clamp(16px, 2vw, 26px);
+  box-shadow: 0 18px 44px #03071045, inset 0 1px 0 #b0d1ff09;
+}
+.pagina-asientos .contenedor-seleccion {
+  background: radial-gradient(ellipse at 50% 0%, #28527642, transparent 46%),
+              linear-gradient(155deg, #152135, #101827 72%);
+}
+.pagina-asientos .pantalla {
+  position: relative; isolation: isolate; justify-content: center;
+  height: clamp(66px, 7vw, 100px); margin: 0 auto 18px;
+  overflow: hidden; border-radius: 12px;
+  background: transparent;
+}
+.pagina-asientos .pantalla-visual {
+  position: absolute; inset: 7px 10% 9px; width: auto; height: auto;
+  border: 0; border-radius: 48% 48% 10% 10% / 14% 14% 15% 15%;
+  background: radial-gradient(ellipse at 50% 95%, #85dafa55, transparent 75%),
+              linear-gradient(180deg, #17334a, #214e68 75%, #6db9d9);
+  clip-path: polygon(0 0, 100% 0, 94% 93%, 50% 100%, 6% 93%);
+  box-shadow: none;
+}
+.pagina-asientos .pantalla::after {
+  content: ''; position: absolute; bottom: 9px; left: 15%; width: 70%; height: 11px;
+  border-bottom: 2px solid #8edcff; border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  filter: drop-shadow(0 1px 6px #75caff); pointer-events: none;
+}
+.pagina-asientos .pantalla p {
+  position: relative; z-index: 1; color: #e5f5ff;
+  font-size: 13px; letter-spacing: 3px; text-shadow: 0 2px 10px #05101e;
+}
+.pagina-asientos .mapa-guia {
+  max-width: 690px; margin: 0 auto 10px; display: flex; justify-content: space-between;
+  align-items: center; gap: 8px; color: #92a6c1; font-size: 10px; font-weight: 800;
+  letter-spacing: 1px;
+}
+.pagina-asientos .mapa-asientos {
+  max-width: 690px; margin: 0 auto 18px; gap: clamp(5px, .65vw, 9px);
+}
+.pagina-asientos .fila { grid-template-columns: 18px repeat(10, minmax(0, 1fr)); gap: clamp(4px, .65vw, 9px); }
+.pagina-asientos .fila-letra { color: #d7e3f4; font-size: 12px; }
+.pagina-asientos .butaca {
+  width: 100%; max-width: 100%; aspect-ratio: 1.72; min-height: 28px; border-radius: 7px;
+  border-color: #4c6382; background: linear-gradient(180deg, #23334b, #142238);
+  box-shadow: inset 0 1px 0 #a2c5ff15, 0 2px 4px #060b1440;
+  transition: background .15s, border-color .15s, box-shadow .15s, transform .15s;
+  font-size: clamp(10px, 1vw, 14px);
+}
+.pagina-asientos .butaca:hover:not(:disabled) {
+  border-color: #79e4c6; box-shadow: 0 0 0 2px #3fe0b025; transform: translateY(-1px);
+}
+.pagina-asientos .butaca[aria-pressed="true"] {
+  background: linear-gradient(180deg, #7df3cf, #3fe0b0); color: #07231d;
+  border-color: #8af5d6; box-shadow: 0 0 12px #3fe0b045, inset 0 1px 0 #ffffff44;
+}
+.pagina-asientos .butaca:disabled {
+  background: repeating-linear-gradient(135deg, #4b5566 0 4px, #414b5d 4px 8px);
+  border-color: #646e80; color: #d9e1ec; box-shadow: none;
+}
+.pagina-asientos .butaca:disabled::after { color: #d2dbe7; }
+.pagina-asientos .leyenda { justify-content: center; padding-top: 10px; gap: 9px 22px; }
+.pagina-asientos .color-asiento { width: 22px; height: 14px; border-radius: 4px; }
+.pagina-asientos .color-asiento.disponible { background: #1b2b42; }
+.pagina-asientos .color-asiento.ocupado { background: repeating-linear-gradient(135deg, #4b5566 0 4px, #414b5d 4px 8px); border-color: #646e80; }
+.pagina-asientos .color-asiento.seleccionado { background: #3fe0b0; }
+.pagina-asientos .contenedor-seleccion .asientos-nota { margin-top: 10px; }
+.pagina-asientos #estado-seleccion {
+  padding: 9px 12px; background: #10352e70; border: 1px solid #36766470;
+  border-radius: 8px;
+}
+.pagina-asientos .contenedor-resumen { gap: 15px; }
+.pagina-asientos .resumen-encabezado { display: grid; gap: 6px; }
+.pagina-asientos .contenedor-resumen h2 { font-size: clamp(20px, 1.8vw, 25px); letter-spacing: -.35px; }
+.pagina-asientos .poster-pago {
+  align-items: center; padding: 12px; border: 1px solid #34445d;
+  border-radius: 12px; background: #0e192b;
+}
+.pagina-asientos .poster-pago .asientos-cartel { width: 78px; height: 104px; }
+.pagina-asientos .data-resumen h3 { overflow-wrap: anywhere; }
+.pagina-asientos .data-resumen p { font-size: 13px; }
+.pagina-asientos .compra-datos { gap: 14px; }
+.pagina-asientos .dato-compra dt { line-height: 1.35; }
+.pagina-asientos #compra-asientos { color: #8af5d6; }
+.pagina-asientos .total {
+  background: linear-gradient(135deg, #183f36, #112e2b);
+  border-color: #55b59b; border-radius: 12px; padding: 16px;
+  box-shadow: inset 0 1px 0 #9ef7dc15, 0 5px 20px #0b2b2830;
+}
+.pagina-asientos .costo { color: #7aefcf; font-variant-numeric: tabular-nums; }
+.pagina-asientos .contenedor-botones { gap: 10px; }
+.pagina-asientos .volver, .pagina-asientos .confirmacion { min-height: 48px; border-radius: 10px; }
+.pagina-asientos .volver { background: #18263b; padding-inline: 17px; }
+.pagina-asientos .volver:hover { border-color: #9fb8d4; }
+.pagina-asientos .confirmacion { background: linear-gradient(135deg, #e83950, #c72d43); }
+.pagina-asientos .confirmacion:not(:disabled):hover { background: #ea4057; box-shadow: 0 5px 20px #ef3f5233; }
+.pagina-asientos .limpiar-asientos { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+@media (min-width: 1000px) and (min-height: 760px) {
+  .pagina-asientos .contenedor-resumen { position: sticky; top: 18px; }
+}
+@media (max-width: 920px) {
+  .pagina-asientos .contenedor-principal { grid-template-columns: minmax(0, 1fr); }
+  .pagina-asientos .contenedor-resumen { width: 100%; }
+}
+@media (max-width: 480px) {
+  .pagina-asientos .asientos-main { width: 94%; padding-top: 16px; }
+  .pagina-asientos .contenedor-poster { gap: 12px; }
+  .pagina-asientos .contenedor-poster .asientos-cartel { width: 76px; height: auto; }
+  .pagina-asientos h1 { font-size: 23px; }
+  .pagina-asientos .infor { padding: 5px 7px; font-size: 11px; }
+  .pagina-asientos .asientos-panel { padding: 12px; border-radius: 14px; }
+  .pagina-asientos .fila { grid-template-columns: 12px repeat(10,minmax(0,1fr)); gap: 3px; }
+  .pagina-asientos .butaca { height: 28px; min-height: 28px; aspect-ratio: auto; border-radius: 5px; font-size: 10px; }
+  .pagina-asientos .fila-letra { font-size: 10px; }
+  .pagina-asientos .leyenda { font-size: 11px; gap: 7px 10px; }
+  .pagina-asientos .mapa-guia { font-size: 9px; letter-spacing: .25px; }
+  .pagina-asientos .pantalla { height: 67px; margin-bottom: 12px; }
+  .pagina-asientos .contenedor-resumen { gap: 13px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .pagina-asientos .butaca { transition: none; }
+  .pagina-asientos .butaca:hover:not(:disabled) { transform: none; }
+}
+
+/* Integración base: identificadores completos A1–H10. */
+.pagina-asientos .butaca {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* La textura y el estado deshabilitado ya distinguen las butacas ocupadas.
+   Retirar el pequeño aspa evita superponerlo a identificadores de tres caracteres. */
+.pagina-asientos .butaca:disabled::after { content: none; }
+@media (max-width: 480px) {
+  .pagina-asientos .butaca { font-size: clamp(9px, 2.6vw, 11px); letter-spacing: -.2px; }
+}
+
+/* Los anclajes decorativos no ocupan espacio si no se carga la hoja de extras. */
+.pagina-asientos .pantalla > .luz-sala { display: none; }
