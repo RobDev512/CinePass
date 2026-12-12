@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consulta la ficha de una película y sus funciones de demostración en CinePass.">
+  <title>Detalle de película | CinePass</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo-cinepass.svg">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/identidad-cinepass.css">
+  <link rel="stylesheet" href="css/detalle.css">
+  <script src="js/version.js" defer></script>
+  <script src="js/catalogo-demo.js" defer></script>
+  <script src="js/reserva-datos.js" defer></script>
+  <script src="js/funciones-demo.js" defer></script>
+  <script src="js/detalle.js" defer></script>
+</head>
+<body class="pagina-base pagina-detalle">
+<header class="cp-site-header">
+    <div class="cp-site-header-inner">
+      <div class="cp-site-brand-group">
+        <a class="cp-site-brand" href="index.html" aria-label="CinePass: ir al inicio">
+          <img src="img/logo-cinepass.svg" alt="" width="40" height="40">
+          <span>Cine<span class="cp-site-brand-pass">Pass</span></span>
+        </a>
+        <span class="cp-site-version" data-version-corta>v0.5.0</span>
+      </div>
+      <nav class="cp-site-nav" aria-label="Navegación principal">
+          <a href="index.html">Inicio</a>
+          <a href="cartelera.html" class="activo" aria-current="location">Cartelera</a>
+          <a href="mis-boletos.html">Mis boletos</a>
+          <a href="index.html#proximamente">Administración</a>
+        <span class="cp-site-avatar" role="img" aria-label="Perfil de usuario próximamente" title="Perfil de usuario: próximamente">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.3-4.4 3.5-7 8-7s7.7 2.6 8 7"/></svg>
+        </span>
+      </nav>
+    </div>
+  </header>
+  <!-- Distribución original de Lance, adaptada a la identidad compartida. -->
+  <main class="detalle-main" id="contenido-detalle">
+    <nav class="detalle-ruta" aria-label="Ruta de navegación"><a href="cartelera.html">← Volver a Cartelera</a><span class="detalle-demo">DATOS DE DEMOSTRACIÓN</span></nav>
+    <section class="detalle-error" id="detalle-error" aria-labelledby="titulo-error" hidden>
+      <h1 id="titulo-error">Película no encontrada</h1><p id="mensaje-error">El título solicitado no está en nuestra cartelera de ejemplo.</p><a class="boton" href="cartelera.html">Consultar cartelera</a>
+    </section>
+    <div id="ficha-pelicula" hidden>
+      <section class="contenedor-info" aria-labelledby="titulo-pelicula">
+        <div class="detalle-poster"><img id="cartel-pelicula" alt="" width="300" height="400"></div>
+        <div class="info">
+          <h1 class="titulo" id="titulo-pelicula"></h1>
+          <div class="contenedor-cat">
+            <span class="clasificacion" id="clasificacion-pelicula"></span>
+            <span class="duracion"><img class="reloj" src="img/lance/clock-svgrepo-com.svg" alt="" width="18" height="18"><span id="duracion-pelicula"></span></span>
+            <span class="genero"><img class="genero-icon" src="img/lance/grid-8-svgrepo-com.svg" alt="" width="18" height="18"><span id="genero-pelicula"></span></span>
+          </div>
+          <p class="calificacion" id="calificacion-pelicula" hidden><span class="star" aria-hidden="true">★</span><strong class="puntaje" id="puntaje-pelicula"></strong><span class="cantidad" id="votos-pelicula"></span></p>
+          <div class="resumen"><p id="sinopsis-pelicula"></p></div>
+          <section class="detalle-funciones" aria-labelledby="titulo-funciones">
+            <h2 class="funciones-dis" id="titulo-funciones">Funciones disponibles</h2>
+            <p class="detalle-nota">Horarios, salas y precios ficticios · No son funciones reales.</p>
+            <fieldset><legend>Selecciona una fecha</legend><div class="contenedor-fechas" id="fechas"></div></fieldset>
+            <fieldset><legend>Selecciona un horario</legend><div class="contenedor-funciones" id="funciones"></div></fieldset>
+            <div class="detalle-accion">
+              <p id="resumen-funcion" class="detalle-resumen" role="status" aria-live="polite">Selecciona una función para consultar sus datos.</p>
+              <button type="button" class="asientos" id="seleccionar-asientos" disabled aria-describedby="aviso-asientos">Seleccionar asientos</button>
+            </div>
+            <p class="detalle-nota" id="aviso-asientos">La selección de asientos se habilitará al integrar la siguiente pantalla (v0.6.0).</p>
+            <p class="detalle-nota" id="atajo-demo" hidden>¿Quieres probar la confirmación y los boletos actuales? <a href="cartelera.html#lista-peliculas">Usa la reserva DEMO de Sombras del Faro en Cartelera.</a></p>
+          </section>
+        </div>
+      </section>
+      <div class="contenedor-inferior">
+        <section class="trailer" aria-labelledby="titulo-trailer">
+          <h2 id="titulo-trailer">Tráiler</h2>
+          <div class="detalle-trailer" id="trailer-portada">
+            <div class="detalle-trailer-texto"><span aria-hidden="true" class="detalle-play">▷</span><strong>Tráiler próximamente</strong><span>No hay un video de esta película disponible.</span></div>
+          </div>
+        </section>
+        <section class="interesar" aria-labelledby="titulo-interesar">
+          <h2 id="titulo-interesar">Te puede interesar</h2>
+          <div class="peliculas-interes" id="recomendaciones"></div>
+        </section>
+      </div>
+    </div>
+    <noscript><p class="detalle-error">Activa JavaScript para consultar las películas y las funciones de demostración. <a href="cartelera.html">Volver a Cartelera</a>.</p></noscript>
+  </main>
+<footer class="cp-site-footer">
+    <div class="cp-site-footer-inner">
+      <p><strong>CinePass</strong> · <span data-version>v0.5.0 · Elige tu función</span> · Proyecto final de Programación Web</p>
+      <nav class="cp-site-footer-links" aria-label="Enlaces del proyecto">
+        <a href="roadmap.html">Roadmap</a>
+        <a href="demo.html">Video conceptual</a>
+        <a href="index.html">Volver al inicio ↑</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

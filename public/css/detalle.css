@@ -1,0 +1,67 @@
+/* CinePass | Detalle de película. Basado en la distribución y clases de
+   Soto López Lance Gianni (estilosLance.css). Reglas aisladas a esta página. */
+.pagina-detalle .detalle-main { width: min(1200px, 92%); margin: 0 auto; padding: 26px 0 54px; }
+.pagina-detalle .detalle-main *, .pagina-detalle .detalle-main *::before, .pagina-detalle .detalle-main *::after { box-sizing: border-box; }
+.pagina-detalle [hidden] { display: none !important; }
+.pagina-detalle .detalle-ruta { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:22px; font-size:14px; }
+.pagina-detalle .detalle-ruta a, .pagina-detalle .detalle-nota a { color:#ff9ba4; text-decoration:underline; text-underline-offset:3px; }
+.pagina-detalle .detalle-demo { font-size:11px; font-weight:800; letter-spacing:.7px; color:#f8d38a; background:#30281e; border:1px solid #665133; border-radius:20px; padding:5px 10px; }
+.pagina-detalle .contenedor-info { display:grid; grid-template-columns:minmax(210px,280px) minmax(0,1fr); gap:40px; align-items:start; }
+.pagina-detalle .detalle-poster { overflow:hidden; border-radius:13px; border:1px solid var(--cp-site-borde); background:#101a2c; box-shadow:0 12px 35px #0004; }
+.pagina-detalle .detalle-poster img { display:block; width:100%; height:auto; aspect-ratio:3/4; object-fit:contain; }
+.pagina-detalle .info { min-width:0; }
+.pagina-detalle .titulo { font-size:clamp(30px,3.4vw,48px); line-height:1.15; margin:0 0 14px; overflow-wrap:anywhere; }
+.pagina-detalle .contenedor-cat { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px; font-size:15px; }
+.pagina-detalle .clasificacion { padding:3px 12px; border-radius:5px; background:#d92d44; color:#fff; font-weight:800; }
+.pagina-detalle .duracion, .pagina-detalle .genero { display:flex; align-items:center; gap:7px; }
+.pagina-detalle .duracion { border-left:1px solid #546078; padding-left:12px; }
+.pagina-detalle .genero { border-left:1px solid #546078; padding-left:12px; }
+.pagina-detalle .reloj, .pagina-detalle .genero-icon { filter:brightness(0) invert(1); }
+.pagina-detalle .calificacion { display:flex; align-items:center; gap:9px; margin:0 0 12px; }
+.pagina-detalle .star { color:#ffce56; font-size:26px; line-height:1; }
+.pagina-detalle .puntaje { font-size:21px; }
+.pagina-detalle .cantidad { color:var(--cp-site-muted); font-size:13px; }
+.pagina-detalle .resumen { font-size:16px; color:#d3dbe8; line-height:1.65; }
+.pagina-detalle .resumen p { margin:0 0 22px; }
+.pagina-detalle .detalle-funciones h2, .pagina-detalle .contenedor-inferior h2 { font-size:22px; margin:0 0 12px; line-height:1.25; }
+.pagina-detalle .detalle-nota { font-size:13px; color:var(--cp-site-muted); margin:0 0 12px; line-height:1.5; }
+.pagina-detalle fieldset { padding:0; margin:0 0 13px; border:0; min-width:0; }
+.pagina-detalle legend { font-size:13px; color:#c6d0df; font-weight:700; padding:0 0 7px; }
+.pagina-detalle .contenedor-fechas, .pagina-detalle .contenedor-funciones { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px; }
+.pagina-detalle .contenedor-fechas { max-width:530px; }
+.pagina-detalle .contenedor-funciones { max-width:650px; }
+.pagina-detalle .dia button, .pagina-detalle .sala, .pagina-detalle .asientos { width:100%; font:inherit; font-weight:800; border-radius:9px; border:1px solid #495771; color:var(--cp-site-texto); background:#172136; cursor:pointer; min-height:44px; padding:9px 12px; transition:background .15s,border-color .15s; }
+.pagina-detalle .dia button:hover, .pagina-detalle .sala:hover { border-color:#ff9ba4; background:#26344d; }
+.pagina-detalle .dia button[aria-pressed="true"] { background:#c92b43; border-color:#ff7888; color:white; }
+.pagina-detalle .sala { display:flex; align-items:center; gap:10px; text-align:left; min-height:62px; }
+.pagina-detalle .sala[aria-pressed="true"] { background:#163e38; border-color:var(--cp-site-menta); }
+.pagina-detalle .ticket { flex:none; width:22px; height:22px; filter:brightness(0) saturate(100%) invert(77%) sepia(38%) saturate(729%) hue-rotate(105deg); }
+.pagina-detalle .funcion-info { display:flex; flex-direction:column; min-width:0; }
+.pagina-detalle .funcion-info strong { font-size:15px; line-height:1.4; }
+.pagina-detalle .funcion-info span { font-size:12px; font-weight:600; color:#c2d0df; }
+.pagina-detalle .detalle-accion { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:5px 0 9px; }
+.pagina-detalle .detalle-resumen { flex:1 1 235px; margin:0; font-size:14px; color:#c4f1e4; }
+.pagina-detalle .asientos { flex:0 1 220px; width:auto; background:#d92d44; border-color:#ff6572; color:#fff; }
+.pagina-detalle .asientos:disabled { cursor:not-allowed; background:#442635; border-color:#68404f; color:#d2b8c0; }
+.pagina-detalle .detalle-main a:focus-visible, .pagina-detalle .detalle-main button:focus-visible { outline:2px solid var(--cp-site-menta); outline-offset:3px; }
+.pagina-detalle .contenedor-inferior { display:grid; grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr); gap:32px; margin-top:38px; }
+.pagina-detalle .detalle-trailer { display:grid; place-items:center; position:relative; isolation:isolate; overflow:hidden; aspect-ratio:16/9; border:1px solid var(--cp-site-borde); border-radius:12px; background:linear-gradient(135deg,#172d48,#111a2c 60%,#24182e); }
+.pagina-detalle .detalle-trailer img { position:absolute; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:center 25%; opacity:.28; }
+.pagina-detalle .detalle-trailer::after { content:""; position:absolute; inset:0; z-index:-1; background:#0c132277; }
+.pagina-detalle .detalle-trailer-texto { display:grid; justify-items:center; gap:7px; text-align:center; padding:16px; }
+.pagina-detalle .detalle-trailer-texto span:last-child { color:#d2dce9; font-size:13px; }
+.pagina-detalle .detalle-play { width:49px; height:49px; border:1px solid #bbc9dd; border-radius:50%; display:grid; place-items:center; font-size:30px; line-height:1; color:#e4eaf4; }
+.pagina-detalle .peliculas-interes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.pagina-detalle .detalle-recomendada { display:flex; flex-direction:column; border:1px solid var(--cp-site-borde); border-radius:10px; background:var(--cp-site-panel); overflow:hidden; min-width:0; }
+.pagina-detalle .detalle-recomendada img { display:block; width:100%; aspect-ratio:3/4; height:auto; object-fit:contain; }
+.pagina-detalle .detalle-recomendada a { display:flex; flex-direction:column; height:100%; }
+.pagina-detalle .detalle-recomendada a:hover { background:#26334b; }
+.pagina-detalle .detalle-recomendada a:focus-visible { outline-offset:-3px; }
+.pagina-detalle .detalle-recomendada-texto { padding:10px; }
+.pagina-detalle .detalle-recomendada h3 { font-size:14px; margin:0 0 5px; overflow-wrap:anywhere; }
+.pagina-detalle .detalle-recomendada p { color:var(--cp-site-muted); font-size:12px; margin:0; }
+.pagina-detalle .detalle-recomendada .detalle-ver { color:#ff9ba4; margin-top:7px; font-weight:700; }
+.pagina-detalle .detalle-error { border:1px solid var(--cp-site-borde); border-radius:12px; padding:24px; background:var(--cp-site-panel); }
+@media(max-width:900px) { .pagina-detalle .contenedor-info { grid-template-columns:minmax(160px,220px) minmax(0,1fr); gap:25px; } .pagina-detalle .contenedor-inferior { grid-template-columns:1fr; gap:28px; } }
+@media(max-width:620px) { .pagina-detalle .contenedor-info { grid-template-columns:1fr; gap:24px; } .pagina-detalle .detalle-poster { width:min(240px,75%); margin:auto; } .pagina-detalle .titulo { font-size:30px; } .pagina-detalle .contenedor-cat { gap:9px; font-size:13px; } .pagina-detalle .genero { border:0; padding:0; } .pagina-detalle .contenedor-funciones { grid-template-columns:repeat(2,minmax(0,1fr)); } .pagina-detalle .contenedor-fechas { grid-template-columns:repeat(auto-fit,minmax(94px,1fr)); } .pagina-detalle .asientos { flex:1 1 100%; } .pagina-detalle .peliculas-interes { gap:8px; } .pagina-detalle .detalle-recomendada-texto { padding:8px; } .pagina-detalle .detalle-recomendada h3 { font-size:13px; } }
+@media(max-width:360px) { .pagina-detalle .peliculas-interes { grid-template-columns:repeat(2,minmax(0,1fr)); } }
