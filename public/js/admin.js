@@ -27,7 +27,7 @@
   };
   const crear = (tag, clase, texto) => { const e = document.createElement(tag); if(clase)e.className=clase; if(texto!==undefined)e.textContent=texto; return e; };
   const normalizar = s => String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-  const nombre = id => catalogo.porId[id]?.nombre || 'Película desconocida';
+  const nombre = id => peliculas.find(p=>p.id===id)?.nombre || catalogo.porId[id]?.nombre || 'Película desconocida';
   const fecha = r => reserva.fechaLegible(r.fechaISO)+' · '+reserva.horaLegible(r.hora);
   const importe = r => r.asientos.length*Number(r.precioBoleto||0);
   const estado = r => ({confirmada:'Confirmada',usada:'Usada',cancelada:'Cancelada'})[r.estado]||'Sin estado';
@@ -71,7 +71,7 @@
     return cuerpo;
   }
   function estadoConexion() {
-    $('admin-aviso-api').textContent=vistaEstatica?'Vista estática de GitHub Pages: catálogo DEMO de solo lectura. Para usar el CRUD inicia Express.':apiLista?'Películas conectadas a Express (datos en memoria). Inicio, Cartelera, Detalle y los demás módulos siguen en DEMO. Sin autenticación ni persistencia.':ocupado?'Consultando la API de películas…':'API de películas no disponible. Verifica el servidor Express y pulsa Actualizar catálogo.';
+    $('admin-aviso-api').textContent=vistaEstatica?'Vista estática de GitHub Pages: catálogo DEMO de solo lectura. Para usar el CRUD inicia Express.':apiLista?'Películas conectadas a Express (datos en memoria). Inicio, Cartelera y Detalle consultan la misma API; funciones y reservaciones siguen en DEMO. Sin autenticación ni persistencia.':ocupado?'Consultando la API de películas…':'API de películas no disponible. Verifica el servidor Express y pulsa Actualizar catálogo.';
     if(modulo==='peliculas')$('admin-form-ayuda').textContent=apiLista?'Los cambios se guardan en la memoria del servidor hasta reiniciarlo.': 'Catálogo de solo lectura hasta conectar la API.';
   }
   function repintar(){actualizarEstadisticas();recientes();render();sincronizarControles();estadoConexion();}
@@ -156,7 +156,7 @@
       const botonEliminar=crear('button','admin-boton admin-boton-eliminar','Eliminar');botonEliminar.type='button';botonEliminar.setAttribute('aria-label','Eliminar '+r.nombre);botonEliminar.disabled=ocupado||!apiLista;botonEliminar.addEventListener('click',()=>eliminarPelicula(r));
       acciones.append(botonEditar,botonEliminar);celda(tr,acciones);
     } else if(modulo==='funciones') {
-      [nombre(r.peliculaId),reserva.fechaLegible(r.fechaISO),reserva.horaLegible(r.hora),r.sala,reserva.dinero(catalogo.porId[r.peliculaId].precioBoleto)].forEach(v=>celda(tr,v));accionRegistro(tr,r);
+      [nombre(r.peliculaId),reserva.fechaLegible(r.fechaISO),reserva.horaLegible(r.hora),r.sala,reserva.dinero((peliculas.find(p=>p.id===r.peliculaId)||catalogo.porId[r.peliculaId]).precioBoleto)].forEach(v=>celda(tr,v));accionRegistro(tr,r);
     } else if(modulo==='salas') {
       [r.sala,'80 butacas de referencia',r.cantidad].forEach(v=>celda(tr,v));accionRegistro(tr,r);
     } else {

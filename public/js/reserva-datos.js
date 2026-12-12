@@ -10,8 +10,9 @@
    confirmacion.html?pelicula=sombras&funcion=demo-01&fecha=AAAA-MM-DD&asientos=D5,D6
    Nunca pasar nombre, correo ni teléfono por URL.
 */
-(function () {
+window.CinePassReservaLista = (async function () {
   'use strict';
+  if (window.CinePassCatalogoListo && !await window.CinePassCatalogoListo) return null;
 
   const CLAVE_RESERVAS = 'cinepass_reservas_v3_claude';
   const CLAVE_ACTUAL = 'cinepass_reserva_actual_v3_claude';
@@ -68,7 +69,7 @@
     const id = params.get('pelicula'), fid = params.get('funcion');
     const pelicula = Object.hasOwn(PELICULAS,id) ? PELICULAS[id] : null;
     const funcion = Object.hasOwn(FUNCIONES,fid) ? FUNCIONES[fid] : null;
-    if (!pelicula || !funcion || funcion.peliculaId !== pelicula.id || !proveedor.vigente(funcion)) return null;
+    if (!pelicula || pelicula.estado === 'Próximamente' || !funcion || funcion.peliculaId !== pelicula.id || !proveedor.vigente(funcion)) return null;
     // La fecha enviada permite detectar enlaces obsoletos de los IDs históricos.
     if (params.has('fecha') && params.get('fecha') !== funcion.fechaISO) return null;
     return {pelicula,funcion,precio:pelicula.precioBoleto};
@@ -93,7 +94,7 @@
       fechaISO: funcion.fechaISO,
       hora: funcion.hora,
       sala: funcion.sala,
-      precioBoleto: PELICULAS[funcion.peliculaId].precioBoleto,
+      precioBoleto: (window.CinePassCatalogoDemo?.porId[funcion.peliculaId] || PELICULAS[funcion.peliculaId]).precioBoleto,
       ejemplo: true
     }, r);
   }
@@ -113,7 +114,7 @@
   function obtenerReservas() {
     let lista = leerCrudo();
     if (!lista) {
-      lista = SEMILLA.map(completar);
+      lista = SEMILLA.filter(r=>FUNCIONES[r.funcionId] && Object.hasOwn(PELICULAS,FUNCIONES[r.funcionId].peliculaId)).map(completar);
       guardarLista(lista);
     }
     return lista.filter(r => r && typeof r.folio === 'string' && Object.hasOwn(PELICULAS,r.peliculaId) && Array.isArray(r.asientos));
@@ -121,7 +122,7 @@
 
   function guardarReserva(reserva) {
     const funcion=Object.hasOwn(FUNCIONES,reserva.funcionId)?FUNCIONES[reserva.funcionId]:null;
-    if (!funcion || !proveedor.vigente(funcion) || funcion.peliculaId!==reserva.peliculaId || funcion.fechaISO!==reserva.fechaISO || funcion.hora!==reserva.hora || funcion.sala!==reserva.sala || reserva.precioBoleto!==PELICULAS[funcion.peliculaId].precioBoleto || !validarAsientos(reserva.asientos.join(',')) || choqueDeAsientos(funcion.id,reserva.asientos)) return false;
+    if (!funcion || !PELICULAS[funcion.peliculaId] || PELICULAS[funcion.peliculaId].estado === 'Próximamente' || !proveedor.vigente(funcion) || funcion.peliculaId!==reserva.peliculaId || funcion.fechaISO!==reserva.fechaISO || funcion.hora!==reserva.hora || funcion.sala!==reserva.sala || reserva.precioBoleto!==PELICULAS[funcion.peliculaId].precioBoleto || !validarAsientos(reserva.asientos.join(',')) || choqueDeAsientos(funcion.id,reserva.asientos)) return false;
     const lista = obtenerReservas();
     lista.unshift(reserva);
     const ok = guardarLista(lista);
@@ -189,4 +190,5 @@
     leerFuncion, validarAsientos, asientosOcupados, leerContexto, obtenerReservas, guardarReserva, choqueDeAsientos, folioNuevo, estadoReserva,
     fechaLegible, partesFecha, horaLegible, dinero, listaAsientos, qrSVG, qrMatriz
   };
+  return window.CinePassReserva;
 })();

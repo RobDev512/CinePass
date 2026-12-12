@@ -2,7 +2,8 @@
    No consulta servidor. Los IDs históricos de Sombras se conservan. */
 (function () {
   'use strict';
-  const catalogo = window.CinePassCatalogo;
+  // Los horarios DEMO pertenecen solamente al catálogo original.
+  const catalogo = window.CinePassCatalogoDemo || window.CinePassCatalogo;
   function fechaRelativa(dias) {
     const f = new Date(); f.setHours(12,0,0,0); f.setDate(f.getDate()+dias);
     return [f.getFullYear(),String(f.getMonth()+1).padStart(2,'0'),String(f.getDate()).padStart(2,'0')].join('-');

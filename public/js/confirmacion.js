@@ -3,14 +3,15 @@
    método de pago simulado y paso a Mis boletos.
    Los datos se guardan en sessionStorage SOLAMENTE para la demostración.
 */
-(function () {
+(async function () {
   'use strict';
+  await window.CinePassReservaLista;
   const API = window.CinePassReserva;
-  const ctx = API.leerContexto();
+  const ctx = API?.leerContexto();
   const $ = id => document.getElementById(id);
   const poner = (id, valor) => { $(id).textContent = valor; };
 
-  if (!ctx) { $('confirmacion-error').hidden=false; return; }
+  if (!ctx) { if(!API) $('error-contexto-mensaje').textContent='No se pudo consultar el catálogo del servidor. Vuelve a Cartelera.'; $('confirmacion-error').hidden=false; return; }
   const volver='asientos.html?'+new URLSearchParams({pelicula:ctx.pelicula.id,funcion:ctx.funcion.id,fecha:ctx.funcion.fechaISO,asientos:ctx.asientos.join(',')});
   $('volver-asientos').href=volver;
   if (API.choqueDeAsientos(ctx.funcion.id,ctx.asientos)) {

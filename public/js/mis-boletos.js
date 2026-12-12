@@ -3,10 +3,12 @@
    boleto grande, descarga y compartir. Ajustado al diseño conceptual.
    Muestra las reservaciones guardadas en esta pestaña (sessionStorage).
 */
-(function () {
+(async function () {
   'use strict';
+  await window.CinePassReservaLista;
   const API = window.CinePassReserva;
   const $ = id => document.getElementById(id);
+  if (!API) { $('lista-vacia').hidden=false; $('lista-vacia').textContent='No se pudo consultar el catálogo del servidor. Recarga la página. Tus boletos DEMO no se han borrado.'; $('detalle-vacio').hidden=false; return; }
   const params = new URLSearchParams(location.search);
 
   let filtro = 'activos';
