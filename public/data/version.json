@@ -1,7 +1,7 @@
 {
-  "version": "0.6.0",
-  "nombre": "Tu asiento",
+  "version": "0.7.0",
+  "nombre": "Tras bambalinas",
   "estado": "Prototipo público",
   "fecha": "2026-12-12",
-  "descripcion": "Seis de siete pantallas integradas. Flujo completo de reservación DEMO para las seis películas, desde Cartelera hasta Mis boletos. Administración pendiente de integración."
+  "descripcion": "Siete de siete pantallas integradas. Flujo de reservación y panel administrativo en modo DEMO. Primera fase completada; base de datos, API REST y CRUD pendientes."
 }

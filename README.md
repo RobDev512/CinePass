@@ -1,10 +1,10 @@
 # CinePass 🎬
 
-**Versión actual: v0.6.0 — Tu asiento** · Prototipo público.
+**Versión actual: v0.7.0 — Tras bambalinas** · Prototipo público.
 
-Proyecto final de **Programación Web**.
+Proyecto final de **Programación Web** — Equipo 5: Los HTTPepes.
 
-CinePass es una aplicación web para consultar películas, elegir funciones, seleccionar asientos y gestionar reservaciones y boletos digitales. Actualmente se han integrado seis de las siete interfaces previstas: Inicio, Cartelera, Confirmación, Mis boletos, Detalle de película y Selección de asientos. Las reservaciones son una demostración temporal en el navegador; el sistema real todavía no está implementado.
+CinePass es una aplicación web para consultar películas, elegir funciones, seleccionar asientos y gestionar reservaciones y boletos digitales. Actualmente se han integrado las siete interfaces previstas: Inicio, Cartelera, Confirmación, Mis boletos, Detalle de película, Selección de asientos y Administración. Las reservaciones son una demostración temporal en el navegador; el sistema real todavía no está implementado.
 
 ## Tecnologías
 
@@ -85,6 +85,7 @@ CinePass funcionando en http://localhost:3000
 - **Detalle:** http://localhost:3000/detalle-pelicula.html?pelicula=sombras
 - **Confirmación (DEMO):** http://localhost:3000/confirmacion.html
 - **Mis boletos (DEMO):** http://localhost:3000/mis-boletos.html
+- **Administración (DEMO):** http://localhost:3000/admin.html
 - **Prueba del servidor (JSON):** http://localhost:3000/api/salud
 
 La última dirección debe mostrar un objeto JSON con `"estado": "Funcionando"`.
@@ -139,7 +140,7 @@ En GitHub, crea un **Pull Request** desde tu rama hacia `main` para revisar e in
 
 ## Versiones y roadmap
 
-CinePass utiliza versiones con nombre. La actual es **v0.6.0 — Tu asiento**. Cada versión hasta v0.7.0 representa la integración de una pantalla; las versiones v0.3.0 y v0.4.0 se publicaron juntas. Las versiones v0.8.0 a v1.0.0 se reservan para la implementación funcional y las pruebas finales.
+CinePass utiliza versiones con nombre. La actual es **v0.7.0 — Tras bambalinas**. Cada versión hasta v0.7.0 representa la integración de una pantalla; las versiones v0.3.0 y v0.4.0 se publicaron juntas. Las versiones v0.8.0 a v1.0.0 se reservan para la implementación funcional y las pruebas finales.
 
 | Versión | Nombre | Alcance | Estado |
 | --- | --- | --- | --- |
@@ -149,7 +150,7 @@ CinePass utiliza versiones con nombre. La actual es **v0.6.0 — Tu asiento**. C
 | v0.4.0 | Boleto en mano | Mis boletos DEMO | Publicada |
 | v0.5.0 | Elige tu función | Detalle | Publicada |
 | v0.6.0 | Tu asiento | Selección de asientos | Publicada |
-| v0.7.0 | Tras bambalinas | Administración (interfaz) | En desarrollo |
+| v0.7.0 | Tras bambalinas | Administración (interfaz) | Publicada |
 | v0.8.0 | Sistema conectado | Base de datos, API y primer CRUD | Planeada |
 | v0.9.0 | Reservación conectada | CRUD e integración de reservaciones y boletos | Planeada |
 | v1.0.0 | Estreno oficial | Pruebas, demostración y entrega | Objetivo |
@@ -175,9 +176,9 @@ Los siguientes materiales ayudan a organizar el trabajo y visualizar el resultad
 - **Confirmación y Mis boletos (Iván Vladimir, integradas por Robert):** interfaces publicadas con reservaciones DEMO en sessionStorage, validaciones del cliente, boleto digital y QR de ejemplo. No representan un sistema de compra real.
 - **Detalle de película (Lance, integrado por Robert):** ficha dinámica de las seis películas, selección de fechas y horarios DEMO, recomendaciones y navegación desde Inicio y Cartelera.
 - **Selección de asientos (Lance, integrada por Robert):** mapa de 80 butacas, selección de hasta seis asientos, cálculo del importe y conexión con Confirmación y Mis boletos en modo DEMO.
-- **Administración (Jorge):** interfaz pendiente de integración.
+- **Administración (Jorge, integrada por Robert):** panel con estadísticas DEMO, tablas, búsqueda, ordenamiento, paginación y formularios de preparación para el CRUD de películas, funciones, salas y reservaciones.
 - **Servidor Express:** operativo con la ruta de prueba `/api/salud`.
-- **Base de datos, API REST completa y CRUD (Robert):** pendientes hasta integrar las siete interfaces.
+- **Base de datos, API REST completa y CRUD (Robert):** siguiente etapa de desarrollo, tras completar las siete interfaces.
 
 La entrega final deberá demostrar las siete pantallas funcionales (la rúbrica exige cinco o más), HTML semántico, CSS consistente, navegación, JavaScript/DOM y fetch, formularios validados, API REST GET/POST/PUT/DELETE, CRUD persistente desde la interfaz, colaboración en GitHub y video funcional de 12 a 15 minutos. La lista de control de los diez criterios y sus 100 puntos se encuentra en [ROADMAP.md](public/docs/ROADMAP.md).
 
@@ -196,3 +197,13 @@ la iluminación cinematográfica decorativa de la sala.
 
 Estas mejoras no sustituyen los requisitos de la rúbrica.
 El funcionamiento base no depende de ellas.
+
+
+### Extras de Administración
+
+- public/css/extras/admin-extras.css
+- public/img/extras/admin/
+
+Ilustraciones cinematográficas e iconos decorativos independientes
+del funcionamiento base del panel administrativo.
+
