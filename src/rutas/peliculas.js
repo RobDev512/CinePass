@@ -1,6 +1,8 @@
 const express = require('express');
 const peliculas = require('../datos/peliculas');
 const router = express.Router();
+// Las películas iniciales todavía tienen referencias en funciones y reservas DEMO.
+const idsDemo = new Set(peliculas.map(p => p.id));
 
 const clasificaciones = ['AA', 'A', 'B', 'B15', 'C', 'D'];
 const estados = ['En cartelera', 'Próximamente'];
@@ -113,10 +115,11 @@ router.put('/:id', (req, res) => {
     res.status(200).json(actualizada);
 });
 
-// DELETE: baja en memoria. Las relaciones se validarán al integrar funciones.
+// DELETE: baja en memoria. Las películas iniciales están protegidas hasta migrar funciones y reservas.
 router.delete('/:id', (req, res) => {
     const indice = peliculas.findIndex(p => p.id === req.params.id);
     if (indice === -1) return res.status(404).json({ mensaje: 'Película no encontrada.' });
+    if (idsDemo.has(req.params.id)) return res.status(409).json({ mensaje: 'La película tiene referencias DEMO. Elimina únicamente películas nuevas hasta integrar funciones y reservaciones.' });
     peliculas.splice(indice, 1);
     res.status(200).json({ mensaje: 'Película eliminada.', id: req.params.id });
 });

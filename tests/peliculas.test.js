@@ -24,6 +24,7 @@ test('CRUD de películas y respuestas HTTP', async () => {
         assert.equal(inicial.codigo, 200);
         assert.equal(inicial.datos.length, 6);
         assert.equal((await peticion('GET', '/api/peliculas/sombras')).datos.nombre, 'Sombras del Faro');
+        assert.equal((await peticion('DELETE', '/api/peliculas/sombras')).codigo, 409);
         assert.equal((await peticion('GET', '/api/peliculas/no-existe')).codigo, 404);
         assert.equal((await peticion('POST', '/api/peliculas', {})).codigo, 400);
         assert.equal((await peticion('POST', '/api/peliculas', { ...ejemplo, duracion: '100' })).codigo, 400);
