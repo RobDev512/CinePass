@@ -1,0 +1,85 @@
+/* CinePass | Extras visuales de Administración. Desactivar esta hoja no afecta datos ni controles. */
+.pagina-admin .admin-stat { position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#142033 8%,#132031 55%,#20354a); }
+.pagina-admin .admin-stat::after { content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background-image:linear-gradient(90deg,#141e31 0%,#141e31ee 35%,#141e3155 62%,transparent 100%),var(--admin-arte);background-size:100% 100%,auto 113%;background-position:center,right center;background-repeat:no-repeat;opacity:.85; }
+.pagina-admin .admin-stat-peliculas { --admin-arte:url('../../img/extras/admin/peliculas.svg'); }
+.pagina-admin .admin-stat-funciones { --admin-arte:url('../../img/extras/admin/funciones.svg');background:linear-gradient(110deg,#141e31,#30192a); }
+.pagina-admin .admin-stat-reservaciones { --admin-arte:url('../../img/extras/admin/reservaciones.svg'); }
+.pagina-admin .admin-stat-ingresos { --admin-arte:url('../../img/extras/admin/ingresos.svg');background:linear-gradient(110deg,#141e31,#32202c); }
+.pagina-admin .admin-stat-icono { background:transparent;border-color:transparent; }
+.pagina-admin .admin-stat > div { position:relative;z-index:1;text-shadow:0 1px 5px #101827; }
+.pagina-admin .admin-panel { background:linear-gradient(145deg,#182437,#141e31 50%,#111b2d);box-shadow:0 10px 26px #060b1460;border-color:#39475c; }
+.pagina-admin .admin-pestana.activa,.pagina-admin .admin-boton-guardar { background:linear-gradient(105deg,#ff455e,#ef3f52);box-shadow:0 3px 13px #ef3f5228; }
+.pagina-admin .admin-tabla th { background:linear-gradient(110deg,#24364c,#202b40); }
+.pagina-admin .admin-tabla-poster img { box-shadow:0 2px 7px #04090d88; }
+.pagina-admin .admin-recientes-tabla td:first-child { position:relative;padding-left:23px; }
+.pagina-admin .admin-recientes-tabla td:first-child:not([colspan])::before { content:"";position:absolute;left:1px;top:50%;transform:translateY(-50%);width:19px;height:16px;background:url('../../img/extras/admin/ticket.svg') center/contain no-repeat; }
+.pagina-admin .admin-recientes-tabla td[colspan] { padding-left:5px; }
+@media(max-width:450px) { .pagina-admin .admin-stat::after { opacity:.48;background-size:100% 100%,auto 90%;background-position:center,right bottom; } }
+@media(prefers-reduced-motion:no-preference) { .pagina-admin .admin-boton,.pagina-admin .admin-pestana { transition:background-color .18s,box-shadow .18s; } }
+
+/* Composition du boceto: arte anclado a la derecha y texto sobre zona oscura. */
+.pagina-admin .admin-stat { border-color:#465466;background:linear-gradient(110deg,#192735,#101b2b 65%,#1d3949);box-shadow:inset 0 1px 0 #ffffff08; }
+.pagina-admin .admin-stat::after { opacity:1;background-image:linear-gradient(90deg,#182534 0%,#142130ed 32%,#111c2b75 52%,#101b2b00 75%),var(--admin-arte);background-size:100% 100%,auto 140%;background-position:center,right -8px center; }
+.pagina-admin .admin-stat-funciones { background:linear-gradient(110deg,#192735,#101b2b 60%,#331628); }
+.pagina-admin .admin-stat-funciones::after { background-size:100% 100%,auto 115%;background-position:center,right bottom; }
+.pagina-admin .admin-stat-reservaciones::after { background-size:100% 100%,auto 125%;background-position:center,right -6px center; }
+.pagina-admin .admin-stat-ingresos::after { background-size:100% 100%,auto 118%;background-position:center,right -14px bottom; }
+.pagina-admin .admin-stat > div { text-shadow:0 2px 5px #07101c,0 0 12px #07101c; }
+.pagina-admin .admin-stat-icono { border:0; }
+.pagina-admin .admin-panel { background:linear-gradient(125deg,#192735,#101b2b 78%);border-color:#465466;box-shadow:inset 0 1px 0 #ffffff07; }
+.pagina-admin .admin-pestana { box-shadow:inset 0 1px 0 #ffffff09; }
+.pagina-admin .admin-reciente-boletos { border:1px solid #526174;background:#263443;border-radius:999px; }
+@media(max-width:450px) { .pagina-admin .admin-stat::after { opacity:.8;background-size:100% 100%,auto 82%;background-position:center,right -32px top; }.pagina-admin .admin-stat > div { z-index:1; }.pagina-admin .admin-stat-cambio { max-width:135px; } }
+@media(max-width:450px) { .pagina-admin .admin-stat::after { opacity:.62;background-image:linear-gradient(90deg,#142130cc 0%,#14213080 48%,transparent 100%),var(--admin-arte); } }
+
+/* Iconos del boceto. La máscara conserva el color de cada control. */
+@supports (mask-image: url("")) {
+.pagina-admin .admin-stat-peliculas .admin-icon,
+.pagina-admin [data-modulo="peliculas"] .admin-icon {
+    mask: url("../../img/extras/admin/icono-claqueta.svg") center / contain no-repeat;
+    background-color: currentColor;
+  }
+.pagina-admin .admin-stat-funciones .admin-icon,
+.pagina-admin [data-modulo="funciones"] .admin-icon {
+    mask: url("../../img/extras/admin/icono-boleto.svg") center / contain no-repeat;
+    background-color: currentColor;
+  }
+.pagina-admin [data-modulo="salas"] .admin-icon {
+    mask: url("../../img/extras/admin/icono-butaca.svg") center / contain no-repeat;
+    background-color: currentColor;
+  }
+.pagina-admin [data-modulo="reservaciones"] .admin-icon {
+    mask: url("../../img/extras/admin/icono-calendario.svg") center / contain no-repeat;
+    background-color: currentColor;
+  }
+.pagina-admin .admin-stat-reservaciones .admin-icon {
+    mask: url("../../img/extras/admin/icono-grupo.svg") center / contain no-repeat;
+    background-color: currentColor;
+  }
+.pagina-admin .admin-stat-ingresos .admin-icon {
+    mask: url("../../img/extras/admin/icono-monedas.svg") center / contain no-repeat;
+    background-color: currentColor;
+  }
+  .pagina-admin :is(.admin-stat-icono, .admin-pestana) .admin-icon > * { visibility: hidden; }
+}
+@media (min-width: 701px) { .pagina-admin .admin-stat-icono .admin-icon { width: 42px; height: 42px; } }
+
+@supports (mask-image: url("")) {
+  .pagina-admin .admin-cabecera-icono .admin-icon {
+    mask: url("../../img/extras/admin/icono-engranaje.svg") center / contain no-repeat;
+    background-color: currentColor;
+  }
+  .pagina-admin #titulo-recientes .admin-icon {
+    mask: url("../../img/extras/admin/icono-historial.svg") center / contain no-repeat;
+    background-color: currentColor;
+    width: 21px;
+    height: 21px;
+  }
+  .pagina-admin :is(.admin-cabecera-icono, #titulo-recientes) .admin-icon > * {
+    visibility: hidden;
+  }
+}
+.pagina-admin .admin-recientes-tabla td:first-child:not([colspan])::before {
+  width: 20px;
+  height: 20px;
+}

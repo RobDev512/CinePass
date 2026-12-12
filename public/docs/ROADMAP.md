@@ -1,12 +1,12 @@
 # Roadmap de CinePass
 
-**Versión actual: v0.6.0 — Tu asiento**  
+**Versión actual: v0.7.0 — Tras bambalinas**  
 **Estado:** Prototipo público  
 **Actualizado:** 12 de diciembre de 2026
 
 CinePass se desarrolla en dos fases. De v0.1.0 a v0.7.0 se integran las siete pantallas, una por hito. De v0.8.0 a v1.0.0 se implementa el sistema funcional y se comprueba la rúbrica. Las fechas futuras no están fijadas.
 
-Publicada significa que la interfaz del hito está disponible; no acredita por sí sola el funcionamiento real, la persistencia o el cumplimiento de la rúbrica. Las etapas v0.3.0 y v0.4.0 se publicaron juntas. El progreso actual es de seis de siete interfaces integradas (no el porcentaje de desarrollo total). GitHub Pages sirve el frontend estático; el backend Express se ejecutará por separado.
+Publicada significa que la interfaz del hito está disponible; no acredita por sí sola el funcionamiento real, la persistencia o el cumplimiento de la rúbrica. Las etapas v0.3.0 y v0.4.0 se publicaron juntas. El progreso actual es de siete de siete interfaces integradas (no el porcentaje de desarrollo total). GitHub Pages sirve el frontend estático; el backend Express se ejecutará por separado.
 
 Las etapas alimentan la vista visual de `roadmap.html`. Estados: Publicada, En desarrollo, Planeada y Objetivo.
 
@@ -121,18 +121,34 @@ La disponibilidad y las reservaciones actuales son simuladas dentro de la sesió
 ---
 
 ## v0.7.0 — Tras bambalinas
-**Estado:** En desarrollo  
-**Responsables:** Jorge (interfaz), Robert (integración)  
-**Objetivo:** Incorporar la interfaz de Administración y completar las siete pantallas.
+**Estado:** Publicada
+**Responsables:** Jorge (interfaz), Robert (integración)
+**Objetivo:** Incorporar Administración y completar las siete interfaces.
 
-### En desarrollo
-- [ ] Interfaz para consultar y gestionar películas, salas, funciones y reservaciones con datos de ejemplo.
-- [ ] Formularios y controles visuales de creación, edición y eliminación.
-- [ ] Integración de la séptima pantalla con la identidad visual común.
-- [ ] Revisión de la estructura HTML, CSS, navegación, formularios y JavaScript en las siete pantallas.
+### Implementado en DEMO
+- [x] Panel administrativo con cuatro módulos.
+- [x] Consulta del catálogo compartido de seis películas.
+- [x] Consulta de funciones, salas y reservaciones de la sesión.
+- [x] Estadísticas calculadas dinámicamente.
+- [x] Búsqueda, ordenamiento de películas y paginación.
+- [x] Formularios de preparación y validaciones para el futuro CRUD.
+- [x] Tabla de reservaciones recientes.
+- [x] Navegación entre las siete pantallas.
+- [x] Identidad visual y diseño responsivo.
+
+### Mejoras adicionales
+- [x] Ilustraciones cinematográficas en las tarjetas.
+- [x] Iconos decorativos de reservaciones.
+- [x] Recursos opcionales organizados en css/extras/ e img/extras/.
 
 ### Dependencias
-- Esta etapa no incluye el CRUD real ni permisos de servidor. Jorge desarrolla la interfaz; Robert desarrolla el backend, la API y la base de datos después de integrar las siete pantallas.
+- [ ] Conectar los formularios a la API REST.
+- [ ] Implementar el CRUD persistente.
+- [ ] Implementar permisos administrativos.
+- [ ] Validar operaciones y relaciones en el servidor.
+
+La primera fase de interfaces queda completada.
+Los formularios administrativos todavía no guardan modificaciones.
 
 ---
 
