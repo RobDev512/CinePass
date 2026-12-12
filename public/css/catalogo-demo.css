@@ -39,3 +39,6 @@ body.pagina-cartelera #lista-peliculas { grid-template-columns: repeat(3,minmax(
 @media (max-width: 640px) {
   body.pagina-cartelera #lista-peliculas { grid-template-columns: minmax(0,1fr); }
 }
+
+/* Enlace de Detalle y acceso provisional a la reserva DEMO, en filas separadas. */
+body.pagina-base .tarjeta .enlace-demo-reserva { display:table; margin-top:10px; }

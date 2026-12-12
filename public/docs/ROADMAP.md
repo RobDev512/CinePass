@@ -1,12 +1,12 @@
 # Roadmap de CinePass
 
-**Versión actual: v0.4.0 — Boleto en mano**  
+**Versión actual: v0.5.0 — Elige tu función**  
 **Estado:** Prototipo público  
-**Actualizado:** 23 de noviembre de 2026
+**Actualizado:** 12 de diciembre de 2026
 
 CinePass se desarrolla en dos fases. De v0.1.0 a v0.7.0 se integran las siete pantallas, una por hito. De v0.8.0 a v1.0.0 se implementa el sistema funcional y se comprueba la rúbrica. Las fechas futuras no están fijadas.
 
-Publicada significa que la interfaz del hito está disponible; no acredita por sí sola el funcionamiento real, la persistencia o el cumplimiento de la rúbrica. Las etapas v0.3.0 y v0.4.0 se publican juntas en esta actualización. El progreso actual es de cuatro de siete interfaces integradas (no el porcentaje de desarrollo total). GitHub Pages sirve el frontend estático; el backend Express se ejecutará por separado.
+Publicada significa que la interfaz del hito está disponible; no acredita por sí sola el funcionamiento real, la persistencia o el cumplimiento de la rúbrica. Las etapas v0.3.0 y v0.4.0 se publicaron juntas. El progreso actual es de cinco de siete interfaces integradas (no el porcentaje de desarrollo total). GitHub Pages sirve el frontend estático; el backend Express se ejecutará por separado.
 
 Las etapas alimentan la vista visual de `roadmap.html`. Estados: Publicada, En desarrollo, Planeada y Objetivo.
 
@@ -73,15 +73,23 @@ Las etapas alimentan la vista visual de `roadmap.html`. Estados: Publicada, En d
 ---
 
 ## v0.5.0 — Elige tu función
-**Estado:** En desarrollo  
+**Estado:** Publicada  
 **Responsables:** Lance (interfaz), Robert (integración)  
-**Objetivo:** Incorporar Detalle de película y conectarlo con el catálogo.
+**Objetivo:** Incorporar Detalle de película y conectarlo con el catálogo compartido.
 
-### En desarrollo
-- [ ] Ficha con cartel, sinopsis, clasificación y duración.
-- [ ] Selección de fecha, horario y sala con datos temporales.
-- [ ] Navegación desde Inicio y Cartelera hacia Detalle y después a Asientos.
-- [ ] Homologar HTML semántico, CSS adaptable, encabezado y pie de página.
+### Implementado en DEMO
+- [x] Ficha dinámica de las seis películas con cartel, sinopsis, clasificación y duración.
+- [x] Selección de fecha, horario y sala con datos temporales.
+- [x] Visualización del precio por boleto.
+- [x] Navegación desde Inicio y Cartelera hacia Detalle.
+- [x] Películas recomendadas con enlaces funcionales.
+- [x] HTML semántico, CSS adaptable, encabezado y pie de página homologados.
+- [x] Conservación de las aportaciones originales de Lance.
+
+### Pendiente
+- [ ] Habilitar la navegación hacia Selección de asientos en v0.6.0.
+- [ ] Incorporar tráileres adecuados cuando estén disponibles.
+- [ ] Conectar las funciones y películas a la API en las etapas funcionales.
 
 ---
 

@@ -1,10 +1,10 @@
 # CinePass 🎬
 
-**Versión actual: v0.4.0 — Boleto en mano** · Prototipo público.
+**Versión actual: v0.5.0 — Elige tu función** · Prototipo público.
 
 Proyecto final de **Programación Web**.
 
-CinePass es una aplicación web para consultar películas, elegir funciones, seleccionar asientos y gestionar reservaciones y boletos digitales. Actualmente se han integrado cuatro de las siete interfaces previstas: Inicio, Cartelera, Confirmación y Mis boletos. Las reservaciones son una demostración temporal en el navegador; el sistema real todavía no está implementado.
+CinePass es una aplicación web para consultar películas, elegir funciones, seleccionar asientos y gestionar reservaciones y boletos digitales. Actualmente se han integrado cinco de las siete interfaces previstas: Inicio, Cartelera, Confirmación, Mis boletos y Detalle de película. Las reservaciones son una demostración temporal en el navegador; el sistema real todavía no está implementado.
 
 ## Tecnologías
 
@@ -82,6 +82,7 @@ CinePass funcionando en http://localhost:3000
 
 - **Inicio:** http://localhost:3000/
 - **Cartelera:** http://localhost:3000/cartelera.html
+- **Detalle:** http://localhost:3000/detalle-pelicula.html?pelicula=sombras
 - **Confirmación (DEMO):** http://localhost:3000/confirmacion.html
 - **Mis boletos (DEMO):** http://localhost:3000/mis-boletos.html
 - **Prueba del servidor (JSON):** http://localhost:3000/api/salud
@@ -138,7 +139,7 @@ En GitHub, crea un **Pull Request** desde tu rama hacia `main` para revisar e in
 
 ## Versiones y roadmap
 
-CinePass utiliza versiones con nombre. La actual es **v0.4.0 — Boleto en mano**. Cada versión hasta v0.7.0 representa la integración de una pantalla; las versiones v0.3.0 y v0.4.0 se publican juntas. Las versiones v0.8.0 a v1.0.0 se reservan para la implementación funcional y las pruebas finales.
+CinePass utiliza versiones con nombre. La actual es **v0.5.0 — Elige tu función**. Cada versión hasta v0.7.0 representa la integración de una pantalla; las versiones v0.3.0 y v0.4.0 se publican juntas. Las versiones v0.8.0 a v1.0.0 se reservan para la implementación funcional y las pruebas finales.
 
 | Versión | Nombre | Alcance | Estado |
 | --- | --- | --- | --- |
@@ -146,7 +147,7 @@ CinePass utiliza versiones con nombre. La actual es **v0.4.0 — Boleto en mano*
 | v0.2.0 | Primera proyección | Cartelera | Publicada |
 | v0.3.0 | Reserva confirmada | Confirmación DEMO | Publicada |
 | v0.4.0 | Boleto en mano | Mis boletos DEMO | Publicada |
-| v0.5.0 | Elige tu función | Detalle | En desarrollo |
+| v0.5.0 | Elige tu función | Detalle | Publicada |
 | v0.6.0 | Tu asiento | Selección de asientos | En desarrollo |
 | v0.7.0 | Tras bambalinas | Administración (interfaz) | En desarrollo |
 | v0.8.0 | Sistema conectado | Base de datos, API y primer CRUD | Planeada |
@@ -172,7 +173,8 @@ Los siguientes materiales ayudan a organizar el trabajo y visualizar el resultad
 
 - **Inicio y Cartelera (Robert):** versión V2, seis películas ficticias con carteles temporales, navegación, diseño adaptable y filtros.
 - **Confirmación y Mis boletos (Iván Vladimir, integradas por Robert):** interfaces publicadas con reservaciones DEMO en sessionStorage, validaciones del cliente, boleto digital y QR de ejemplo. No representan un sistema de compra real.
-- **Detalle y selección de asientos (Lance):** pendientes de integración.
+- **Detalle de película (Lance, integrado por Robert):** ficha dinámica de las seis películas, selección de fechas y horarios DEMO, recomendaciones y navegación desde Inicio y Cartelera.
+- **Selección de asientos (Lance):** pendiente de integración.
 - **Administración (Jorge):** interfaz pendiente de integración.
 - **Servidor Express:** operativo con la ruta de prueba `/api/salud`.
 - **Base de datos, API REST completa y CRUD (Robert):** pendientes hasta integrar las siete interfaces.

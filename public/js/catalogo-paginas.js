@@ -33,8 +33,9 @@
     content.append(crear('span','categoria',p.genero),crear(encabezado,'',p.nombre),
       crear('p','',p.duracion + ' min · Clasificación ' + p.clasificacion));
 
-    // Lance desarrolla Detalle/Asientos; este enlace NO finge que ya están listos.
-    const detalle = crear('span','detalle-pendiente','Detalle de película: en desarrollo');
+    const detalle = crear('a','enlace-tarjeta','Ver detalles →');
+    detalle.href = 'detalle-pelicula.html?' + new URLSearchParams({pelicula:p.id}).toString();
+    detalle.setAttribute('aria-label','Ver detalles de ' + p.nombre);
     content.appendChild(detalle);
 
     if (p.funcionDemo) {

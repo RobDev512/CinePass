@@ -1,0 +1,90 @@
+/* CinePass — interacciones de Detalle, a partir de la interfaz de Lance.
+   Sin API ni persistencia real. No modifica las reservaciones existentes. */
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const crear = (tag,clase,texto) => {
+    const e = document.createElement(tag);
+    if (clase) e.className = clase;
+    if (texto !== undefined) e.textContent = texto;
+    return e;
+  };
+  const catalogo = window.CinePassCatalogo;
+  const proveedor = window.CinePassFuncionesDemo;
+  const formatos = window.CinePassReserva;
+  const params = new URLSearchParams(location.search);
+  const id = params.get('pelicula');
+  const pelicula = catalogo && Object.hasOwn(catalogo.porId,id) ? catalogo.porId[id] : null;
+  if (!pelicula || !proveedor || !formatos) {
+    $('detalle-error').hidden = false;
+    if (!proveedor || !formatos) $('mensaje-error').textContent = 'No se pudieron cargar los datos de demostración. Regresa a Cartelera e inténtalo de nuevo.';
+    return;
+  }
+  document.title = pelicula.nombre + ' | CinePass';
+  $('cartel-pelicula').src = pelicula.cartel;
+  $('cartel-pelicula').alt = 'Cartel de ' + pelicula.nombre;
+  $('titulo-pelicula').textContent = pelicula.nombre;
+  $('clasificacion-pelicula').textContent = pelicula.clasificacion;
+  $('duracion-pelicula').textContent = pelicula.duracion + ' min';
+  $('genero-pelicula').textContent = pelicula.generoDetalle || pelicula.genero;
+  $('sinopsis-pelicula').textContent = pelicula.sinopsis || 'Sinopsis próximamente.';
+  if (Number.isFinite(pelicula.calificacion)) {
+    $('puntaje-pelicula').textContent = pelicula.calificacion.toFixed(1);
+    $('votos-pelicula').textContent = '(' + new Intl.NumberFormat('es-MX').format(pelicula.votos) + ' calificaciones DEMO)';
+    $('calificacion-pelicula').hidden = false;
+  }
+  $('atajo-demo').hidden = pelicula.id !== 'sombras';
+  const imagenTrailer = crear('img'); imagenTrailer.alt = ''; imagenTrailer.src = pelicula.cartel;
+  $('trailer-portada').prepend(imagenTrailer);
+  const recomendaciones = catalogo.peliculas.filter(p => p.id !== id).slice(0,3);
+  recomendaciones.forEach(p => {
+    const articulo = crear('article','detalle-recomendada');
+    const enlace = crear('a'); enlace.href = 'detalle-pelicula.html?' + new URLSearchParams({pelicula:p.id}).toString();
+    const img = crear('img'); img.src = p.cartel; img.alt = 'Cartel de ' + p.nombre; img.loading = 'lazy';
+    const texto = crear('div','detalle-recomendada-texto');
+    texto.append(crear('h3','',p.nombre),crear('p','',p.genero + ' · ' + p.duracion + ' min'),crear('p','detalle-ver','Ver detalles →'));
+    enlace.append(img,texto); articulo.append(enlace); $('recomendaciones').append(articulo);
+  });
+  const funciones = proveedor.listar(pelicula.id);
+  const fechas = [...new Set(funciones.map(f=>f.fechaISO))];
+  let fecha = fechas[0] || null;
+  let seleccion = null;
+  function etiquetaFecha(iso) { const [y,m,d] = iso.split('-').map(Number); return new Intl.DateTimeFormat('es-MX',{weekday:'short',day:'numeric',month:'short'}).format(new Date(y,m-1,d,12)); }
+  function actualizarResumen() {
+    $('resumen-funcion').textContent = seleccion ? `${formatos.fechaLegible(seleccion.fechaISO)} · ${formatos.horaLegible(seleccion.hora)} · ${seleccion.sala} · ${formatos.dinero(pelicula.precioBoleto)} por boleto (DEMO)` : 'Selecciona un horario para consultar los datos de la función.';
+    // Contrato para la futura pantalla: ID de película y función, nunca datos personales.
+    $('seleccionar-asientos').dataset.pelicula = pelicula.id;
+    $('seleccionar-asientos').dataset.funcion = seleccion ? seleccion.id : '';
+    $('seleccionar-asientos').disabled = true; // Asientos aún no está integrado.
+  }
+  function renderFechas() {
+    $('fechas').replaceChildren();
+    fechas.forEach(f => {
+      const grupo = crear('div','dia'); const b = crear('button','',etiquetaFecha(f)); b.type = 'button'; b.dataset.fecha = f;
+      b.setAttribute('aria-pressed',String(f===fecha));
+      b.addEventListener('click',()=>{
+        if (fecha === f) return;
+        fecha = f; seleccion = null;
+        $('fechas').querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.fecha===fecha)));
+        renderFunciones();
+      });
+      grupo.append(b); $('fechas').append(grupo);
+    });
+  }
+  function renderFunciones() {
+    $('funciones').replaceChildren();
+    const disponibles = funciones.filter(f=>f.fechaISO===fecha);
+    if (!disponibles.length) $('funciones').append(crear('p','detalle-nota','No hay funciones DEMO disponibles para esta fecha.'));
+    disponibles.forEach(f=>{
+      const b=crear('button','sala'); b.type='button'; b.dataset.funcion=f.id; b.setAttribute('aria-pressed',String(seleccion?.id===f.id));
+      const icono=crear('img','ticket'); icono.src='img/lance/ticket-outline-svgrepo-com.svg'; icono.alt='';
+      const info=crear('span','funcion-info'); info.append(crear('strong','',formatos.horaLegible(f.hora)),crear('span','',f.sala)); b.append(icono,info);
+      b.addEventListener('click',()=>{
+        seleccion=f; $('funciones').querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.funcion===f.id))); actualizarResumen();
+      });
+      $('funciones').append(b);
+    });
+    actualizarResumen();
+  }
+  renderFechas(); renderFunciones(); $('ficha-pelicula').hidden=false;
+})();
