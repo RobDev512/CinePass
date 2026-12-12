@@ -1,0 +1,106 @@
+/* CinePass | Administración — adaptación del layout y estilos de Jorge (PR #6).
+   Estilos base: tarjetas, tabla, formulario y panel responsivo. */
+.pagina-admin { --admin-panel:#141e31; --admin-panel-claro:#1a263e; --admin-borde:#2c3850; color-scheme:dark; }
+.pagina-admin *, .pagina-admin *::before, .pagina-admin *::after { box-sizing:border-box; }
+.pagina-admin [hidden] { display:none !important; }
+.pagina-admin .visualmente-oculto { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap; }
+.admin-contenedor { width:min(1370px,92%);margin:0 auto;padding:28px 0 40px; }
+.admin-contenedor h1,.admin-contenedor h2 { font-family:var(--cp-site-heading);line-height:1.25; }
+.admin-contenedor h2 { font-size:21px;margin:0 0 4px; }
+.admin-contenedor p { margin:0; }
+.admin-icon { width:20px;height:20px;flex:none;vertical-align:middle; }
+.admin-cabecera { display:flex;align-items:center;gap:15px;margin-bottom:14px;flex-wrap:wrap; }
+.admin-cabecera h1 { margin:0;font-size:clamp(24px,3vw,36px); }
+.admin-cabecera p { color:var(--cp-site-muted);margin-top:4px; }
+.admin-cabecera-icono { display:grid;place-items:center;width:52px;height:52px;border:1px solid var(--admin-borde);border-radius:12px;background:var(--admin-panel);color:var(--cp-site-menta);flex:none; }
+.admin-cabecera-icono .admin-icon { width:30px;height:30px; }
+.admin-demo { margin-left:auto;display:inline-flex;border:1px solid #745b31;background:#342b20;color:#ffda8b;border-radius:99px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:.04em; }
+.admin-aviso { border:1px solid #3b465a;background:#151e2d;border-radius:8px;padding:10px 14px;font-size:13px;color:#bdc9db;margin-bottom:17px!important; }
+.admin-estadisticas { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px; }
+.admin-stat { min-width:0;display:flex;align-items:center;gap:14px;min-height:108px;padding:16px;border:1px solid var(--admin-borde);border-radius:12px;background:linear-gradient(115deg,var(--admin-panel),#192337); }
+.admin-stat-icono { display:grid;place-items:center;width:46px;height:46px;border:1px solid #2e5556;background:#163137;color:var(--cp-site-menta);border-radius:11px;flex:none; }
+.admin-stat-icono .admin-icon { width:28px;height:28px; }
+.admin-stat-funciones .admin-stat-icono,.admin-stat-ingresos .admin-stat-icono { color:#ff8791;background:#34232f;border-color:#693949; }
+.admin-stat h2 { font:800 15px var(--cp-site-body);margin:0 0 3px; }
+.admin-stat-valor { font-family:var(--cp-site-heading);font-size:clamp(20px,2vw,28px);font-weight:800;line-height:1.2;overflow-wrap:anywhere; }
+.admin-stat-cambio { font-size:12px;color:var(--cp-site-muted);margin-top:4px!important; }
+.admin-layout { display:grid;grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);gap:20px;align-items:start; }
+.admin-columna-principal,.admin-columna-lateral { display:flex;flex-direction:column;gap:16px;min-width:0; }
+.admin-pestanas { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px; }
+.admin-pestana { display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;padding:10px 6px;border:1px solid #3a465f;border-radius:9px;background:var(--admin-panel);color:var(--cp-site-texto);font:700 14px var(--cp-site-body);cursor:pointer; }
+.admin-pestana:hover { background:#25314b; }
+.admin-pestana.activa { background:var(--cp-site-coral);border-color:var(--cp-site-coral);color:#fff; }
+.admin-panel { min-width:0;padding:18px;border:1px solid var(--admin-borde);border-radius:12px;background:var(--admin-panel); }
+.admin-panel-cabecera { display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px; }
+.admin-panel-cabecera p,.admin-ayuda { color:var(--cp-site-muted);font-size:13px; }
+.admin-busqueda { width:min(240px,100%);position:relative; }
+.admin-busqueda .admin-icon { position:absolute;top:10px;left:10px;color:var(--cp-site-muted);width:17px;height:17px;pointer-events:none; }
+.admin-busqueda input,.admin-campo input,.admin-campo select { width:100%;min-width:0;padding:9px 11px;border:1px solid #3a465f;border-radius:8px;background:#1a263e;color:var(--cp-site-texto);font:inherit;font-size:14px; }
+.admin-busqueda input { padding-left:34px; }
+.admin-contenedor :is(input,select,button,a,[tabindex]):focus-visible { outline:2px solid #7af5d2;outline-offset:3px; }
+.admin-tabla-scroll { max-width:100%;overflow-x:auto; }
+.admin-tabla { width:100%;border-collapse:collapse;font-size:13px;min-width:620px; }
+.admin-tabla th { padding:11px 10px;text-align:left;white-space:nowrap;background:#202c43;font-weight:800; }
+.admin-tabla th:first-child { border-radius:7px 0 0 7px; }
+.admin-tabla th:last-child { border-radius:0 7px 7px 0; }
+.admin-tabla td { padding:9px 10px;border-bottom:1px solid var(--admin-borde);vertical-align:middle; }
+.admin-tabla tbody tr:last-child td { border-bottom:0; }
+.admin-tabla tbody tr:hover { background:#19253a; }
+.admin-tabla-poster { display:flex;align-items:center;gap:10px;font-weight:800;min-width:150px; }
+.admin-tabla-poster img { width:38px;height:50px;object-fit:contain;border:1px solid #344158;border-radius:5px;background:#0e1524;flex:none; }
+.admin-estado { display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border:1px solid #3a7669;border-radius:999px;background:#16342f;color:#b6f3e2;font-size:11px;font-weight:800;white-space:nowrap; }
+.admin-estado::before { content:'●';color:var(--cp-site-menta);font-size:9px; }
+.admin-estado-neutro { background:#263044;color:#c1cada;border-color:#4a5871; }
+.admin-estado-neutro::before { color:#adb8cb; }
+.admin-acciones { display:flex;gap:6px;white-space:nowrap; }
+.admin-boton { padding:6px 9px;border-radius:7px;background:transparent;font:700 12px var(--cp-site-body);cursor:pointer;color:var(--cp-site-texto); }
+.admin-boton-editar { border:1px solid #3b8d79;color:#a0efda; }
+.admin-boton-eliminar { border:1px solid #af4655;color:#ff9ba4; }
+.admin-boton-editar:hover { background:#16342f; }
+.admin-boton-eliminar:hover { background:#3a1822; }
+.admin-boton-neutro { border:1px solid #46536b; }
+.admin-panel-pie { display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap; }
+.admin-panel-pie p { font-size:13px;color:var(--cp-site-muted); }
+.admin-paginacion { display:flex;align-items:center;gap:7px; }
+.admin-paginacion button,.admin-paginacion span { display:grid;place-items:center;min-width:32px;height:32px;border:0;border-radius:7px;background:var(--admin-panel-claro);color:var(--cp-site-texto);font:800 15px var(--cp-site-body); }
+.admin-paginacion button { cursor:pointer; }
+.admin-paginacion button:disabled { opacity:.4;cursor:default; }
+.admin-paginacion .activa { background:var(--cp-site-coral);padding:0 8px; }
+.admin-vacio { text-align:center;color:var(--cp-site-muted);padding:25px 10px!important; }
+.admin-formulario { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 12px;margin-top:12px; }
+.admin-campo { min-width:0; }
+.admin-campo label { display:block;margin-bottom:5px;font-size:13px;font-weight:800; }
+.admin-campo-completo { grid-column:1/-1; }
+.admin-campo [aria-invalid="true"] { border-color:#ff7b89; }
+.requerido { color:#ff7c89; }
+.admin-boton-guardar { padding:11px;border:0;border-radius:8px;background:var(--cp-site-coral);color:#fff;font:800 14px var(--cp-site-body);cursor:pointer; }
+.admin-boton-guardar:hover { background:#d42e43; }
+.admin-mensaje { padding:10px 12px;margin-top:12px!important;border:1px solid #6f5b32;background:#2b271e;color:#ffda8b;border-radius:8px;font-size:13px;overflow-wrap:anywhere; }
+.admin-mensaje.error { border-color:#a74c59;background:#36232d;color:#ffb1ba; }
+.admin-recientes-cabecera { display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px; }
+.admin-recientes-cabecera h2 { font-size:17px; }
+.admin-recientes-cabecera .admin-icon { color:var(--cp-site-menta);width:18px;height:18px; }
+.admin-ver-todas { color:#ff9ba4;background:none;border:0;padding:5px 0;font:800 13px var(--cp-site-body);cursor:pointer; }
+/* Tabla de reservaciones y controles funcionales (base, sin extras). */
+.admin-recientes-scroll { max-width:100%;overflow-x:auto;margin-top:8px; }
+.admin-recientes-tabla { width:100%;border-collapse:collapse;font-size:12px;min-width:330px; }
+.admin-recientes-tabla th { color:var(--cp-site-muted);text-align:left;font-size:11px;padding:6px 5px;border-bottom:1px solid var(--admin-borde); }
+.admin-recientes-tabla td { padding:9px 5px;vertical-align:middle;border-bottom:1px solid var(--admin-borde);overflow-wrap:anywhere; }
+.admin-recientes-tabla tr:last-child td { border-bottom:0; }
+.admin-recientes-tabla th:last-child,.admin-recientes-tabla td:last-child { text-align:right; }
+.admin-reciente-folio { font-weight:800;color:#9deed9;display:block; }
+.admin-reciente-meta { display:block;font-size:10px;color:var(--cp-site-muted);margin-top:3px; }
+.admin-reciente-boletos { display:inline-block;background:var(--admin-panel-claro);border-radius:6px;padding:2px 6px;font-weight:700;white-space:nowrap; }
+.admin-orden { display:inline-flex;gap:6px;align-items:center;border:0;background:none;color:inherit;font:inherit;padding:0;cursor:pointer; }
+.admin-orden-icono { color:var(--cp-site-muted);font-size:14px; }
+.admin-tabla th[aria-sort="ascending"] .admin-orden-icono,.admin-tabla th[aria-sort="descending"] .admin-orden-icono { color:#8df5d8; }
+.admin-edicion-campos { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 12px; }
+.admin-edicion-campos input[readonly] { opacity:.78; }
+@media(max-width:450px) { .admin-edicion-campos { grid-template-columns:1fr; } }
+@media(max-width:1150px) { .admin-estadisticas { grid-template-columns:repeat(2,minmax(0,1fr)); } .admin-layout { grid-template-columns:1fr; } .admin-columna-lateral { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start; } }
+@media(max-width:700px) { .admin-columna-lateral { grid-template-columns:1fr; } .admin-demo { margin-left:0; } .admin-contenedor { padding-top:20px; } .admin-pestanas { grid-template-columns:repeat(2,minmax(0,1fr)); } .admin-panel { padding:13px; } }
+@media(max-width:450px) { .admin-estadisticas { gap:8px; } .admin-stat { flex-direction:column;align-items:flex-start;gap:8px;padding:12px;min-height:0; } .admin-stat-icono { width:34px;height:34px; } .admin-stat-icono .admin-icon { width:21px;height:21px; } .admin-stat-valor { font-size:20px; } .admin-formulario { grid-template-columns:1fr; } .admin-cabecera-icono { width:40px;height:40px; } }
+/* Mantener identificadores legibles sin romper las columnas. */
+.admin-recientes-tabla .admin-reciente-folio { font-size:11px;white-space:nowrap; }
+.admin-recientes-tabla .admin-reciente-fecha { display:block;white-space:nowrap; }
+.admin-recientes-tabla .admin-reciente-hora { display:block;white-space:nowrap; }
