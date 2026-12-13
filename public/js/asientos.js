@@ -9,7 +9,7 @@
   const query={pelicula:pelicula.id,funcion:funcion.id,fecha:funcion.fechaISO};
   const retorno='detalle-pelicula.html?'+new URLSearchParams(query);
   $('regresar-detalle').href=retorno;$('volver-funcion').href=retorno;
-  for(const id of ['asientos-poster','resumen-poster-asientos']){$(id).src=pelicula.cartel;$(id).alt='Cartel de '+pelicula.nombre;}
+  for(const id of ['asientos-poster','resumen-poster-asientos']){$(id).src=pelicula.cartel||'img/logo-cinepass.svg';$(id).alt='Cartel de '+pelicula.nombre;}
   for(const id of ['asientos-pelicula','compra-pelicula'])$(id).textContent=pelicula.nombre;
   for(const id of ['asientos-fecha','compra-fecha'])$(id).textContent=API.fechaLegible(funcion.fechaISO);
   for(const id of ['asientos-hora','compra-hora'])$(id).textContent=API.horaLegible(funcion.hora);

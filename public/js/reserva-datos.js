@@ -1,9 +1,9 @@
 /* CinePass | Datos y utilidades del flujo de reservación.
    Basado en el trabajo de Iván Vladimir (rama-ivan) y ajustado al diseño conceptual.
 
-   IMPORTANTE: todavía no hay API ni base de datos.
+   IMPORTANTE: catálogo y programación usan API, las reservaciones todavía no.
    - Las reservaciones se guardan en sessionStorage (solo en esta pestaña).
-   - Las funciones ficticias tienen fechas relativas al día actual para que
+   - La programación inicial tiene fechas relativas al día actual para que
      los filtros Activos / Próximos / Historial no muestren fechas vencidas como futuras.
 
    Contrato DEMO con la pantalla de Asientos (Lance):
@@ -13,6 +13,8 @@
 window.CinePassReservaLista = (async function () {
   'use strict';
   if (window.CinePassCatalogoListo && !await window.CinePassCatalogoListo) return null;
+
+  if (window.CinePassFuncionesLista && !await window.CinePassFuncionesLista) return null;
 
   const CLAVE_RESERVAS = 'cinepass_reservas_v3_claude';
   const CLAVE_ACTUAL = 'cinepass_reserva_actual_v3_claude';

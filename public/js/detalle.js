@@ -47,7 +47,7 @@
     enlace.append(img,texto); articulo.append(enlace); $('recomendaciones').append(articulo);
   });
   const funciones = pelicula.estado === 'Próximamente' ? [] : proveedor.listar(pelicula.id);
-  document.querySelector('.detalle-demo').textContent = window.CinePassCatalogoModo === 'demo' ? 'DATOS DE DEMOSTRACIÓN' : 'CATÁLOGO API · FUNCIONES DEMO';
+  document.querySelector('.detalle-demo').textContent = window.CinePassCatalogoModo === 'demo' ? 'DATOS DE DEMOSTRACIÓN' : 'CATÁLOGO Y FUNCIONES API · RESERVA DEMO';
   const fechas = [...new Set(funciones.map(f=>f.fechaISO))];
   let seleccion = funciones.find(f=>f.id===params.get('funcion') && (!params.has('fecha') || params.get('fecha')===f.fechaISO)) || null;
   let fecha = seleccion?.fechaISO || fechas[0] || null;

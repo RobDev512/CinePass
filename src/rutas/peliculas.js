@@ -1,6 +1,7 @@
 const express = require('express');
 const peliculas = require('../datos/peliculas');
 const router = express.Router();
+const { funciones, conflicto } = require('../datos/programacion');
 // Las películas iniciales todavía tienen referencias en funciones y reservas DEMO.
 const idsDemo = new Set(peliculas.map(p => p.id));
 
@@ -110,6 +111,8 @@ router.put('/:id', (req, res) => {
     if (existeNombre(req.body.nombre, req.params.id)) return res.status(409).json({ mensaje: 'Ya existe una película con ese nombre.' });
     const anterior = peliculas[indice];
     const actualizada = { ...anterior, ...campos(req.body) };
+    if (actualizada.duracion !== anterior.duracion && funciones.some(f => f.peliculaId === anterior.id && conflicto(f, actualizada.duracion, f.id, actualizada))) return res.status(409).json({mensaje:'La nueva duración cruza funciones programadas.'});
+    if (actualizada.estado === 'Próximamente' && funciones.some(f => f.peliculaId === anterior.id)) return res.status(409).json({mensaje:'Retira las funciones programadas antes de cambiar el estado.'});
     if (actualizada.genero !== anterior.genero) delete actualizada.generoDetalle;
     peliculas[indice] = actualizada;
     res.status(200).json(actualizada);
@@ -119,6 +122,7 @@ router.put('/:id', (req, res) => {
 router.delete('/:id', (req, res) => {
     const indice = peliculas.findIndex(p => p.id === req.params.id);
     if (indice === -1) return res.status(404).json({ mensaje: 'Película no encontrada.' });
+    if (funciones.some(f => f.peliculaId === req.params.id)) return res.status(409).json({mensaje: "La película tiene funciones asignadas."});
     if (idsDemo.has(req.params.id)) return res.status(409).json({ mensaje: 'La película tiene referencias DEMO. Elimina únicamente películas nuevas hasta integrar funciones y reservaciones.' });
     peliculas.splice(indice, 1);
     res.status(200).json({ mensaje: 'Película eliminada.', id: req.params.id });

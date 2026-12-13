@@ -65,7 +65,7 @@
     boton.setAttribute('aria-label', pelicula(r).nombre + ', ' + API.fechaLegible(r.fechaISO) + ', folio ' + r.folio);
 
     const img = el('img');
-    img.src = pelicula(r).cartel;
+    img.src = pelicula(r).cartel || 'img/logo-cinepass.svg';
     img.alt = '';
 
     const info = el('div', 'tarjeta-info');
@@ -108,7 +108,7 @@
     $('detalle-reserva').hidden = !r;
     if (!r) return;
     const partes = API.partesFecha(r.fechaISO);
-    $('boleto-cartel').src = pelicula(r).arteBoleto || pelicula(r).cartel;
+    $('boleto-cartel').src = pelicula(r).arteBoleto || pelicula(r).cartel || 'img/logo-cinepass.svg';
     $('boleto-dia').textContent = partes.dia;
     $('boleto-fecha').textContent = partes.resto;
     $('boleto-hora').textContent = API.horaLegible(r.hora);
@@ -165,7 +165,7 @@
     ctx.scale(S, S);
     try { await document.fonts.ready; } catch (_) {}
 
-    const [cartel, logo] = await Promise.all([cargarImagen(pelicula(r).arteBoleto || pelicula(r).cartel), cargarImagen('img/logo-cinepass-flujo.svg')]);
+    const [cartel, logo] = await Promise.all([cargarImagen(pelicula(r).arteBoleto || pelicula(r).cartel || 'img/logo-cinepass.svg'), cargarImagen('img/logo-cinepass-flujo.svg')]);
 
     // Fondo
     ctx.fillStyle = '#0c1322';

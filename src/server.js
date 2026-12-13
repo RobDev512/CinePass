@@ -1,6 +1,7 @@
 const express = require("express");
 const path = require("node:path");
 const rutasPeliculas = require("./rutas/peliculas");
+const { rutasSalas, rutasFunciones } = require("./rutas/programacion");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -19,6 +20,8 @@ app.get("/api/salud", (req, res) => {
 
 // API REST de películas.
 app.use("/api/peliculas", rutasPeliculas);
+app.use("/api/salas", rutasSalas);
+app.use("/api/funciones", rutasFunciones);
 
 // Los recursos de API desconocidos también responden en JSON.
 app.use("/api", (req, res) => {

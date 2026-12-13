@@ -1,19 +1,22 @@
 /* CinePass | Panel de Jorge, integrado por Robert. Películas mediante API REST; otros módulos DEMO. */
-(function () {
+(async function () {
   'use strict';
   const $ = id => document.getElementById(id);
-  const catalogo = window.CinePassCatalogo;
+  const catalogo = await window.CinePassCatalogoListo;
+  await window.CinePassReservaLista;
   const proveedor = window.CinePassFuncionesDemo;
   const reserva = window.CinePassReserva;
   if (!catalogo || !proveedor || !reserva) {
-    $('admin-contador').textContent = 'No se pudieron cargar los datos de demostración.';
+    $('admin-contador').textContent = 'No se pudieron cargar los datos. Recarga la página con Express funcionando.';
+    $('admin-aviso-api').textContent='No hay conexión con el catálogo o la programación.';
     return;
   }
   const vistaEstatica = location.protocol === 'file:' || location.hostname.endsWith('.github.io');
-  let peliculas = vistaEstatica ? [...catalogo.peliculas] : [];
+  let peliculas = [...catalogo.peliculas];
   let apiLista = false, ocupado = false, idEdicion = null;
-  const funciones = catalogo.peliculas.flatMap(p => proveedor.listar(p.id)).sort((a,b) => (a.fechaISO+a.hora).localeCompare(b.fechaISO+b.hora));
-  const salas = [...new Set(Object.values(proveedor.porId).map(f=>f.sala))].sort((a,b)=>a.localeCompare(b,'es',{numeric:true}));
+  let funciones = Object.values(proveedor.porId);
+  let salas = [...new Set(funciones.map(f=>f.sala))].sort((a,b)=>a.localeCompare(b,'es',{numeric:true})).map(nombre=>({id:nombre,nombre,capacidad:80}));
+  let idRegistro=null;
   // obtenerReservas reutiliza las reservas y ejemplos de Iván, en esta misma pestaña.
   let reservaciones = reserva.obtenerReservas();
   let modulo = 'peliculas', pagina = 1;
@@ -21,9 +24,9 @@
   const porPagina = 6;
   const modulos = {
     peliculas: { titulo:'Películas', descripcion:'Consulta y gestiona el catálogo de películas del servidor.', buscar:'Buscar película...', columnas:['Título','Género','Duración','Estado','Acciones'] },
-    funciones: { titulo:'Funciones', descripcion:'Consulta fechas, horarios y salas disponibles de ejemplo.', buscar:'Buscar película, fecha o sala...', columnas:['Película','Fecha','Horario','Sala','Precio DEMO','Acciones'] },
-    salas: { titulo:'Salas', descripcion:'Salas derivadas de las funciones DEMO. El mapa de referencia tiene 80 butacas.', buscar:'Buscar sala...', columnas:['Sala','Mapa DEMO','Funciones próximas','Acciones'] },
-    reservaciones: { titulo:'Reservaciones', descripcion:'Registros de esta pestaña, incluidos los ejemplos iniciales.', buscar:'Buscar folio, película o estado...', columnas:['Folio','Película','Función','Asientos','Estado','Importe DEMO','Acciones'] }
+    funciones: { titulo:'Funciones', descripcion:'Consulta y programa funciones del cine.', buscar:'Buscar película, fecha o sala...', columnas:['Película','Fecha','Horario','Sala','Precio por boleto','Acciones'] },
+    salas: { titulo:'Salas', descripcion:'Administra salas con el mapa de 80 butacas (A1–H10).', buscar:'Buscar sala...', columnas:['Sala','Capacidad','Funciones próximas','Acciones'] },
+    reservaciones: { titulo:'Reservaciones', descripcion:'Registros de esta pestaña, incluidos los ejemplos iniciales.', buscar:'Buscar folio, película o estado...', columnas:['Folio','Película','Función','Asientos','Estado','Importe DEMO'] }
   };
   const crear = (tag, clase, texto) => { const e = document.createElement(tag); if(clase)e.className=clase; if(texto!==undefined)e.textContent=texto; return e; };
   const normalizar = s => String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
@@ -34,14 +37,14 @@
   const textoEstado = r => estado(r)+(r.ejemplo?' · Ejemplo':' · DEMO');
   function actualizarEstadisticas() {
     $('stat-peliculas').textContent = apiLista || vistaEstatica ? peliculas.length : '—';
-    $('stat-funciones').textContent = funciones.length;
+    $('stat-funciones').textContent = funciones.filter(proveedor.vigente).length;
     $('stat-reservaciones').textContent = reservaciones.length;
     $('stat-ingresos').textContent = reserva.dinero(reservaciones.filter(r=>['confirmada','usada'].includes(r.estado)).reduce((s,r)=>s+importe(r),0));
   }
   function datos() {
     if(modulo==='peliculas')return peliculas;
-    if(modulo==='funciones')return funciones;
-    if(modulo==='salas')return salas.map(sala=>({sala,cantidad:funciones.filter(f=>f.sala===sala).length}));
+    if(modulo==='funciones')return funciones.slice().sort((a,b)=>(a.fechaISO+a.hora).localeCompare(b.fechaISO+b.hora));
+    if(modulo==='salas')return salas.map(s=>({...s,sala:s.nombre,cantidad:funciones.filter(f=>(f.salaId===s.id||vistaEstatica&&f.sala===s.nombre)&&proveedor.vigente(f)).length}));
     return reservaciones;
   }
   function valores(r) {
@@ -56,30 +59,36 @@
   function sincronizarControles() {
     const bloqueado = ocupado || !apiLista;
     $('admin-formulario').querySelectorAll('input,select,button').forEach(c=>c.disabled=bloqueado);
-    $('admin-recargar').hidden=vistaEstatica||modulo!=='peliculas';
+    $('admin-edicion').querySelectorAll('input,select,button').forEach(c=>c.disabled=bloqueado);
+    $('admin-recargar').hidden=vistaEstatica;
     $('admin-recargar').disabled=ocupado;
     document.querySelectorAll('[data-modulo],#admin-ver-todas').forEach(b=>b.disabled=ocupado);
     $('admin-guardar').textContent=idEdicion?'Guardar cambios':'Guardar película';
   }
-  async function peticion(metodo, id='', datos) {
+  async function peticion(metodo, id='', datos, recurso='peliculas') {
     const opciones={method:metodo,cache:'no-store'};
     if(datos!==undefined){opciones.headers={'Content-Type':'application/json'};opciones.body=JSON.stringify(datos);}
-    const respuesta=await fetch('/api/peliculas'+(id?'/'+encodeURIComponent(id):''),opciones);
+    const respuesta=await fetch('/api/'+recurso+(id?'/'+encodeURIComponent(id):''),opciones);
     const cuerpo=await respuesta.json().catch(()=>null);
     if(!respuesta.ok)throw new Error([cuerpo?.mensaje||'Error HTTP '+respuesta.status,...(Array.isArray(cuerpo?.errores)?cuerpo.errores:[])].join(' '));
     if(cuerpo===null)throw new Error('El servidor no devolvió JSON válido.');
     return cuerpo;
   }
   function estadoConexion() {
-    $('admin-aviso-api').textContent=vistaEstatica?'Vista estática de GitHub Pages: catálogo DEMO de solo lectura. Para usar el CRUD inicia Express.':apiLista?'Películas conectadas a Express (datos en memoria). Inicio, Cartelera y Detalle consultan la misma API; funciones y reservaciones siguen en DEMO. Sin autenticación ni persistencia.':ocupado?'Consultando la API de películas…':'API de películas no disponible. Verifica el servidor Express y pulsa Actualizar catálogo.';
-    if(modulo==='peliculas')$('admin-form-ayuda').textContent=apiLista?'Los cambios se guardan en la memoria del servidor hasta reiniciarlo.': 'Catálogo de solo lectura hasta conectar la API.';
+    $('admin-aviso-api').textContent=vistaEstatica?'GitHub Pages: datos DEMO de solo lectura.':apiLista?'Películas, salas y funciones conectadas a Express. Reservaciones DEMO de esta pestaña. Sin autenticación ni persistencia.':ocupado?'Consultando la API…':'API no disponible. Verifica Express y actualiza los datos.';
+    $('admin-form-ayuda').textContent=modulo==='reservaciones'?'Consulta de reservaciones DEMO. Las cancelaciones llegarán en v0.9.0.':apiLista?'Los cambios se guardan en memoria hasta reiniciar el servidor.':'Vista de solo lectura.';
   }
   function repintar(){actualizarEstadisticas();recientes();render();sincronizarControles();estadoConexion();}
+  async function consultarTodo(){
+    const listas=await Promise.all(['peliculas','salas','funciones'].map(r=>peticion('GET','',undefined,r)));
+    if(listas.some(x=>!Array.isArray(x)))throw new Error('Respuesta de API no válida.');
+    [peliculas,salas,funciones]=listas;apiLista=true;
+  }
   async function cargarPeliculas(){
     if(vistaEstatica||ocupado)return;
     ocupado=true;repintar();
-    try{const lista=await peticion('GET');if(!Array.isArray(lista))throw new Error('Se esperaba un arreglo de películas.');peliculas=lista;apiLista=true;limpiar();}
-    catch(error){apiLista=false;peliculas=[];mensaje('No se pudo cargar el catálogo. '+error.message,true);}
+    try{await consultarTodo();prepararPanel();}
+    catch(error){apiLista=false;mensaje('No se pudo actualizar la información. '+error.message,true);}
     finally{ocupado=false;repintar();}
   }
   function limpiar() {
@@ -98,50 +107,44 @@
     sincronizarControles();mensaje('Editando '+p.nombre+'. El identificador se conservará.');
     $('pelicula-titulo').focus();
   }
-  // Los borradores de los otros tres módulos siguen sin escritura.
-  const nombresModulo={funciones:'función',salas:'sala',reservaciones:'reservación'};
-  function prepararPanel() {
-    $('admin-mensaje').hidden=true;
-    $('admin-edicion').hidden=true;
-    $('admin-edicion-campos').replaceChildren();
-    $('admin-formulario').hidden=modulo!=='peliculas';
-    $('admin-edicion-vacio').hidden=modulo==='peliculas';
-    $('titulo-agregar').textContent=modulo==='peliculas'?'Agregar película':'Editar '+nombresModulo[modulo]+' (DEMO)';
-    $('admin-form-ayuda').textContent=modulo==='peliculas'?'Formulario de preparación. Guardar aún no modifica el catálogo.':'Vista previa de edición. No hay escritura de datos hasta conectar la API.';
-    if(modulo==='peliculas')limpiar();
-    $('admin-recargar').hidden=modulo!=='peliculas'||vistaEstatica;estadoConexion();
-  }
+  const nombresModulo={funciones:'función',salas:'sala'};
   function campoEdicion(id,label,tipo,valor,opciones=null,soloLectura=false) {
     const wrap=crear('div','admin-campo');const lab=crear('label','',label);lab.htmlFor='edicion-'+id;
     const control=crear(opciones?'select':'input');control.id=lab.htmlFor;control.name=id;
-    if(opciones) opciones.forEach(([v,t])=>{const opt=crear('option','',t);opt.value=v;control.append(opt);});else control.type=tipo;
-    control.value=valor;control.required=!soloLectura;
-    if(soloLectura)control.readOnly=true;
+    if(opciones){const vacio=crear('option','','Selecciona…');vacio.value='';control.append(vacio);opciones.forEach(([v,t])=>{const opt=crear('option','',t);opt.value=v;control.append(opt);});}else control.type=tipo;
+    control.value=valor??'';control.required=!soloLectura;control.readOnly=soloLectura;
     if(tipo==='text')control.maxLength=100;
     wrap.append(lab,control);$('admin-edicion-campos').append(wrap);return control;
   }
-  function editarRegistro(r) {
-    prepararPanel();$('admin-edicion-vacio').hidden=true;$('admin-edicion').hidden=false;
-    if(modulo==='funciones') {
-      campoEdicion('pelicula','Película','',r.peliculaId,catalogo.peliculas.map(p=>[p.id,p.nombre]));
-      campoEdicion('fecha','Fecha','date',r.fechaISO);
-      campoEdicion('hora','Horario','time',r.hora);
-      campoEdicion('sala','Sala','',r.sala,salas.map(s=>[s,s]));
-    } else if(modulo==='salas') {
-      campoEdicion('sala','Nombre de sala','text',r.sala);
-      campoEdicion('capacidad','Butacas del mapa actual','number','80',null,true);
-      campoEdicion('funciones','Funciones próximas','number',String(r.cantidad),null,true);
-    } else {
-      campoEdicion('folio','Folio','text',r.folio,null,true);
-      campoEdicion('pelicula','Película','text',nombre(r.peliculaId),null,true);
-      campoEdicion('asientos','Asientos reservados','text',r.asientos.join(', '),null,true);
-      campoEdicion('estado','Estado','',r.estado,[['confirmada','Confirmada'],['usada','Usada'],['cancelada','Cancelada']]);
+  function prepararPanel(r=null) {
+    $('admin-mensaje').hidden=true;idRegistro=r?.id||null;
+    $('admin-edicion-campos').replaceChildren();$('admin-formulario').hidden=modulo!=='peliculas';
+    $('admin-edicion').hidden=modulo==='peliculas'||modulo==='reservaciones';$('admin-edicion-vacio').hidden=modulo!=='reservaciones';
+    $('titulo-agregar').textContent=modulo==='reservaciones'?'Reservaciones (consulta)':modulo==='peliculas'?'Agregar película':(r?'Editar ':'Agregar ')+nombresModulo[modulo];
+    if(modulo==='peliculas')limpiar();
+    if(modulo==='funciones'){
+      campoEdicion('pelicula','Película','',r?.peliculaId,peliculas.filter(p=>p.estado!=='Próximamente').map(p=>[p.id,p.nombre]));
+      campoEdicion('sala','Sala','',r?.salaId,salas.map(s=>[s.id,s.nombre]));
+      campoEdicion('fecha','Fecha','date',r?.fechaISO);campoEdicion('hora','Horario','time',r?.hora);
+    }else if(modulo==='salas'){
+      campoEdicion('nombre','Nombre de sala','text',r?.nombre);
+      campoEdicion('capacidad','Capacidad (mapa fijo)','number','80',null,true);
     }
-    mensaje('Borrador de edición. Los cambios no se aplicarán a las funciones, salas ni reservaciones.');
-    $('admin-edicion').querySelector('input:not([readonly]),select')?.focus();
+    $('admin-edicion').querySelector('[type=submit]').textContent=r?'Guardar cambios':'Guardar '+(nombresModulo[modulo]||'');
+    sincronizarControles();estadoConexion();
   }
-  function accionRegistro(tr,r) {
-    const acciones=crear('div','admin-acciones');const b=crear('button','admin-boton admin-boton-editar','✎ Editar');b.type='button';b.setAttribute('aria-label','Preparar edición de '+(modulo==='funciones'?nombre(r.peliculaId)+' '+fecha(r):modulo==='salas'?r.sala:r.folio));b.addEventListener('click',()=>editarRegistro(r));acciones.append(b);celda(tr,acciones);
+  function tieneReserva(r){return modulo==='funciones'&&reservaciones.some(b=>b.funcionId===r.id&&b.estado!=='cancelada');}
+  function editarRegistro(r){if(!apiLista||ocupado)return;if(tieneReserva(r)){mensaje('La función tiene reservas DEMO en esta pestaña. No se permite cambiarla.',true);return;}prepararPanel(r);$('admin-edicion').querySelector('input:not([readonly]),select')?.focus();}
+  async function eliminarRegistro(r){
+    if(!apiLista||ocupado)return;if(tieneReserva(r)){mensaje('La función tiene reservas DEMO en esta pestaña.',true);return;}
+    if(!window.confirm('¿Eliminar este registro?'))return;
+    const recurso=modulo;ocupado=true;repintar();
+    try{await peticion('DELETE',r.id,undefined,recurso);await consultarTodo();prepararPanel();mensaje('Registro eliminado correctamente.');}
+    catch(error){mensaje('No se confirmó la operación. '+error.message,true);}
+    finally{ocupado=false;repintar();}
+  }
+  function accionRegistro(tr,r){
+    const acciones=crear('div','admin-acciones');for(const [clase,texto,fn] of [['editar','✎ Editar',editarRegistro],['eliminar','Eliminar',eliminarRegistro]]){const b=crear('button','admin-boton admin-boton-'+clase,texto);b.type='button';b.disabled=ocupado||!apiLista;b.addEventListener('click',()=>fn(r));acciones.append(b);}celda(tr,acciones);
   }
   const comparador = new Intl.Collator('es',{numeric:true,sensitivity:'base'});
   const clavesOrden=[p=>p.nombre,p=>p.generoDetalle||p.genero,p=>Number(p.duracion),p=>p.estado||'En cartelera'];
@@ -156,11 +159,11 @@
       const botonEliminar=crear('button','admin-boton admin-boton-eliminar','Eliminar');botonEliminar.type='button';botonEliminar.setAttribute('aria-label','Eliminar '+r.nombre);botonEliminar.disabled=ocupado||!apiLista;botonEliminar.addEventListener('click',()=>eliminarPelicula(r));
       acciones.append(botonEditar,botonEliminar);celda(tr,acciones);
     } else if(modulo==='funciones') {
-      [nombre(r.peliculaId),reserva.fechaLegible(r.fechaISO),reserva.horaLegible(r.hora),r.sala,reserva.dinero((peliculas.find(p=>p.id===r.peliculaId)||catalogo.porId[r.peliculaId]).precioBoleto)].forEach(v=>celda(tr,v));accionRegistro(tr,r);
+      [nombre(r.peliculaId),reserva.fechaLegible(r.fechaISO),reserva.horaLegible(r.hora),r.sala,reserva.dinero((peliculas.find(p=>p.id===r.peliculaId)||catalogo.porId[r.peliculaId])?.precioBoleto||0)].forEach(v=>celda(tr,v));accionRegistro(tr,r);
     } else if(modulo==='salas') {
-      [r.sala,'80 butacas de referencia',r.cantidad].forEach(v=>celda(tr,v));accionRegistro(tr,r);
+      [r.sala,r.capacidad+' butacas',r.cantidad].forEach(v=>celda(tr,v));accionRegistro(tr,r);
     } else {
-      [r.folio,nombre(r.peliculaId),fecha(r)+' · '+r.sala,r.asientos.join(', ')].forEach(v=>celda(tr,v));celda(tr,etiqueta(textoEstado(r),r.estado!=='confirmada'));celda(tr,reserva.dinero(importe(r)));accionRegistro(tr,r);
+      [r.folio,nombre(r.peliculaId),fecha(r)+' · '+r.sala,r.asientos.join(', ')].forEach(v=>celda(tr,v));celda(tr,etiqueta(textoEstado(r),r.estado!=='confirmada'));celda(tr,reserva.dinero(importe(r)));
     }
     return tr;
   }
@@ -171,8 +174,8 @@
     const paginas=Math.max(1,Math.ceil(filtrados.length/porPagina));pagina=Math.min(Math.max(1,pagina),paginas);
     const inicio=(pagina-1)*porPagina;const visibles=filtrados.slice(inicio,inicio+porPagina);
     const cabecera=crear('tr');cfg.columnas.forEach((c,i)=>{const th=crear('th','',c);th.scope='col';if(modulo==='peliculas'&&i<4){th.textContent='';th.setAttribute('aria-sort',orden.col===i?(orden.dir===1?'ascending':'descending'):'none');const b=crear('button','admin-orden',c);b.type='button';b.dataset.orden=i;b.setAttribute('aria-label','Ordenar por '+c+(orden.col===i?(orden.dir===1?', actualmente ascendente':', actualmente descendente'):''));const indicador=crear('span','admin-orden-icono',orden.col===i?(orden.dir===1?'↑':'↓'):'↕');indicador.setAttribute('aria-hidden','true');b.append(indicador);b.addEventListener('click',()=>ordenar(i));th.append(b);}cabecera.append(th);});$('admin-cabecera-tabla').replaceChildren(cabecera);
-    $('admin-caption').textContent=cfg.titulo+(modulo==='peliculas'&&apiLista?' API':' DEMO');$('admin-filas').replaceChildren(...visibles.map(fila));
-    if(!visibles.length){const tr=crear('tr');const td=crear('td','admin-vacio',modulo==='peliculas'&&!apiLista&&!vistaEstatica?(ocupado?'Cargando películas…':'No se pudo consultar la API.'):'No hay registros que coincidan con la búsqueda.');td.colSpan=cfg.columnas.length;tr.append(td);$('admin-filas').append(tr);}
+    $('admin-caption').textContent=cfg.titulo+(modulo!=='reservaciones'&&apiLista?' API':' DEMO');$('admin-filas').replaceChildren(...visibles.map(fila));
+    if(!visibles.length){const tr=crear('tr');const td=crear('td','admin-vacio',modulo!=='reservaciones'&&!apiLista&&!vistaEstatica?(ocupado?'Cargando datos…':'No se pudo consultar la API.'):'No hay registros que coincidan con la búsqueda.');td.colSpan=cfg.columnas.length;tr.append(td);$('admin-filas').append(tr);}
     $('admin-contador').textContent=visibles.length?`Mostrando ${inicio+1}–${inicio+visibles.length} de ${filtrados.length} registros${q?' (filtrados de '+lista.length+')':''}`:`Mostrando 0 de ${lista.length} registros`;
     $('admin-pagina').textContent=pagina+' / '+paginas;$('admin-anterior').disabled=pagina<=1;$('admin-siguiente').disabled=pagina>=paginas;
   }
@@ -199,16 +202,19 @@
   $('admin-anterior').addEventListener('click',()=>{pagina--;render();});$('admin-siguiente').addEventListener('click',()=>{pagina++;render();});
   $('admin-ver-todas').addEventListener('click',()=>{cambiarModulo('reservaciones');$('buscar-admin').focus();});
   $('admin-limpiar').addEventListener('click',limpiar);
-  $('admin-cancelar-edicion').addEventListener('click',prepararPanel);
-  $('admin-edicion').addEventListener('submit',e=>{
-    e.preventDefault();const campos=[...e.currentTarget.querySelectorAll('input:not([readonly]),select')];
-    const errores=campos.filter(c=>!c.value.trim()||!c.validity.valid);
-    campos.forEach(c=>c.setAttribute('aria-invalid',String(errores.includes(c))));
-    if(errores.length){mensaje('Completa los campos de edición con valores válidos.',true);errores[0].focus();return;}
-    mensaje('Borrador válido. No se guardó ningún cambio; la escritura se habilitará con la API y sus validaciones.');
+  $('admin-cancelar-edicion').addEventListener('click',()=>prepararPanel());
+  $('admin-edicion').addEventListener('submit',async e=>{
+    e.preventDefault();if(!apiLista||ocupado||!['salas','funciones'].includes(modulo))return;
+    const campos=[...e.currentTarget.querySelectorAll('input:not([readonly]),select')];const errores=campos.filter(c=>!c.value.trim()||!c.validity.valid);
+    campos.forEach(c=>c.setAttribute('aria-invalid',String(errores.includes(c))));if(errores.length){mensaje('Completa los campos obligatorios.',true);errores[0].focus();return;}
+    const recurso=modulo,id=idRegistro;
+    const datos=recurso==='salas'?{nombre:$('edicion-nombre').value.trim(),capacidad:80}:{peliculaId:$('edicion-pelicula').value,salaId:$('edicion-sala').value,fechaISO:$('edicion-fecha').value,hora:$('edicion-hora').value};
+    ocupado=true;repintar();try{await peticion(id?'PUT':'POST',id||'',datos,recurso);await consultarTodo();prepararPanel();$('buscar-admin').value='';mensaje(id?'Registro actualizado correctamente.':'Registro agregado correctamente.');}
+    catch(error){mensaje('No se confirmó el guardado. '+error.message,true);}finally{ocupado=false;repintar();}
   });
   async function eliminarPelicula(p){
     if(!apiLista||ocupado)return;
+    if(reservaciones.some(r=>r.peliculaId===p.id)){mensaje('La película tiene boletos DEMO en esta pestaña.',true);return;}
     if(!window.confirm('¿Eliminar «'+p.nombre+'» del catálogo?'))return;
     ocupado=true;repintar();
     try{await peticion('DELETE',p.id);peliculas=peliculas.filter(x=>x.id!==p.id);if(idEdicion===p.id)limpiar();mensaje('Película eliminada correctamente.');}
@@ -231,6 +237,7 @@
   $('admin-recargar').addEventListener('click',cargarPeliculas);
   // Al regresar desde otra página de la misma pestaña, reflejar cambios de la sesión.
   window.addEventListener('pageshow',()=>{reservaciones=reserva.obtenerReservas();actualizarEstadisticas();recientes();render();});
+  prepararPanel();
   repintar();
   cargarPeliculas();
 })();

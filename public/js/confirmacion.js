@@ -23,7 +23,7 @@
   $('confirmacion-contenido').hidden=false;
   /* ---------- Resumen ---------- */
   const peli = ctx.pelicula;
-  $('resumen-poster').src = peli.cartel;
+  $('resumen-poster').src = peli.cartel || 'img/logo-cinepass.svg';
   $('resumen-poster').alt = 'Cartel de ' + peli.nombre;
   poner('resumen-titulo', peli.nombre);
   poner('resumen-clasificacion', peli.clasificacion);
