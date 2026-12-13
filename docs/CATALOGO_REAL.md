@@ -23,4 +23,4 @@ Postman: importar la colección actualizada, iniciar sesión y conservar las coo
 - Soul (Subtitulado en español): https://www.youtube.com/watch?v=3vrYj91NzNg
 - Mufasa: El Rey León (Doblado latino): https://www.youtube.com/watch?v=jYGUYAaqmlU
 
-Las fichas de YouTube identifican estos vídeos y sus canales oficiales. No se verificó la reproducción efectiva de los ocho desde México en este entorno.
+Las fichas de YouTube identifican estos vídeos y sus canales oficiales. Robert confirmó la reproducción de los tráileres dentro de CinePass antes del cierre. La suite verifica los ocho enlaces y la semilla compartida, no la reproducción audiovisual ni los permisos de uso. No se repitió la prueba de navegador en este entorno.

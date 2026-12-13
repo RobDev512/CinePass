@@ -1,4 +1,4 @@
-# CinePass — API de reservaciones y cuentas (v0.9.0 en desarrollo)
+# CinePass — API de reservaciones y cuentas (v0.9.0 — Reservación conectada)
 
 La aplicación utiliza Node.js, Express y datos en memoria de un único proceso. El pago y QR son demostrativos. No hay base de datos ni persistencia entre reinicios. No usar datos personales reales. GitHub Pages sigue mostrando el DEMO local, sin cuentas de servidor.
 
@@ -37,13 +37,13 @@ Los boletos pertenecen a la cuenta, no a la pestaña. El servidor toma nombre y 
 
 ## Pruebas
 
-`node --test` debe ejecutar diez pruebas: cuatro de catálogo/programación, dos de modelo/API de reservaciones, dos del cliente y dos de cuentas/permisos.
+`node --test` debe ejecutar 11 pruebas: cinco de catálogo/programación (incluida la semilla de películas reales), dos de modelo/API de reservaciones, dos del cliente y dos de cuentas/permisos.
 
 1. Crear una cuenta cliente desde el perfil usando datos ficticios; confirmar una función con dos asientos.
 2. Consultar Mis boletos, cerrar sesión e iniciar con la misma cuenta en otra ventana: debe aparecer el mismo boleto mientras Express no se reinicie.
 3. Comprobar que un cliente no pueda abrir Administración y que las escrituras directas a la API devuelvan 403. Sin iniciar sesión deben devolver 401.
 4. Iniciar sesión como administrador en otra ventana, cancelar el folio y comprobar el historial del cliente y la disponibilidad de los asientos. No debe aparecer Cancelar en una fila ya cancelada.
 
-La colección Postman de v0.8.0 aún debe actualizarse con las rutas de acceso y de reservaciones. Para hacer escrituras manuales, primero iniciar sesión administrativa mediante POST /api/usuarios/login en Postman y conservar la cookie en el mismo host. No guardar contraseñas ni cookies en la colección exportada.
+La colección Postman actual contiene 26 peticiones en seis carpetas, incluidas cuentas y reservaciones. No ejecutar como lote. Para hacer escrituras manuales, primero iniciar sesión administrativa mediante POST /api/usuarios/login en Postman y conservar la cookie en el mismo host. No guardar contraseñas ni cookies en la colección exportada.
 
 No hay recuperación de contraseña, verificación de correo, almacenamiento duradero ni coordinación entre instancias. El control de acceso se aplica a las operaciones de Express, pero el proyecto no es un servicio comercial. Vercel puede reiniciar o distribuir las solicitudes entre instancias; las cuentas y reservas en memoria no son fiables allí. No publicar credenciales reales ni usar la demostración como servicio de venta.

@@ -1,20 +1,20 @@
 # Roadmap de CinePass
 
-**Versión actual: v0.8.0 — Sistema conectado**  
-**Estado:** Prototipo funcional  
+**Versión actual: v0.9.0 — Reservación conectada**
+**Estado:** Prototipo funcional
 **Actualizado:** 12 de diciembre de 2026
 
 CinePass se desarrolla en dos fases. De v0.1.0 a v0.7.0 se integran las siete pantallas, una por hito. De v0.8.0 a v1.0.0 se implementa el sistema funcional y se comprueba la rúbrica. Las fechas futuras no están fijadas.
 
-Publicada significa que la interfaz del hito está disponible; no acredita por sí sola el funcionamiento real, la persistencia o el cumplimiento de la rúbrica. Las etapas v0.3.0 y v0.4.0 se publicaron juntas. El progreso actual es de siete de siete interfaces integradas (no el porcentaje de desarrollo total). GitHub Pages sirve el frontend estático; el backend Express se ejecutará por separado.
+Publicada significa que la interfaz del hito está disponible; no acredita por sí sola el funcionamiento real, la persistencia o el cumplimiento de la rúbrica. Las etapas v0.3.0 y v0.4.0 se publicaron juntas. El progreso actual es de siete de siete interfaces integradas (no el porcentaje de desarrollo total). GitHub Pages sirve el frontend estático; Express permite el recorrido conectado en ejecución local.
 
 Las etapas alimentan la vista visual de `roadmap.html`. Estados: Publicada, En desarrollo, Planeada y Objetivo.
 
 ---
 
 ## v0.1.0 — Encendido de cabina
-**Estado:** Publicada  
-**Responsables:** Robert  
+**Estado:** Publicada
+**Responsables:** Robert
 **Objetivo:** Establecer la base del proyecto e integrar Inicio.
 
 ### Implementado
@@ -25,8 +25,8 @@ Las etapas alimentan la vista visual de `roadmap.html`. Estados: Publicada, En d
 ---
 
 ## v0.2.0 — Primera proyección
-**Estado:** Publicada  
-**Responsables:** Robert  
+**Estado:** Publicada
+**Responsables:** Robert
 **Objetivo:** Integrar Cartelera y unificar la identidad visual de las primeras pantallas.
 
 ### Implementado
@@ -39,8 +39,8 @@ Las etapas alimentan la vista visual de `roadmap.html`. Estados: Publicada, En d
 ---
 
 ## v0.3.0 — Reserva confirmada
-**Estado:** Publicada  
-**Responsables:** Iván Vladimir (interfaz), Robert (integración)  
+**Estado:** Publicada
+**Responsables:** Iván Vladimir (interfaz), Robert (integración)
 **Objetivo:** Integrar Confirmación de reservación como interfaz de demostración.
 
 ### Implementado en DEMO
@@ -55,8 +55,8 @@ Las etapas alimentan la vista visual de `roadmap.html`. Estados: Publicada, En d
 ---
 
 ## v0.4.0 — Boleto en mano
-**Estado:** Publicada  
-**Responsables:** Iván Vladimir (interfaz), Robert (integración)  
+**Estado:** Publicada
+**Responsables:** Iván Vladimir (interfaz), Robert (integración)
 **Objetivo:** Integrar Mis boletos y conectar las cuatro pantallas disponibles en modo DEMO.
 
 ### Implementado en DEMO
@@ -73,8 +73,8 @@ Las etapas alimentan la vista visual de `roadmap.html`. Estados: Publicada, En d
 ---
 
 ## v0.5.0 — Elige tu función
-**Estado:** Publicada  
-**Responsables:** Lance (interfaz), Robert (integración)  
+**Estado:** Publicada
+**Responsables:** Lance (interfaz), Robert (integración)
 **Objetivo:** Incorporar Detalle de película y conectarlo con el catálogo compartido.
 
 ### Implementado en DEMO
@@ -88,7 +88,7 @@ Las etapas alimentan la vista visual de `roadmap.html`. Estados: Publicada, En d
 
 ### Pendiente
 - [x] Navegación hacia Selección de asientos habilitada en v0.6.0.
-- [ ] Incorporar tráileres adecuados cuando estén disponibles.
+- [x] Tráileres de ocho películas incorporados en v0.9.0.
 - [x] Funciones y películas conectadas a la API en v0.8.0.
 
 ---
@@ -113,10 +113,10 @@ Las etapas alimentan la vista visual de `roadmap.html`. Estados: Publicada, En d
 - [x] Separación de estilos opcionales en public/css/extras/.
 
 ### Dependencias
-- [ ] Implementar disponibilidad real de asientos mediante API y base de datos.
-- [ ] Validar reservaciones en el servidor y prevenir duplicados entre usuarios.
+- [x] Disponibilidad por función mediante API y datos en memoria (v0.9.0).
+- [x] Validación y prevención de duplicados dentro de un proceso Express (v0.9.0).
 
-La disponibilidad y las reservaciones actuales son simuladas dentro de la sesión del navegador.
+En este hito eran simuladas en el navegador; desde v0.9.0 Express gestiona las reservas en memoria. Pages conserva el DEMO.
 
 ---
 
@@ -142,10 +142,10 @@ La disponibilidad y las reservaciones actuales son simuladas dentro de la sesió
 - [x] Recursos opcionales organizados en css/extras/ e img/extras/.
 
 ### Dependencias
-- [ ] Conectar los formularios a la API REST.
-- [ ] Implementar el CRUD persistente.
-- [ ] Implementar permisos administrativos.
-- [ ] Validar operaciones y relaciones en el servidor.
+- [x] Conectar los formularios a la API REST (v0.8.0).
+- [x] CRUD en memoria (v0.8.0). La persistencia duradera queda pendiente.
+- [x] Permisos administrativos en Express (v0.9.0).
+- [x] Validar operaciones y relaciones en el servidor (v0.8.0 y v0.9.0).
 
 La primera fase de interfaces queda completada.
 Desde v0.8.0, los formularios de películas, salas y funciones guardan modificaciones en memoria mediante la API.
@@ -171,9 +171,9 @@ Desde v0.8.0, los formularios de películas, salas y funciones guardan modificac
 - [x] Consultas y pruebas manuales mediante Postman.
 
 ### Dependencias y limitaciones
-- [ ] Conectar las reservaciones al servidor.
-- [ ] Prevenir duplicación de asientos entre clientes.
-- [ ] Resolver persistencia y acceso administrativo.
+- [x] Conectar las reservaciones al servidor (v0.9.0).
+- [x] Prevenir duplicación de asientos en un proceso (v0.9.0).
+- [x] Acceso administrativo mediante cuentas (v0.9.0); persistencia duradera pendiente.
 - [ ] Desplegar la aplicación funcional mediante Vercel.
 
 El alcance original se ajustó para utilizar las tecnologías estudiadas
@@ -184,24 +184,30 @@ Los cambios del servidor permanecen en memoria hasta reiniciarlo.
 
 
 ## v0.9.0 — Reservación conectada
-**Estado:** Planeada  
-**Responsables:** Robert (backend e integración), equipo (pruebas de sus módulos)  
-**Objetivo:** Completar la integración funcional de reservaciones, asientos, boletos y Administración.
+**Estado:** Publicada
+**Responsables:** Robert (backend e integración), equipo (pruebas de sus módulos)
+**Objetivo:** Completar la integración funcional de reservaciones, asientos, boletos y Administración en un proceso Express.
 
-### Planeado
-- [ ] Consultar funciones y disponibilidad real de asientos mediante la API.
-- [ ] Crear reservaciones con precio y disponibilidad validados por el servidor.
-- [ ] Impedir reservas duplicadas de un asiento para la misma función con restricciones o transacciones.
-- [ ] Consultar, actualizar y cancelar reservaciones según las reglas de negocio; definir eliminación cuando corresponda.
-- [ ] Conectar Confirmación, Mis boletos y Administración a datos persistentes; verificar acceso y folios en el servidor.
-- [ ] Completar formularios, mensajes de error y peticiones asíncronas en todo el flujo; el pago seguirá siendo simulado.
-- [ ] Probar el CRUD completo y el recorrido cliente-administrador con datos reales de prueba.
+### Implementado
+- [x] Disponibilidad por función, creación de reservas y precio calculado en el servidor; prevención de duplicados en un proceso.
+- [x] Consulta de boletos propios y cancelación administrativa con liberación de asientos e historial.
+- [x] Registro, inicio y cierre de sesión, cookies y roles; escrituras administrativas protegidas.
+- [x] Confirmación, Mis boletos y Administración conectados por fetch; pago y QR de demostración.
+- [x] Catálogo de ocho películas reales y tráileres integrados; reproducción confirmada por Robert.
+- [x] Suite de 11 pruebas en el relevo y colección Postman de 26 peticiones.
+
+### Límites y verificación final
+- [ ] Repetir suite y recorrido cliente-administrador antes de integrar a main.
+- [ ] Resolver o acordar con el profesor la persistencia duradera; verificar continuidad entre instancias y reinicios antes de Vercel.
+- [ ] Revisar derechos de carteles, disponibilidad externa, responsive y evidencias de entrega en v1.0.0.
+
+Las reservas no se editan libremente ni se borran físicamente; la cancelación conserva el historial. GitHub Pages continúa en modo DEMO. Los estados Publicada describen el alcance de cada versión tras su integración; no certifican una publicación remota ni una calificación.
 
 ---
 
 ## v1.0.0 — Estreno oficial
-**Estado:** Objetivo  
-**Responsables:** Todo el equipo  
+**Estado:** Objetivo
+**Responsables:** Todo el equipo
 **Objetivo:** Entregar CinePass completo, funcional y demostrable de acuerdo con la rúbrica.
 
 ### Resultado esperado

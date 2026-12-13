@@ -1,10 +1,10 @@
 # CinePass 🎬
 
-**Versión actual: v0.8.0 — Sistema conectado** · Prototipo público.
+**Versión actual: v0.9.0 — Reservación conectada** · Prototipo público.
 
 Proyecto final de **Programación Web** — Equipo 5: Los HTTPepes.
 
-CinePass es una aplicación web para consultar películas, elegir funciones, seleccionar asientos y gestionar reservaciones y boletos digitales. Actualmente se han integrado las siete interfaces previstas: Inicio, Cartelera, Confirmación, Mis boletos, Detalle de película, Selección de asientos y Administración. El catálogo, las salas y las funciones están conectados a una API REST con Express. Las reservaciones permanecen en modo DEMO.
+CinePass es una aplicación web para consultar películas, elegir funciones, seleccionar asientos y gestionar reservaciones y boletos digitales. Actualmente se han integrado las siete interfaces previstas: Inicio, Cartelera, Confirmación, Mis boletos, Detalle de película, Selección de asientos y Administración. Con Express, catálogo, salas, funciones, disponibilidad, cuentas y reservaciones se conectan a la API REST. Los datos se conservan en memoria mientras el proceso está activo. GitHub Pages ofrece una demostración estática independiente.
 
 ## Tecnologías
 
@@ -84,15 +84,27 @@ CinePass funcionando en http://localhost:3000
 
 - **Inicio:** http://localhost:3000/
 - **Cartelera:** http://localhost:3000/cartelera.html
-- **Detalle:** http://localhost:3000/detalle-pelicula.html?pelicula=sombras
-- **Confirmación (DEMO):** http://localhost:3000/confirmacion.html
-- **Mis boletos (DEMO):** http://localhost:3000/mis-boletos.html
-- **Administración:** http://localhost:3000/admin.html
+- **Detalle:** http://localhost:3000/detalle-pelicula.html?pelicula=intensamente-2
+- **Confirmación (requiere iniciar el recorrido desde Cartelera):** http://localhost:3000/confirmacion.html
+- **Mis boletos (requiere cuenta):** http://localhost:3000/mis-boletos.html
+- **Administración (requiere rol administrador):** http://localhost:3000/admin.html
 - **Prueba del servidor (JSON):** http://localhost:3000/api/salud
 
 La última dirección debe mostrar un objeto JSON con `"estado": "Funcionando"`.
 
 Para detener el servidor, regresa a la terminal y presiona **Ctrl + C**.
+
+### Acceso a cuentas y Administración
+
+Registra una cuenta ficticia desde el icono de perfil. Para Administración, detén Express y configura las credenciales en la misma terminal antes de iniciarlo:
+
+```powershell
+$env:CINEPASS_ADMIN_EMAIL = 'admin@cinepass.test'
+$env:CINEPASS_ADMIN_PASSWORD = Read-Host 'Contraseña administrativa (8 a 128 caracteres)' -MaskInput
+npm.cmd start
+```
+
+Usa el correo configurado y la contraseña elegida en el formulario de acceso. No guardes credenciales en Git. Consulta [API de reservaciones y cuentas](docs/RESERVACIONES_API.md).
 
 ### 6. ¿Cómo volver a abrirlo otro día?
 
@@ -142,7 +154,7 @@ En GitHub, crea un **Pull Request** desde tu rama hacia `main` para revisar e in
 
 ## Versiones y roadmap
 
-CinePass utiliza versiones con nombre. La actual es **v0.8.0 — Sistema conectado**. Cada versión hasta v0.7.0 representa la integración de una pantalla; las versiones v0.3.0 y v0.4.0 se publicaron juntas. Las versiones v0.8.0 a v1.0.0 se reservan para la implementación funcional y las pruebas finales.
+CinePass utiliza versiones con nombre. La actual es **v0.9.0 — Reservación conectada**. Cada versión hasta v0.7.0 representa la integración de una pantalla; las versiones v0.3.0 y v0.4.0 se publicaron juntas. Las versiones v0.8.0 a v1.0.0 se reservan para la implementación funcional y las pruebas finales.
 
 | Versión | Nombre | Alcance | Estado |
 | --- | --- | --- | --- |
@@ -154,7 +166,7 @@ CinePass utiliza versiones con nombre. La actual es **v0.8.0 — Sistema conecta
 | v0.6.0 | Tu asiento | Selección de asientos | Publicada |
 | v0.7.0 | Tras bambalinas | Administración (interfaz) | Publicada |
 | v0.8.0 | Sistema conectado | API REST y CRUD administrativo | Publicada |
-| v0.9.0 | Reservación conectada | CRUD e integración de reservaciones y boletos | Planeada |
+| v0.9.0 | Reservación conectada | Reservaciones, boletos, cuentas y catálogo real | Publicada |
 | v1.0.0 | Estreno oficial | Pruebas, demostración y entrega | Objetivo |
 
 - 🗺️ [Roadmap visual interactivo](https://robdev512.github.io/CinePass/roadmap.html) — etapas, filtros y responsables.
@@ -167,22 +179,21 @@ La versión se muestra en las páginas mediante `public/data/version.json`. Cuan
 
 Los siguientes materiales ayudan a organizar el trabajo y visualizar el resultado esperado:
 
-- 📄 **[Guía de trabajo en equipo (PDF)](docs/Guia_Equipo_CinePass.pdf):** asignación de módulos, entregables pendientes y rúbrica del proyecto.
+- 📄 **[Guía de trabajo en equipo (PDF)](docs/Guia_Equipo_CinePass.pdf):** documento histórico de planificación inicial (noviembre de 2026); conserva la rúbrica. Consulta la [guía actualizada de cierre](docs/CIERRE_V0.9.0.md) para el estado vigente.
 - 🎬 **[Demostración conceptual de CinePass (MP4)](https://github.com/RobDev512/CinePass/releases/tag/demo-conceptual-v1):** video conceptual que ilustra cómo se espera que funcione la aplicación completa.
 
 > **Nota:** el video conceptual no sustituye el video de demostración funcional de 12 a 15 minutos con participación de todos los integrantes, exigido para la entrega.
 
 ## Estado actual
 
-- **Inicio y Cartelera (Robert):** versión V2, seis películas ficticias con carteles temporales, navegación, diseño adaptable y filtros.
-- **Confirmación y Mis boletos (Iván Vladimir, integradas por Robert):** interfaces publicadas con reservaciones DEMO en sessionStorage, validaciones del cliente, boleto digital y QR de ejemplo. No representan un sistema de compra real.
-- **Detalle de película (Lance, integrado por Robert):** ficha dinámica de las seis películas, selección de fechas y horarios desde la API, recomendaciones y navegación desde Inicio y Cartelera.
-- **Selección de asientos (Lance, integrada por Robert):** mapa de 80 butacas, selección de hasta seis asientos, cálculo del importe y conexión con Confirmación y Mis boletos en modo DEMO.
-- **Administración (Jorge, integrada por Robert):** panel con estadísticas DEMO, tablas, búsqueda, ordenamiento, paginación y formularios funcionales para el CRUD de películas, funciones y salas. Reservaciones de solo consulta DEMO.
-- **Servidor Express:** API REST operativa para películas, salas y funciones.
-- **API REST y CRUD (Robert):** películas, salas y funciones conectadas mediante fetch, con validaciones y datos en memoria. Reservaciones conectadas al servidor pendientes para v0.9.0.
+- **Inicio y Cartelera (Robert):** ocho películas reales, carteles externos, búsqueda y filtros.
+- **Detalle y Asientos (Lance, integración de Robert):** fichas, tráileres integrados, funciones y disponibilidad por API, selección múltiple y cálculo del importe.
+- **Confirmación y Mis boletos (Iván Vladimir, integración de Robert):** validaciones, creación y consulta de reservas propias con cuenta, folio y QR demostrativo.
+- **Administración (Jorge, integración de Robert):** CRUD de películas, salas y funciones; consulta y cancelación de reservas con rol administrador.
+- **Backend e integración (Robert):** API REST, validación de precios y ocupación, rechazo de duplicados, registro, login, cookies y permisos. Datos y sesiones en memoria.
+- **Cuenta:** pantalla de acceso y registro adicional a los siete módulos originales.
 
-La entrega final deberá demostrar las siete pantallas funcionales (la rúbrica exige cinco o más), HTML semántico, CSS consistente, navegación, JavaScript/DOM y fetch, formularios validados, API REST GET/POST/PUT/DELETE, CRUD persistente desde la interfaz, colaboración en GitHub y video funcional de 12 a 15 minutos. La lista de control de los diez criterios y sus 100 puntos se encuentra en [ROADMAP.md](public/docs/ROADMAP.md).
+La entrega final deberá demostrar las siete pantallas funcionales (la rúbrica exige cinco o más), HTML semántico, CSS consistente, navegación, JavaScript/DOM y fetch, formularios validados, API REST GET/POST/PUT/DELETE, CRUD desde la interfaz (persistencia duradera por verificar/resolver), colaboración en GitHub y video funcional de 12 a 15 minutos. La lista de control de los diez criterios y sus 100 puntos se encuentra en [ROADMAP.md](public/docs/ROADMAP.md).
 
 ### Vista previa en línea
 
@@ -219,21 +230,25 @@ del funcionamiento base del panel administrativo.
 | Películas | /api/peliculas |
 | Salas | /api/salas |
 | Funciones | /api/funciones |
+| Usuarios | /api/usuarios |
+| Reservaciones | /api/reservaciones |
 
 Los tres recursos administrativos permiten operaciones GET, POST,
-PUT y DELETE mediante Express.
+PUT y DELETE mediante Express; las escrituras requieren rol administrador. Las reservaciones se crean, consultan y cancelan; no se eliminan físicamente. Consulta los contratos en [RESERVACIONES_API.md](docs/RESERVACIONES_API.md).
 
 ### Pruebas automatizadas
 
 Ejecutar desde la raíz del proyecto:
 
-    node --test
+    npm.cmd test
+
+La suite contiene 11 pruebas. También puede ejecutarse con `node --test`.
 
 ### Postman
 
 Importar postman/CinePass.postman_collection.json.
 
-La colección contiene 16 peticiones organizadas en cuatro carpetas.
+La colección contiene 26 peticiones en seis carpetas. Inicia sesión con el rol requerido y conserva la cookie en Postman; no uses Runner ni exportes credenciales.
 Los identificadores se introducen manualmente, siguiendo la metodología
 de Filmoteca de la Unidad 5.
 
@@ -241,8 +256,8 @@ de Filmoteca de la Unidad 5.
 
 - Los datos se almacenan en memoria del servidor.
 - Las modificaciones se pierden al reiniciar Express.
-- Las reservaciones todavía utilizan sessionStorage.
-- No hay autenticación ni pagos reales.
+- En Express las reservas y cuentas viven en memoria; sessionStorage se utiliza para el flujo temporal del navegador y la demostración estática, no como fuente de reservas del servidor.
+- Hay autenticación y roles de demostración; no hay pagos reales, recuperación de contraseña ni verificación de correo.
 - GitHub Pages conserva una vista estática de demostración.
 - El despliegue funcional mediante Vercel queda pendiente.
 
