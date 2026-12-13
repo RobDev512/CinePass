@@ -35,4 +35,4 @@ function validarFuncion(d,id){
  if(conflicto(d,p.duracion,id??null))return {codigo:409,mensaje:'La sala tiene otra función que se cruza con ese horario.'};
 }
 function publicar(f){return {...f,sala:salas.find(s=>s.id===f.salaId)?.nombre||'Sala desconocida'};}
-module.exports={salas,funciones,protegidas,nuevaId,validarSala,validarFuncion,publicar,conflicto};
+module.exports={salas,funciones,protegidas,nuevaId,validarSala,validarFuncion,publicar,conflicto,ahoraLocal};
