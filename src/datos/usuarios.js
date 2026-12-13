@@ -3,6 +3,8 @@ const {randomBytes,scryptSync,timingSafeEqual,createHmac}=require('node:crypto')
 const usuarios=new Map(), sesiones=new Map();
 const DURACION=8*60*60*1000;
 const DURACION_FIRMADA=60*60*1000;
+// Tolerar pequeños desfases de reloj entre instancias al comprobar la fecha máxima.
+const DESFASE_MAXIMO=60*1000;
 const revocadas=new Map();
 const normalizar=c=>typeof c==='string'?c.trim().toLowerCase():'';
 const correoValido=c=>c.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c);
@@ -41,14 +43,14 @@ function autenticar(d){
 // El secreto se configura únicamente en el entorno del servidor.
 // En producción no se permite volver silenciosamente a sesiones en memoria.
 function modoSesion(){
- const valor=process.env.CINEPASS_SESSION_SECRET;
+ const valor=process.env.CINEPASS_SESSION_SECRET?.trim();
  if(typeof valor==='string'&&/^[a-fA-F0-9]{64}$/.test(valor))return 'firmada';
  if(valor!==undefined||process.env.VERCEL==='1'||process.env.NODE_ENV==='production')return 'invalida';
  return 'local';
 }
 function sesionDisponible(){return modoSesion()!=='invalida';}
 function duracionSesion(){return modoSesion()==='firmada'?DURACION_FIRMADA:DURACION;}
-function firma(cuerpo){return createHmac('sha256',Buffer.from(process.env.CINEPASS_SESSION_SECRET,'hex')).update('cinepass-sesion-v1.'+cuerpo).digest('hex');}
+function firma(cuerpo){return createHmac('sha256',Buffer.from(process.env.CINEPASS_SESSION_SECRET.trim(),'hex')).update('cinepass-sesion-v1.'+cuerpo).digest('hex');}
 function limpiarRevocadas(ahora){for(const [id,exp] of revocadas)if(exp<=ahora)revocadas.delete(id);}
 function leerFirmada(token){
  if(typeof token!=='string'||token.length>2048||!/^[A-Za-z0-9_-]+\.[a-f0-9]{64}$/.test(token))return null;
@@ -56,7 +58,7 @@ function leerFirmada(token){
  if(!timingSafeEqual(Buffer.from(mac,'hex'),Buffer.from(firma(cuerpo),'hex')))return null;
  try{
   const d=JSON.parse(Buffer.from(cuerpo,'base64url').toString('utf8')),ahora=Date.now();
-  if(d.v!==1||!Number.isSafeInteger(d.exp)||d.exp<=ahora||d.exp>ahora+DURACION_FIRMADA||!(/^[a-f0-9]{32}$/.test(d.id))||!(/^[a-f0-9]{64}$/.test(d.clave)))return null;
+  if(d.v!==1||!Number.isSafeInteger(d.exp)||d.exp<=ahora||d.exp>ahora+DURACION_FIRMADA+DESFASE_MAXIMO||!(/^[a-f0-9]{32}$/.test(d.id))||!(/^[a-f0-9]{64}$/.test(d.clave)))return null;
   if(typeof d.nombre!=='string'||d.nombre.length<3||d.nombre.length>100||typeof d.correo!=='string'||!correoValido(d.correo)||d.correo!==normalizar(d.correo))return null;
   if(d.rol==='admin'){
    if(d.correo!==correoAdmin()||!contrasenaValida(process.env.CINEPASS_ADMIN_PASSWORD))return null;
@@ -92,4 +94,4 @@ function cerrar(token){
   }
  }else sesiones.delete(token);
 }
-module.exports={registrar,autenticar,sesionNueva,sesion,cerrar,seguro,DURACION,sesionDisponible,duracionSesion};
+module.exports={registrar,autenticar,sesionNueva,sesion,cerrar,seguro,DURACION,sesionDisponible,duracionSesion,modoSesion};

@@ -1,14 +1,9 @@
 /* Extras opcionales de CinePass. No cambian el flujo ni las reglas del servidor. */
-@view-transition { navigation: auto; }
-::view-transition-group(root) { animation-duration: 180ms; }
-::view-transition-group(cp-cartelera) { animation-duration: 330ms; animation-timing-function: cubic-bezier(.22,.8,.25,1); }
-::view-transition-old(cp-cartelera), ::view-transition-new(cp-cartelera) { animation-duration: 330ms; }
-::view-transition-group(cp-nav-indicador) { animation-duration: 260ms; animation-timing-function: cubic-bezier(.22,.8,.25,1); }
-::view-transition-old(cp-nav-indicador), ::view-transition-new(cp-nav-indicador) { animation: none; mix-blend-mode: normal; }
+/* Las transiciones multipágina se realizan con WAAPI, sin opt-in nativo. */
 [data-cp-explorar] { display:inline-block; }
 /* La línea original queda como respaldo cuando no se carga JS. */
 .cp-site-nav > a.cp-nav-con-indicador::after { display:none; }
-.cp-nav-indicador { position:absolute; left:0; bottom:9px; width:100%; height:3px; background:var(--cp-site-coral,#ff6171); border-radius:5px; pointer-events:none; view-transition-name:cp-nav-indicador; }
+.cp-nav-indicador { position:absolute; left:0; bottom:9px; width:100%; height:3px; background:var(--cp-site-coral,#ff6171); border-radius:5px; pointer-events:none; }
 @media(max-width:900px) { .cp-nav-indicador { bottom:3px; } }
 .cp-menu-perfil { transform-origin:top right; }
 .cp-notificaciones { position:fixed; z-index:1000; right:max(16px,env(safe-area-inset-right)); bottom:max(16px,env(safe-area-inset-bottom)); width:min(365px,calc(100vw - 32px)); display:flex; flex-direction:column; gap:10px; pointer-events:none; }
@@ -23,7 +18,15 @@
 .cp-notificacion button:focus-visible { outline:2px solid var(--cp-aviso); outline-offset:2px; }
 .cp-notificacion-tiempo { position:absolute; bottom:0; left:0; width:100%; height:3px; background:var(--cp-aviso); transform-origin:left; }
 .cp-notificacion-vivo { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-@media(prefers-reduced-motion:reduce) {
-  @view-transition { navigation:none; }
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration:0s!important; }
-}
+
+/* Reservar la geometría del menú según la última sesión verificada, sin autorizar enlaces pendientes. */
+.cp-site-nav:not([data-cp-layout]) > a[href="admin.html"],
+.cp-site-nav:not([data-cp-layout]) > a[href="mis-boletos.html"] { visibility:hidden; }
+.cp-site-nav[data-cp-layout="visitante"] > a[href="admin.html"],
+.cp-site-nav[data-cp-layout="visitante"] > a[href="mis-boletos.html"],
+.cp-site-nav[data-cp-layout="cliente"] > a[href="admin.html"] { display:none; }
+.cp-site-nav:is([data-cp-sesion="pendiente"],[data-cp-sesion="error"]) > :is(a[href="admin.html"],a[href="mis-boletos.html"]) { visibility:hidden; }
+.cp-nav-indicador.cp-nav-en-espera { opacity:0; }
+.cp-sesion-error { max-width:640px; margin:48px auto; padding:24px; border:1px solid #41516a; border-radius:12px; background:#172337; color:#e4e9f4; }
+.cp-sesion-error p { margin:12px 0 20px; }
+.cp-sesion-error button { background:#ef4356; color:#fff; border:0; border-radius:8px; padding:10px 16px; cursor:pointer; font:inherit; font-weight:700; }

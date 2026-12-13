@@ -11,27 +11,15 @@
   const tomar = clave => { const valor=leer(clave); try { sessionStorage.removeItem(clave); } catch (_) {} return valor; };
   const claves = { aviso:'cinepass_extra_aviso', nav:'cinepass_extra_nav' };
 
-  // Transición multipágina nativa: el texto del botón comparte nombre con el título
-  // solamente cuando la navegación va de Inicio a Cartelera.
-  const origen = document.querySelector('[data-cp-explorar]');
+  // Navegación multipágina: animar en el documento de destino con WAAPI.
+  // No depende del opt-in de View Transitions ni de la velocidad de Express.
   const destino = document.querySelector('[data-cp-titulo-cartelera]');
-  let nativa = false;
-  window.addEventListener('pageswap', e => {
-    if (reducido()) { e.viewTransition?.skipTransition(); return; }
-    if (e.viewTransition && origen && leer(claves.nav)?.explorar && pagina(e.activation?.entry?.url) === 'cartelera.html') {
-      origen.style.viewTransitionName = 'cp-cartelera';
-      e.viewTransition.finished.catch(()=>{}).finally(()=>origen.style.viewTransitionName='');
-    }
-  });
-  window.addEventListener('pagereveal', e => {
-    nativa = !!e.viewTransition;
-    if (reducido()) { e.viewTransition?.skipTransition(); return; }
-    if (nativa && destino && leer(claves.nav)?.explorar && pagina(window.navigation?.activation?.from?.url) === 'index.html') {
-      destino.style.viewTransitionName = 'cp-cartelera';
-      e.viewTransition.finished.catch(()=>{}).finally(()=>destino.style.viewTransitionName='');
-    }
-  });
-  // Indicador real en lugar de pseudo-elemento, para compartirlo entre documentos.
+  const rectTexto = el => {
+    const rango = document.createRange(); rango.selectNodeContents(el);
+    const r = rango.getBoundingClientRect();
+    return {x:r.x,y:r.y,w:r.width,h:r.height};
+  };
+  // Indicador real en lugar de pseudo-elemento, para animarlo entre documentos.
   const activo = document.querySelector('.cp-site-nav > a[aria-current="page"], .cp-site-nav > a.activo');
   let linea;
   if (activo && !activo.classList.contains('cp-site-avatar')) {
@@ -46,17 +34,36 @@
     if (url.origin !== location.origin || pagina(url.href) === pagina(location.href)) return;
     if (a.matches('.cp-site-nav > a') || a.querySelector('[data-cp-explorar]')) {
       const r = linea?.getBoundingClientRect();
-      guardar(claves.nav,{ hasta:pagina(url.href), fecha:Date.now(), explorar:!!a.querySelector('[data-cp-explorar]'), rect:r ? {x:r.x,y:r.y,w:r.width} : null });
+      const texto = a.querySelector('[data-cp-explorar]');
+      guardar(claves.nav,{ hasta:pagina(url.href), fecha:Date.now(), explorar:!!texto, texto:texto ? rectTexto(texto) : null, rect:r ? {x:r.x,y:r.y,w:r.width} : null });
     }
   });
-  window.addEventListener('pageshow', () => {
-    const anterior = tomar(claves.nav);
-    if (nativa || !anterior || anterior.hasta !== pagina(location.href) || Date.now()-anterior.fecha > 15000 || reducido()) return;
-    Promise.resolve(window.CinePassSesionLista).catch(()=>{}).then(()=>requestAnimationFrame(()=>{
-      if (linea && anterior.rect) { const r = linea.getBoundingClientRect(); if(r.width && anterior.rect.w) animar(linea,[{transformOrigin:'left',transform:`translate(${anterior.rect.x-r.x}px, ${anterior.rect.y-r.y}px) scaleX(${anterior.rect.w/r.width})`},{transform:'none'}],{duration:260,easing:ease}); }
-      if (destino && anterior.explorar) animar(destino,[{opacity:0,transform:'translateY(8px) scale(.97)'},{opacity:1,transform:'none'}],{duration:240,easing:ease});
-    }));
-  });
+  const anterior = tomar(claves.nav);
+  if (anterior && anterior.hasta === pagina(location.href) && Date.now()-anterior.fecha <= 15000 && !reducido()) {
+    // Ejecutar antes de pageshow para evitar un fotograma con el título final.
+    if (destino && anterior.explorar) {
+      const r=rectTexto(destino),t=anterior.texto;
+      const valido=t&&[t.x,t.y,t.w,t.h,r.x,r.y,r.w,r.h].every(Number.isFinite)&&t.w>0&&t.h>0&&r.w>0&&r.h>0;
+      const limitar=(v,n)=>Math.max(-n,Math.min(n,v));
+      animar(destino,[{opacity:.25,transform:valido?`translate(${limitar(t.x-r.x,100)}px,${limitar(t.y-r.y,40)}px) scale(${Math.max(.82,Math.min(1,t.w/r.w))})`:'translateY(10px) scale(.94)'},{opacity:1,transform:'none'}],{duration:400,easing:ease});
+    }
+    if(linea&&anterior.rect){
+      linea.classList.add('cp-nav-en-espera');
+      // Si el servidor tarda, mostrar la línea estática; nunca animar con geometría provisional.
+      let terminado=false;
+      const limite=setTimeout(()=>{terminado=true;linea.classList.remove('cp-nav-en-espera');},500);
+      document.addEventListener('DOMContentLoaded',()=>{
+        Promise.resolve(window.CinePassSesionLista).catch(()=>{}).then(()=>requestAnimationFrame(()=>{
+          if(terminado)return;terminado=true;clearTimeout(limite);
+          const r=linea.getBoundingClientRect(),p=anterior.rect;
+          if(r.width&&p.w&&[p.x,p.y,p.w].every(Number.isFinite)&&Math.abs(p.y-r.y)<40){
+            animar(linea,[{transformOrigin:'left',transform:`translateX(${p.x-r.x}px) scaleX(${p.w/r.width})`},{transform:'none'}],{duration:340,easing:ease});
+          }
+          linea.classList.remove('cp-nav-en-espera');
+        }));
+      },{once:true});
+    }
+  }
 
   // FLIP: los resultados conservados se deslizan a su nueva posición; los nuevos
   // aparecen con suavidad. El filtro sigue siendo inmediato y no bloquea escritura.
@@ -69,10 +76,13 @@
   function despuesDeFiltrar(contenedor, antes) {
     if(reducido()) return;
     const animaciones = [];
-    [...contenedor.querySelectorAll('.tarjeta:not([hidden])')].forEach(el=>{
+    const visibles = [...contenedor.querySelectorAll('.tarjeta:not([hidden])')];
+    const cambio = visibles.length !== antes.size || visibles.some(el=>!antes.has(el));
+    visibles.forEach(el=>{
       const actual=el.getBoundingClientRect(), previo=antes.get(el);
-      if(!previo) { const a=animar(el,[{opacity:0,transform:'translateY(8px) scale(.985)'},{opacity:1,transform:'none'}],{duration:190,easing:ease}); if(a)animaciones.push(a); }
-      else if(Math.abs(previo.x-actual.x)>1 || Math.abs(previo.y-actual.y)>1) { const a=animar(el,[{transform:`translate(${previo.x-actual.x}px,${previo.y-actual.y}px)`},{transform:'none'}],{duration:220,easing:ease}); if(a)animaciones.push(a); }
+      if(!previo) { const a=animar(el,[{opacity:0,transform:'translateY(8px) scale(.985)'},{opacity:1,transform:'none'}],{duration:290,easing:ease}); if(a)animaciones.push(a); }
+      else if(Math.abs(previo.x-actual.x)>1 || Math.abs(previo.y-actual.y)>1) { const a=animar(el,[{transform:`translate(${previo.x-actual.x}px,${previo.y-actual.y}px)`},{transform:'none'}],{duration:320,easing:ease}); if(a)animaciones.push(a); }
+      else if(cambio) { const a=animar(el,[{opacity:.65},{opacity:1}],{duration:260,easing:ease}); if(a)animaciones.push(a); }
     });
     filtros.set(contenedor,animaciones);
   }
@@ -82,7 +92,7 @@
     const previa=menus.get(el); previa?.cancel();
     if(abrir) { el.hidden=false; el.inert=false; }
     else { el.inert=true; if(el.hidden)return; }
-    const a=animar(el, abrir ? [{opacity:0,transform:'translateY(-6px) scale(.97)'},{opacity:1,transform:'none'}] : [{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-5px) scale(.98)'}],{duration:abrir?160:120,easing:ease});
+    const a=animar(el, abrir ? [{opacity:0,transform:'translateY(-6px) scale(.97)'},{opacity:1,transform:'none'}] : [{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-5px) scale(.98)'}],{duration:abrir?240:180,easing:ease});
     if(!a){el.hidden=!abrir;return;}
     menus.set(el,a);
     a.onfinish=()=>{if(menus.get(el)===a){el.hidden=!abrir;menus.delete(el);}};

@@ -20,7 +20,7 @@ Iniciar sesión desde el icono de perfil. No compartir ni guardar contraseñas e
 |---|---|---|
 | POST | /api/usuarios/registro | Público, crea cuenta cliente y abre sesión |
 | POST | /api/usuarios/login | Público, valida correo y contraseña |
-| GET | /api/usuarios/sesion | Devuelve usuario actual o null |
+| GET | /api/usuarios/sesion | Devuelve usuario actual o null; 503 si la configuración de sesión es inválida |
 | POST | /api/usuarios/logout | Cierra la sesión |
 | GET | /api/reservaciones/disponibilidad/:id | Público |
 | POST | /api/reservaciones | Usuario autenticado |
@@ -47,3 +47,7 @@ Los boletos pertenecen a la cuenta, no a la pestaña. El servidor toma nombre y 
 La colección Postman actual contiene 26 peticiones en seis carpetas, incluidas cuentas y reservaciones. No ejecutar como lote. Para hacer escrituras manuales, primero iniciar sesión administrativa mediante POST /api/usuarios/login en Postman y conservar la cookie en el mismo host. No guardar contraseñas ni cookies en la colección exportada.
 
 No hay recuperación de contraseña, verificación de correo, almacenamiento duradero ni coordinación entre instancias. El control de acceso se aplica a las operaciones de Express, pero el proyecto no es un servicio comercial. Vercel puede reiniciar o distribuir las solicitudes entre instancias; las cuentas y reservas en memoria no son fiables allí. La firma mantiene una sesión vigente entre instancias, pero un cliente puede no poder volver a iniciar sesión si su cuenta temporal ya no existe; tampoco garantiza recuperar boletos ni evitar duplicados entre procesos. No publicar credenciales reales ni usar la demostración como servicio de venta.
+
+### Diagnóstico de sesión en Vercel
+
+`GET /api/usuarios/sesion` incluye `X-CinePass-Auth-Mode` (`firmada`, `local`, `invalida`) y `X-CinePass-Session` (`activa`, `sin-cookie`, `cookie-no-valida`, `configuracion-invalida`). No exponen valores de credenciales o cookies. Consultar el mismo dominio del despliegue en el que se inició sesión. Si login devuelve 401, revisar la contraseña administrativa de ese entorno; si devuelve 503, revisar el secreto y desplegar nuevamente. Se toleran espacios exteriores accidentales en el secreto hexadecimal y un desfase de reloj de hasta 60 s al validar el límite máximo de expiración (no se amplía la caducidad). El cliente confirma la cookie antes de redirigir tras el login y no trata un error de conexión como un cierre de sesión.

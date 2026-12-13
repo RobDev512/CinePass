@@ -21,9 +21,11 @@ test('Sesiones firmadas: otra instancia, integridad, expiración y configuració
   const a=cargar(),u=a.registrar({nombre:'Cliente Nuevo',correo:'nuevo@example.test',contrasena:'Prueba-local-123'});
   const t=a.sesionNueva(u),b=cargar();
   assert.deepEqual(b.sesion(t),{...a.seguro(u),clave:u.clave});
+  process.env.CINEPASS_SESSION_SECRET=' '+process.env.CINEPASS_SESSION_SECRET+'\n';assert.deepEqual(b.sesion(t),{...a.seguro(u),clave:u.clave});process.env.CINEPASS_SESSION_SECRET=process.env.CINEPASS_SESSION_SECRET.trim();
   assert.equal(b.autenticar({correo:u.correo,contrasena:'Prueba-local-123'}),null);
   const admin=a.autenticar({correo:'admin@cinepass.test',contrasena:process.env.CINEPASS_ADMIN_PASSWORD});
   assert.equal(b.sesion(a.sesionNueva(admin)).rol,'admin');
+  const reloj=Date.now;try{Date.now=()=>reloj()-2000;assert.equal(b.sesion(t).correo,u.correo);}finally{Date.now=reloj;}
   const [cuerpo,mac]=t.split('.');
   const datos=JSON.parse(Buffer.from(cuerpo,'base64url'));
   assert.equal(datos.hash,undefined);assert.equal(datos.salt,undefined);
