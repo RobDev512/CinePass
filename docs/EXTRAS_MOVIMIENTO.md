@@ -16,4 +16,4 @@ Bloque visual posterior al cierre v0.9.0, sin cambio de versión. Base original:
 4. Iniciar y cerrar sesión, registrar una cuenta de prueba, confirmar una reservación, descargar un boleto y compartir/copiar. Probar error de formulario y de credenciales.
 5. Desde Administración, crear, modificar y eliminar un registro de prueba, actualizar datos y cancelar una reservación vigente. Comprobar que se conservan los mensajes originales y los diálogos de confirmación.
 6. Verificar que un aviso se oculta al agotarse la barra; comprobar pausa y cierre manual. Repetir en móvil y con movimiento reducido.
-7. Ejecutar `npm test`. No se modifica la versión v0.9.0 ni se añade una dependencia.
+7. Ejecutar `npm test`. El ajuste visual no añadió dependencias. La versión vigente se indica en `public/data/version.json`.

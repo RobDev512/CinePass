@@ -1,7 +1,7 @@
 /* CinePass | Confirmar reservación.
    Basado en el módulo de Iván Vladimir: resumen, validaciones por campo,
    método de pago simulado y paso a Mis boletos.
-   Express valida y guarda en memoria; Pages conserva el DEMO local.
+   Express valida y guarda según el entorno (memoria local o Blob privado); Pages conserva el DEMO local.
 */
 (async function () {
   'use strict';

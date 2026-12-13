@@ -1,4 +1,4 @@
-# CinePass — API de reservaciones y cuentas (v0.9.0 — Reservación conectada)
+# CinePass — API de reservaciones y cuentas (v1.0.0 — Estreno oficial)
 
 La aplicación utiliza Node.js, Express, memoria local y un archivo JSON privado persistente en Vercel Blob. El pago y QR son demostrativos. No hay motor de base de datos. No usar datos personales reales. GitHub Pages sigue mostrando el DEMO local, sin cuentas de servidor.
 
@@ -37,7 +37,7 @@ Los boletos pertenecen a la cuenta, no a la pestaña. El servidor toma nombre y 
 
 ## Pruebas
 
-`node --test` debe ejecutar 15 pruebas: cinco de catálogo/programación (incluida la semilla de películas reales), dos de modelo/API de reservaciones, dos del cliente y tres de cuentas/permisos, incluida la verificación de sesiones firmadas entre instancias, y tres de almacenamiento Blob simulado.
+`node --test` debe ejecutar 16 pruebas: cinco de catálogo/programación (incluida la semilla de películas reales), dos de modelo/API de reservaciones, dos del cliente y tres de cuentas/permisos, incluida la verificación de sesiones firmadas entre instancias, y cuatro de almacenamiento Blob simulado.
 
 1. Crear una cuenta cliente desde el perfil usando datos ficticios; confirmar una función con dos asientos.
 2. Consultar Mis boletos, cerrar sesión e iniciar con la misma cuenta en otra ventana: debe aparecer el mismo boleto mientras Express no se reinicie en local; también tras un redespliegue en Vercel dentro del mismo entorno.
@@ -46,7 +46,7 @@ Los boletos pertenecen a la cuenta, no a la pestaña. El servidor toma nombre y 
 
 La colección Postman actual contiene 26 peticiones en seis carpetas, incluidas cuentas y reservaciones. No ejecutar como lote. Para hacer escrituras manuales, primero iniciar sesión administrativa mediante POST /api/usuarios/login en Postman y conservar la cookie en el mismo host. No guardar contraseñas ni cookies en la colección exportada.
 
-No hay recuperación de contraseña ni verificación de correo. En Vercel los estados se comparten mediante Blob privado y escrituras condicionales; las cuentas antiguas en memoria no se migran. Los conflictos de escritura devuelven 409 y los errores de almacenamiento 503. Las cookies anteriores al cambio se invalidan: volver a iniciar sesión y recrear las cuentas ficticias. No publicar credenciales reales ni usar la demostración como servicio de venta. Véase [ALMACENAMIENTO.md](ALMACENAMIENTO.md).
+No hay recuperación de contraseña ni verificación de correo. En Vercel los estados se comparten mediante Blob privado y escrituras condicionales; las cuentas antiguas en memoria no se migran. Los conflictos de escritura se reintentan hasta tres veces y, si persisten, devuelven 409 y los errores de almacenamiento 503. Las cookies anteriores al cambio se invalidan: volver a iniciar sesión y recrear las cuentas ficticias. No publicar credenciales reales ni usar la demostración como servicio de venta. Véase [ALMACENAMIENTO.md](ALMACENAMIENTO.md).
 
 ### Diagnóstico de sesión en Vercel
 

@@ -21,6 +21,10 @@
 - En otra ventana iniciar sesión como administrador y cancelar el folio; verificar historial y liberación de asientos. Comprobar que un cliente distinto no vea boletos ajenos. No compartir cookies ni tokens.
 - Verificar los cambios CRUD de una película y de una sala de prueba. No modificar datos de producción durante la prueba.
 
+## Comprobación de entrega
+
+Sobre el commit `0c3b3a3`, el equipo reportó 16/16 pruebas locales, auditoría de producción sin alertas, aparición inmediata de boletos en Preview, presencia de `cinepass/preview/datos.json` en Manage Blobs y conservación de registros tras Redeploy. La comprobación de Production y las pruebas concurrentes en el proveedor real se realizan por separado.
+
 ## Límites
 
 Esto es almacenamiento de archivos para una demostración académica, no una base de datos transaccional de propósito general. Se limita el archivo a 2 MiB y el rendimiento depende de las cuotas de Blob. Las lecturas frescas requieren conexión y pueden ser más lentas. Los datos que ya se perdieron en memoria no se recuperan. Las funciones iniciales de tres días se crean solo al inicializar el archivo; al vencer, programar nuevas funciones desde Administración. La revocación de sesiones copiadas y los límites de intentos siguen siendo locales a cada instancia. No usar datos personales reales ni ofrecer venta de entradas real. No borrar el archivo para corregir un error de almacenamiento.

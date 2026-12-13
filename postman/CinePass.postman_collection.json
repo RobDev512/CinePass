@@ -1,7 +1,7 @@
 {
   "info": {
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Colección manual. Primero inicia sesión según el permiso requerido; Postman conserva la cookie. Sustituye :id, :folio, fechas e identificadores manualmente. No ejecutar como lote. Cambia la variable de colección baseUrl a la URL HTTPS de Vercel (sin barra final) para probar el despliegue; usa credenciales de prueba del entorno correspondiente.",
+    "description": "CinePass v1.0.0 — Estreno oficial. Colección manual de 26 peticiones. Usa baseUrl sin barra final (localhost o URL del Preview/Production), inicia sesión con la cuenta ficticia del rol requerido y conserva la cookie del mismo host. Sustituye :id, :folio y las variables de ejemplo por datos del entorno antes de enviar. No ejecutar como lote ni exportar secretos. Ver docs/CIERRE_V1.0.0.md.",
     "name": "CinePass"
   },
   "item": [
@@ -43,10 +43,10 @@
                 "value": "application/json"
               }
             ],
-            "description": "",
+            "description": "Usa correo ficticio único; modifica la variable si ya se registró.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Cliente Prueba\",\n  \"correo\": \"cliente@example.test\",\n  \"contrasena\": \"Prueba-local-123\"\n}",
+              "raw": "{\n  \"nombre\": \"Cliente Prueba\",\n  \"correo\": \"{{correoCliente}}\",\n  \"contrasena\": \"Prueba-local-123\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -77,10 +77,10 @@
                 "value": "application/json"
               }
             ],
-            "description": "Sustituir la contraseña antes de enviar; no guardar credenciales reales.",
+            "description": "Introduce el correo y contraseña ficticios correspondientes al rol y entorno; no guardes credenciales reales ni las exportes.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"correo\": \"admin@cinepass.test\",\n  \"contrasena\": \"ESCRIBE_TU_CLAVE_LOCAL\"\n}",
+              "raw": "{\n  \"correo\": \"{{correoAdmin}}\",\n  \"contrasena\": \"ESCRIBE_CLAVE_DEL_ENTORNO\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -446,13 +446,14 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"peliculaId\": \"intensamente-2\",\n  \"hora\": \"17:00\",\n  \"fechaISO\": \"2026-12-27\",\n  \"salaId\": \"sala-2\"\n}",
+              "raw": "{\n  \"peliculaId\": \"{{peliculaId}}\",\n  \"hora\": \"17:00\",\n  \"fechaISO\": \"{{fechaFuncion}}\",\n  \"salaId\": \"{{salaId}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "Indica una fecha futura (AAAA-MM-DD), una película y sala existentes y horario sin cruces. Inicia sesión como administrador."
           },
           "event": [
             {
@@ -498,13 +499,14 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"peliculaId\": \"intensamente-2\",\n  \"hora\": \"19:30\",\n  \"fechaISO\": \"2026-12-27\",\n  \"salaId\": \"sala-2\"\n}",
+              "raw": "{\n  \"peliculaId\": \"{{peliculaId}}\",\n  \"hora\": \"19:30\",\n  \"fechaISO\": \"{{fechaFuncion}}\",\n  \"salaId\": \"{{salaId}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "Indica una fecha futura (AAAA-MM-DD), una película y sala existentes y horario sin cruces. Inicia sesión como administrador."
           },
           "event": [
             {
@@ -614,10 +616,10 @@
                 "value": "application/json"
               }
             ],
-            "description": "Inicia sesión como cliente y usa ID, fecha y precio de una función futura.",
+            "description": "Usa función futura existente y asientos libres. Ajusta fecha, película y función a GET /api/funciones; el servidor valida disponibilidad e importe. Inicia sesión como cliente ficticio.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"peliculaId\": \"intensamente-2\",\n  \"funcionId\": \"ESCRIBE_ID_FUNCION\",\n  \"fechaISO\": \"2026-12-27\",\n  \"asientos\": [\n    \"A1\",\n    \"A2\"\n  ],\n  \"precioBoleto\": 90,\n  \"telefono\": \"\",\n  \"terminos\": true,\n  \"metodo\": \"Tarjeta\"\n}",
+              "raw": "{\n  \"peliculaId\": \"{{peliculaId}}\",\n  \"funcionId\": \"{{funcionId}}\",\n  \"fechaISO\": \"{{fechaFuncion}}\",\n  \"asientos\": [\n    \"A1\",\n    \"A2\"\n  ],\n  \"precioBoleto\": 90,\n  \"telefono\": \"\",\n  \"terminos\": true,\n  \"metodo\": \"Tarjeta\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -684,6 +686,36 @@
     {
       "key": "baseUrl",
       "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "fechaFuncion",
+      "value": "AAAA-MM-DD",
+      "type": "string"
+    },
+    {
+      "key": "peliculaId",
+      "value": "intensamente-2",
+      "type": "string"
+    },
+    {
+      "key": "salaId",
+      "value": "sala-2",
+      "type": "string"
+    },
+    {
+      "key": "funcionId",
+      "value": "ESCRIBE_ID_FUNCION",
+      "type": "string"
+    },
+    {
+      "key": "correoAdmin",
+      "value": "admin@cinepass.test",
+      "type": "string"
+    },
+    {
+      "key": "correoCliente",
+      "value": "cliente@example.test",
       "type": "string"
     }
   ]

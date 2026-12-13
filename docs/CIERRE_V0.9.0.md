@@ -2,6 +2,8 @@
 
 Equipo 5, Los HTTPepes · 12 de diciembre de 2026
 
+> Documento histórico. Para el estado de entrega consulta [CIERRE_V1.0.0.md](CIERRE_V1.0.0.md).
+
 La guía PDF de noviembre se conserva como evidencia de planeación y fuente de la rúbrica (p. 9). Este documento actualiza el estado de los módulos, no sustituye la rúbrica ni acredita una nota.
 
 | Módulos originales | Responsable de interfaz | Estado implementado |
