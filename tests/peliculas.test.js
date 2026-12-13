@@ -5,14 +5,18 @@ const { once } = require('node:events');
 const app = require('../src/server');
 
 test('CRUD de películas y respuestas HTTP', async () => {
+    process.env.CINEPASS_ADMIN_EMAIL = 'admin@cinepass.test'; process.env.CINEPASS_ADMIN_PASSWORD = 'Prueba-local-123';
     const servidor = app.listen(0, '127.0.0.1');
     try {
         await once(servidor, 'listening');
         const base = `http://127.0.0.1:${servidor.address().port}`;
+        const login=await fetch(base+'/api/usuarios/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({correo:'admin@cinepass.test',contrasena:process.env.CINEPASS_ADMIN_PASSWORD})});
+        assert.equal(login.status,200);
+        const cookie=login.headers.get('set-cookie').split(';')[0];
         async function peticion(metodo, ruta, cuerpo) {
-            const opciones = { method: metodo };
+            const opciones = { method: metodo, headers:{Cookie:cookie} };
             if (cuerpo !== undefined) {
-                opciones.headers = { 'Content-Type': 'application/json' };
+                opciones.headers['Content-Type'] = 'application/json';
                 opciones.body = JSON.stringify(cuerpo);
             }
             const respuesta = await fetch(base + ruta, opciones);

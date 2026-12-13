@@ -17,7 +17,6 @@ window.CinePassReservaLista = (async function () {
   if (window.CinePassFuncionesLista && !await window.CinePassFuncionesLista) return null;
 
   const modoAPI = window.CinePassCatalogoModo === 'api';
-  const CLAVE_CLIENTE = 'cinepass_cliente_api_v1';
   let reservasAPI = [];
   const CLAVE_RESERVAS = 'cinepass_reservas_v3_claude';
   const CLAVE_ACTUAL = modoAPI ? 'cinepass_actual_api_v1' : 'cinepass_reserva_actual_v3_claude';
@@ -160,18 +159,9 @@ window.CinePassReservaLista = (async function () {
     return folio;
   }
 
-  // API de reservaciones. La clave privada vive únicamente en esta pestaña.
-  function claveCliente() {
-    let clave = sessionStorage.getItem(CLAVE_CLIENTE);
-    if (!/^[a-f0-9]{64}$/.test(clave || '')) {
-      const bytes = crypto.getRandomValues(new Uint8Array(32));
-      clave = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
-      sessionStorage.setItem(CLAVE_CLIENTE, clave);
-    }
-    return clave;
-  }
+  // La cookie de sesión HttpOnly identifica la cuenta.
   async function peticion(ruta, opciones = {}) {
-    const respuesta = await fetch('/api/reservaciones' + ruta, {cache:'no-store', ...opciones});
+    const respuesta = await fetch('/api/reservaciones' + ruta, {cache:'no-store',credentials:'same-origin', ...opciones});
     const datos = await respuesta.json().catch(() => null);
     if (!respuesta.ok) throw new Error(datos?.mensaje || 'Error HTTP ' + respuesta.status);
     if (datos === null) throw new Error('Respuesta de reservaciones no válida.');
@@ -185,7 +175,8 @@ window.CinePassReservaLista = (async function () {
   }
   async function cargarReservas() {
     if (!modoAPI) return obtenerReservas();
-    const datos = await peticion('/mias', {headers:{'X-CinePass-Cliente':claveCliente()}});
+    reservasAPI=[];
+    const datos = await peticion('/mias');
     if (!Array.isArray(datos)) throw new Error('Lista de reservaciones no válida.');
     reservasAPI = datos;
     return obtenerReservas();
@@ -196,18 +187,18 @@ window.CinePassReservaLista = (async function () {
       if (!guardarReserva(r)) throw new Error('No se pudo guardar la reservación DEMO.');
       return r;
     }
-    const r = await peticion('',{method:'POST',headers:{'Content-Type':'application/json','X-CinePass-Cliente':claveCliente()},body:JSON.stringify({peliculaId:ctx.pelicula.id,funcionId:ctx.funcion.id,fechaISO:ctx.funcion.fechaISO,asientos:ctx.asientos,precioBoleto:ctx.precio,cliente,correo,telefono,metodo,terminos})});
+    const r = await peticion('',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({peliculaId:ctx.pelicula.id,funcionId:ctx.funcion.id,fechaISO:ctx.funcion.fechaISO,asientos:ctx.asientos,precioBoleto:ctx.precio,cliente,correo,telefono,metodo,terminos})});
     if (typeof r.folio !== 'string') throw new Error('Respuesta sin folio. Consulta Mis boletos antes de volver a intentar.');
     try {sessionStorage.setItem(CLAVE_ACTUAL,r.folio);} catch (_) {}
     return r;
   }
-  async function consultarAdmin(clave) {
-    const datos=await peticion('',{headers:{'X-CinePass-Admin':clave}});
+  async function consultarAdmin() {
+    const datos=await peticion('');
     if(!Array.isArray(datos))throw new Error('Lista administrativa no válida.');
     return datos;
   }
-  function cancelarAdmin(folio,clave) {
-    return peticion('/'+encodeURIComponent(folio)+'/cancelacion',{method:'PUT',headers:{'X-CinePass-Admin':clave}});
+  function cancelarAdmin(folio) {
+    return peticion('/'+encodeURIComponent(folio)+'/cancelacion',{method:'PUT'});
   }
 
   // activos: confirmada y la función no ha pasado · proximos: dentro de 3 días · historial: usada/cancelada/pasada

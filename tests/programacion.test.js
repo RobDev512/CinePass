@@ -3,10 +3,12 @@ const assert=require('node:assert/strict');
 const {once}=require('node:events');
 const app=require('../src/server');
 test('CRUD HTTP de salas y funciones con integridad de relaciones',async()=>{
+ process.env.CINEPASS_ADMIN_EMAIL='admin@cinepass.test'; process.env.CINEPASS_ADMIN_PASSWORD='Prueba-local-123';
  const server=app.listen(0,'127.0.0.1');
  try{
  await once(server,'listening');const base=`http://127.0.0.1:${server.address().port}/api`;
- async function p(method,path,body){const r=await fetch(base+path,{method,...(body===undefined?{}:{headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})});return {codigo:r.status,datos:await r.json()};}
+ const login=await fetch(base+'/usuarios/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({correo:'admin@cinepass.test',contrasena:process.env.CINEPASS_ADMIN_PASSWORD})});assert.equal(login.status,200);const cookie=login.headers.get('set-cookie').split(';')[0];
+ async function p(method,path,body){const r=await fetch(base+path,{method,headers:{Cookie:cookie,...(body===undefined?{}:{'Content-Type':'application/json'})},...(body===undefined?{}:{body:JSON.stringify(body)})});return {codigo:r.status,datos:await r.json()};}
  assert.equal((await p('GET','/salas')).datos.length,7);
  const fs=await p('GET','/funciones');assert.equal(fs.datos.length,48);
  assert.equal((await p('POST','/salas',{nombre:'Sala 2',capacidad:80})).codigo,409);

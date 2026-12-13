@@ -2,6 +2,8 @@
 (async function () {
   'use strict';
   const $ = id => document.getElementById(id);
+  const usuario = await window.CinePassSesionLista;
+  if(!window.CinePassSesion.demo && usuario?.rol!=='admin'){window.CinePassSesion.acceso();return;}
   const catalogo = await window.CinePassCatalogoListo;
   await window.CinePassReservaLista;
   const proveedor = window.CinePassFuncionesDemo;
@@ -19,7 +21,7 @@
   let idRegistro=null;
   // Los ejemplos locales se usan solo en GitHub Pages.
   let reservaciones = vistaEstatica ? reserva.obtenerReservas() : [];
-  let claveAdmin="", reservasListas=vistaEstatica, errorReservas="";
+  let reservasListas=vistaEstatica, errorReservas="";
   let modulo = 'peliculas', pagina = 1;
   let orden = {col:null,dir:1};
   const porPagina = 6;
@@ -57,27 +59,9 @@
   function celda(tr,valor) { const td=crear('td'); if(valor instanceof Node)td.append(valor);else td.textContent=valor;tr.append(td);return td; }
   function etiqueta(texto,neutra=false) { return crear('span','admin-estado'+(neutra?' admin-estado-neutro':''),texto); }
   function mensaje(texto,error=false) { const e=$('admin-mensaje');e.textContent=texto;e.hidden=false;e.classList.toggle('error',error); }
-  const panelAcceso=crear('form','admin-formulario');
-  const campoAcceso=crear('div','admin-campo admin-campo-completo');
-  const etiquetaAcceso=crear('label','','Clave administrativa de reservaciones');etiquetaAcceso.htmlFor='admin-clave-reservaciones';
-  const entradaClave=crear('input');entradaClave.id=etiquetaAcceso.htmlFor;entradaClave.type='password';entradaClave.autocomplete='off';entradaClave.required=true;
-  const botonAcceso=crear('button','admin-boton admin-boton-neutro','Consultar reservaciones');botonAcceso.type='submit';
-  const botonSalir=crear('button','admin-boton admin-boton-neutro','Cerrar acceso');botonSalir.type='button';botonSalir.hidden=true;
-  const avisoAcceso=crear('p','admin-ayuda');avisoAcceso.setAttribute('role','status');
-  campoAcceso.append(etiquetaAcceso,entradaClave,botonAcceso,botonSalir,avisoAcceso);panelAcceso.append(campoAcceso);
-  if(!vistaEstatica)$('admin-aviso-api').after(panelAcceso);
-  panelAcceso.addEventListener('submit',async e=>{
-    e.preventDefault();if(ocupado||!entradaClave.value)return;
-    claveAdmin=entradaClave.value;entradaClave.value='';ocupado=true;repintar();
-    try{await consultarReservaciones();}
-    catch(error){claveAdmin='';errorReservas=error.message;}
-    finally{ocupado=false;repintar();}
-  });
-  botonSalir.addEventListener('click',()=>{if(ocupado)return;claveAdmin='';reservasListas=false;reservaciones=[];errorReservas='';repintar();});
   async function consultarReservaciones(){
     if(vistaEstatica){reservaciones=reserva.obtenerReservas();reservasListas=true;return;}
-    if(!claveAdmin){reservasListas=false;reservaciones=[];return;}
-    try{reservaciones=await reserva.consultarAdmin(claveAdmin);reservasListas=true;errorReservas='';}
+    try{reservaciones=await reserva.consultarAdmin();reservasListas=true;errorReservas='';}
     catch(error){reservasListas=false;reservaciones=[];errorReservas=error.message;throw error;}
   }
   function sincronizarControles() {
@@ -88,7 +72,6 @@
     $('admin-recargar').disabled=ocupado;
     document.querySelectorAll('[data-modulo],#admin-ver-todas').forEach(b=>b.disabled=ocupado);
     $('admin-guardar').textContent=idEdicion?'Guardar cambios':'Guardar película';
-    entradaClave.disabled=ocupado;botonAcceso.disabled=ocupado;botonSalir.disabled=ocupado;botonSalir.hidden=!claveAdmin;avisoAcceso.textContent=errorReservas||(reservasListas?'Acceso habilitado.':'Introduce la clave configurada en Express para consultar y cancelar.');
   }
   async function peticion(metodo, id='', datos, recurso='peliculas') {
     const opciones={method:metodo,cache:'no-store'};
@@ -100,7 +83,7 @@
     return cuerpo;
   }
   function estadoConexion() {
-    $('admin-aviso-api').textContent=vistaEstatica?'GitHub Pages: datos DEMO de solo lectura.':apiLista?'Películas, salas y funciones conectadas a Express. Reservaciones con acceso por clave. Datos en memoria; sin cobros reales.':ocupado?'Consultando la API…':'API no disponible. Verifica Express y actualiza los datos.';
+    $('admin-aviso-api').textContent=vistaEstatica?'GitHub Pages: datos DEMO de solo lectura.':apiLista?'Películas, salas y funciones conectadas a Express. Reservaciones protegidas por rol de administrador. Datos en memoria; sin cobros reales.':ocupado?'Consultando la API…':'API no disponible. Verifica Express y actualiza los datos.';
     $('admin-form-ayuda').textContent=modulo==='reservaciones'?(vistaEstatica?'Consulta de reservaciones DEMO.':'Puedes cancelar una reservación confirmada de una función vigente.'):apiLista?'Los cambios se guardan en memoria hasta reiniciar el servidor.':'Vista de solo lectura.';
   }
   function repintar(){actualizarEstadisticas();recientes();render();sincronizarControles();estadoConexion();}
@@ -174,10 +157,10 @@
     const acciones=crear('div','admin-acciones');for(const [clase,texto,fn] of [['editar','✎ Editar',editarRegistro],['eliminar','Eliminar',eliminarRegistro]]){const b=crear('button','admin-boton admin-boton-'+clase,texto);b.type='button';b.disabled=ocupado||!apiLista;b.addEventListener('click',()=>fn(r));acciones.append(b);}celda(tr,acciones);
   }
   async function cancelarReserva(r){
-    if(vistaEstatica||!reservasListas||ocupado||!claveAdmin||r.estado!=='confirmada'||!proveedor.vigente(r))return;
+    if(vistaEstatica||!reservasListas||ocupado||r.estado!=='confirmada'||!proveedor.vigente(r))return;
     if(!window.confirm('¿Cancelar la reservación '+r.folio+' y liberar sus asientos?'))return;
     ocupado=true;repintar();
-    try{await reserva.cancelarAdmin(r.folio,claveAdmin);await consultarReservaciones();mensaje('Reservación cancelada. Asientos liberados.');}
+    try{await reserva.cancelarAdmin(r.folio);await consultarReservaciones();mensaje('Reservación cancelada. Asientos liberados.');}
     catch(error){mensaje('No se pudo confirmar la cancelación. '+error.message,true);}
     finally{ocupado=false;repintar();}
   }
@@ -199,7 +182,7 @@
       [r.sala,r.capacidad+' butacas',r.cantidad].forEach(v=>celda(tr,v));accionRegistro(tr,r);
     } else {
       [r.folio,r.peliculaNombre||nombre(r.peliculaId),fecha(r)+' · '+r.sala,r.asientos.join(', ')].forEach(v=>celda(tr,v));celda(tr,etiqueta(textoEstado(r),r.estado!=='confirmada'));celda(tr,reserva.dinero(importe(r)));
-      if(!vistaEstatica){const b=crear('button','admin-boton admin-boton-eliminar','Cancelar');b.type='button';b.disabled=ocupado||!reservasListas||r.estado!=='confirmada'||!proveedor.vigente(r);b.addEventListener('click',()=>cancelarReserva(r));celda(tr,b);}
+      if(!vistaEstatica&&r.estado==='confirmada'&&proveedor.vigente(r)){const b=crear('button','admin-boton admin-boton-eliminar','Cancelar');b.type='button';b.disabled=ocupado||!reservasListas||r.estado!=='confirmada'||!proveedor.vigente(r);b.addEventListener('click',()=>cancelarReserva(r));celda(tr,b);}else if(!vistaEstatica){celda(tr,'—');}
     }
     return tr;
   }
@@ -211,7 +194,7 @@
     const inicio=(pagina-1)*porPagina;const visibles=filtrados.slice(inicio,inicio+porPagina);
     const cabecera=crear('tr');cfg.columnas.forEach((c,i)=>{const th=crear('th','',c);th.scope='col';if(modulo==='peliculas'&&i<4){th.textContent='';th.setAttribute('aria-sort',orden.col===i?(orden.dir===1?'ascending':'descending'):'none');const b=crear('button','admin-orden',c);b.type='button';b.dataset.orden=i;b.setAttribute('aria-label','Ordenar por '+c+(orden.col===i?(orden.dir===1?', actualmente ascendente':', actualmente descendente'):''));const indicador=crear('span','admin-orden-icono',orden.col===i?(orden.dir===1?'↑':'↓'):'↕');indicador.setAttribute('aria-hidden','true');b.append(indicador);b.addEventListener('click',()=>ordenar(i));th.append(b);}cabecera.append(th);});$('admin-cabecera-tabla').replaceChildren(cabecera);
     $('admin-caption').textContent=cfg.titulo+(!vistaEstatica&&(modulo==='reservaciones'?reservasListas:apiLista)?' API':' DEMO');$('admin-filas').replaceChildren(...visibles.map(fila));
-    if(!visibles.length){const tr=crear('tr');const td=crear('td','admin-vacio',modulo==='reservaciones'&&!reservasListas?'Introduce la clave administrativa para consultar reservaciones.':modulo!=='reservaciones'&&!apiLista&&!vistaEstatica?(ocupado?'Cargando datos…':'No se pudo consultar la API.'):'No hay registros que coincidan con la búsqueda.');td.colSpan=cfg.columnas.length;tr.append(td);$('admin-filas').append(tr);}
+    if(!visibles.length){const tr=crear('tr');const td=crear('td','admin-vacio',modulo==='reservaciones'&&!reservasListas?'No se pudieron consultar las reservaciones.':modulo!=='reservaciones'&&!apiLista&&!vistaEstatica?(ocupado?'Cargando datos…':'No se pudo consultar la API.'):'No hay registros que coincidan con la búsqueda.');td.colSpan=cfg.columnas.length;tr.append(td);$('admin-filas').append(tr);}
     $('admin-contador').textContent=visibles.length?`Mostrando ${inicio+1}–${inicio+visibles.length} de ${filtrados.length} registros${q?' (filtrados de '+lista.length+')':''}`:`Mostrando 0 de ${lista.length} registros`;
     $('admin-pagina').textContent=pagina+' / '+paginas;$('admin-anterior').disabled=pagina<=1;$('admin-siguiente').disabled=pagina>=paginas;
   }
@@ -231,7 +214,7 @@
       celda(tr,crear('span','admin-reciente-boletos',r.asientos.length+(r.asientos.length===1?' boleto':' boletos')));
       lista.append(tr);
     }
-    if(!lista.children.length){const tr=crear('tr');const td=celda(tr,!reservasListas?'Consulta reservaciones con la clave administrativa.':'No hay reservaciones.');td.colSpan=4;td.className='admin-vacio';lista.append(tr);}
+    if(!lista.children.length){const tr=crear('tr');const td=celda(tr,!reservasListas?'No se pudieron consultar las reservaciones.':'No hay reservaciones.');td.colSpan=4;td.className='admin-vacio';lista.append(tr);}
   }
   document.querySelectorAll('[data-modulo]').forEach(b=>b.addEventListener('click',()=>cambiarModulo(b.dataset.modulo)));
   $('buscar-admin').addEventListener('input',()=>{pagina=1;render();});
@@ -273,7 +256,7 @@
   $('admin-recargar').addEventListener('click',cargarPeliculas);
   // Al regresar desde otra página de la misma pestaña, reflejar cambios de la sesión.
   window.addEventListener('pageshow',async()=>{if(ocupado)return;try{await consultarReservaciones();}catch(_){}repintar();});
-  if(!vistaEstatica){document.querySelector('.admin-stat-reservaciones .admin-stat-cambio').textContent='Registros del servidor';const recientesInfo=$('admin-recientes').closest('table').parentElement.previousElementSibling;if(recientesInfo)recientesInfo.textContent='Reservaciones recientes del servidor (acceso por clave).';}
+  if(!vistaEstatica){document.querySelector('.admin-stat-reservaciones .admin-stat-cambio').textContent='Registros del servidor';const recientesInfo=$('admin-recientes').closest('table').parentElement.previousElementSibling;if(recientesInfo)recientesInfo.textContent='Reservaciones recientes del servidor (acceso administrativo).';}
   prepararPanel();
   repintar();
   cargarPeliculas();

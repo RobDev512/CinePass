@@ -15,7 +15,7 @@ function entorno(modo,fetch){
  return {window,almacen,ctx:{pelicula,funcion,precio:90,asientos:['A1','A2']}};
 }
 const respuesta=(datos,status=200)=>({ok:status<400,status,json:async()=>datos});
-test('Cliente API: disponibilidad, clave privada, reserva y consulta sin fallback',async()=>{
+test('Cliente API: disponibilidad, sesión, reserva y consulta sin fallback',async()=>{
  const peticiones=[];
  const e=entorno('api',async(ruta,opts)=>{
    peticiones.push({ruta,opts});
@@ -31,10 +31,10 @@ test('Cliente API: disponibilidad, clave privada, reserva y consulta sin fallbac
  assert.equal(r.folio,'CP-PRUEBA');
  const cuerpo=JSON.parse(peticiones[1].opts.body);
  assert.equal(cuerpo.funcionId,e.ctx.funcion.id);assert.equal(cuerpo.precioBoleto,90);assert.equal(cuerpo.terminos,true);assert.equal(cuerpo.total,undefined);
- const clave=peticiones[1].opts.headers['X-CinePass-Cliente'];assert.match(clave,/^[a-f0-9]{64}$/);
- assert.equal((await api.cargarReservas())[0].folio,r.folio);assert.equal(peticiones[2].opts.headers['X-CinePass-Cliente'],clave);
- await api.consultarAdmin('clave-de-prueba');await api.cancelarAdmin(r.folio,'clave-de-prueba');
- assert.equal(peticiones[3].opts.headers['X-CinePass-Admin'],'clave-de-prueba');assert.equal(peticiones[4].opts.method,'PUT');
+ assert.equal(peticiones[1].opts.credentials,'same-origin');assert.equal(peticiones[1].opts.headers['X-CinePass-Cliente'],undefined);
+ assert.equal((await api.cargarReservas())[0].folio,r.folio);assert.equal(peticiones[2].opts.credentials,'same-origin');
+ await api.consultarAdmin();await api.cancelarAdmin(r.folio);
+ assert.equal(peticiones[3].opts.credentials,'same-origin');assert.equal(peticiones[4].opts.method,'PUT');
  assert.throws(()=>api.asientosOcupados(e.ctx.funcion.id),/servidor/);
  assert.equal(e.almacen.has('cinepass_reservas_v3_claude'),false);
  const fallo=entorno('api',async()=>respuesta({mensaje:'Sin servicio'},503));

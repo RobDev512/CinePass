@@ -1,36 +1,49 @@
-# CinePass — avance 1 de v0.9.0
+# CinePass — API de reservaciones y cuentas (v0.9.0 en desarrollo)
 
-La API usa arreglos en memoria y no introduce dependencias. El frontend consulta las reservaciones mediante la API cuando se ejecuta en Express. GitHub Pages conserva el DEMO estático; no usar con clientes reales. No hay pagos reales.
+La aplicación utiliza Node.js, Express y datos en memoria de un único proceso. El pago y QR son demostrativos. No hay base de datos ni persistencia entre reinicios. No usar datos personales reales. GitHub Pages sigue mostrando el DEMO local, sin cuentas de servidor.
 
-## Pruebas
+## Iniciar Express con administrador
 
-`node --test` debe ejecutar las cuatro pruebas existentes y las dos nuevas.
+En PowerShell, desde la raíz del proyecto:
 
-Para probar las rutas administrativas de reservaciones localmente, antes de `npm start` define una clave de prueba mediante `$env:CINEPASS_ADMIN_TOKEN = [guid]::NewGuid().ToString('N')`. No guardar la clave en Git. Las rutas de películas, salas y funciones de v0.8.0 todavía carecen de autenticación.
+```powershell
+$env:CINEPASS_ADMIN_EMAIL = 'admin@cinepass.test'
+$env:CINEPASS_ADMIN_PASSWORD = Read-Host 'Contraseña administrativa (mínimo 8 caracteres)' -MaskInput
+npm start
+```
+
+Iniciar sesión desde el icono de perfil. No compartir ni guardar contraseñas en Git. La cuenta administrativa se inicializa al iniciar sesión con las credenciales configuradas. Sin una contraseña válida no es posible iniciar sesión como administrador; el correo reservado no se puede registrar como cliente. Para cambiar la contraseña, detener y reiniciar Express con otra configuración. La antigua variable CINEPASS_ADMIN_TOKEN ya no se utiliza.
+
+## Rutas y permisos
 
 | Método | Ruta | Acceso |
 |---|---|---|
-| GET | /api/reservaciones/disponibilidad/:id | Público, sin datos personales |
-| POST | /api/reservaciones | Encabezado X-CinePass-Cliente (64 caracteres hexadecimales) |
-| GET | /api/reservaciones/mias | Misma clave de cliente |
-| GET | /api/reservaciones/:folio | Misma clave de cliente |
-| GET | /api/reservaciones | Encabezado X-CinePass-Admin |
-| PUT | /api/reservaciones/:folio/cancelacion | Encabezado X-CinePass-Admin |
+| POST | /api/usuarios/registro | Público, crea cuenta cliente y abre sesión |
+| POST | /api/usuarios/login | Público, valida correo y contraseña |
+| GET | /api/usuarios/sesion | Devuelve usuario actual o null |
+| POST | /api/usuarios/logout | Cierra la sesión |
+| GET | /api/reservaciones/disponibilidad/:id | Público |
+| POST | /api/reservaciones | Usuario autenticado |
+| GET | /api/reservaciones/mias | Usuario autenticado, solo boletos propios |
+| GET | /api/reservaciones/:folio | Propietario de la reservación |
+| GET | /api/reservaciones | Administrador |
+| PUT | /api/reservaciones/:folio/cancelacion | Administrador |
+| GET | /api/peliculas, /api/salas, /api/funciones | Público |
+| POST, PUT, DELETE | /api/peliculas, /api/salas, /api/funciones | Administrador |
 
-El cliente genera una clave aleatoria privada (32 bytes) y la conserva en sessionStorage, separada de los datos DEMO. La clave no se incluye en enlaces. Al cerrar la pestaña puede perderse el acceso a los boletos. No es una cuenta autenticada. No incluir claves en URLs o en los archivos del repositorio. El servidor valida el correo y teléfono, pero no los guarda ni envía notificaciones. La consulta administrativa no devuelve el nombre del cliente.
+Registro recibe nombre, correo y contrasena. Login recibe correo y contrasena. Las contraseñas se protegen mediante scrypt y salt aleatorio. El servidor entrega una cookie de sesión HttpOnly, SameSite=Strict y Secure en producción HTTPS; caduca en ocho horas. No se utilizan los encabezados anteriores X-CinePass-Cliente y X-CinePass-Admin. No se aceptan roles proporcionados por el formulario de registro. Se limita la frecuencia de registro y login por IP para la demostración.
 
-La creación valida función vigente, película, fecha, precio, términos, método de pago simulado y entre uno y seis asientos válidos. El importe se calcula en el servidor. La comprobación e inserción son síncronas dentro de un único proceso. La cancelación libera los asientos; las funciones con reservas registradas quedan protegidas frente a modificación y eliminación. Se mantienen las protecciones de datos DEMO originales durante la transición. La nueva lista de reservaciones inicia vacía.
+Los boletos pertenecen a la cuenta, no a la pestaña. El servidor toma nombre y correo de la cuenta; no confía en esos campos del cuerpo de la reservación. Teléfono opcional se valida pero no se guarda; no hay notificaciones. Los folios son aleatorios, más cortos y no sustituyen el control de acceso. La consulta administrativa no expone los datos privados del cliente. Los importes se calculan en Express y se verifica la disponibilidad antes de insertar. Cancelar libera butacas y conserva historial. Las funciones con reservas registradas siguen protegidas de modificación/eliminación.
 
-Los datos se pierden al reiniciar y no se comparten entre instancias. Esto no garantiza exclusión mutua entre instancias de Vercel. El catálogo real y la actualización de la colección Postman quedan pendientes; no incrementar aún la versión.
+## Pruebas
 
-## Comprobación desde las pantallas
+`node --test` debe ejecutar diez pruebas: cuatro de catálogo/programación, dos de modelo/API de reservaciones, dos del cliente y dos de cuentas/permisos.
 
-1. Detén Express. En PowerShell establece `$env:CINEPASS_ADMIN_TOKEN = [guid]::NewGuid().ToString('N')` y consulta su valor con `$env:CINEPASS_ADMIN_TOKEN`. Inicia Express con `npm start` desde esa misma terminal. No compartas el valor ni lo guardes en Git.
-2. En Cartelera elige una película, función vigente y dos asientos. Confirma con datos ficticios y verifica Mis boletos.
-3. En otra ventana privada, abre la misma función: los asientos reservados deben aparecer ocupados.
-4. Abre Administración, introduce la clave administrativa en el campo de contraseña y consulta Reservaciones. Cancela el folio recién creado. El panel debe actualizar sus importes.
-5. Vuelve a Mis boletos en la pestaña original y recarga. El boleto debe aparecer en Historial como cancelado. Recarga Asientos y comprueba que las butacas están libres.
+1. Crear una cuenta cliente desde el perfil usando datos ficticios; confirmar una función con dos asientos.
+2. Consultar Mis boletos, cerrar sesión e iniciar con la misma cuenta en otra ventana: debe aparecer el mismo boleto mientras Express no se reinicie.
+3. Comprobar que un cliente no pueda abrir Administración y que las escrituras directas a la API devuelvan 403. Sin iniciar sesión deben devolver 401.
+4. Iniciar sesión como administrador en otra ventana, cancelar el folio y comprobar el historial del cliente y la disponibilidad de los asientos. No debe aparecer Cancelar en una fila ya cancelada.
 
-La clave administrativa se mantiene en memoria de la página; al recargar hay que introducirla otra vez. Solo protege las rutas de reservaciones; las rutas de administración de películas, salas y funciones aún no tienen control de acceso. La aplicación no debe exponerse como servicio de producción. El QR y el pago siguen siendo ilustrativos.
+La colección Postman de v0.8.0 aún debe actualizarse con las rutas de acceso y de reservaciones. Para hacer escrituras manuales, primero iniciar sesión administrativa mediante POST /api/usuarios/login en Postman y conservar la cookie en el mismo host. No guardar contraseñas ni cookies en la colección exportada.
 
-Se incluyen dos pruebas del adaptador frontend con respuestas fetch simuladas; con Express instalado `node --test` debe ejecutar ocho pruebas.
+No hay recuperación de contraseña, verificación de correo, almacenamiento duradero ni coordinación entre instancias. El control de acceso se aplica a las operaciones de Express, pero el proyecto no es un servicio comercial. Vercel puede reiniciar o distribuir las solicitudes entre instancias; las cuentas y reservas en memoria no son fiables allí. No publicar credenciales reales ni usar la demostración como servicio de venta.

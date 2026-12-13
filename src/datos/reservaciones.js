@@ -1,5 +1,5 @@
 // Reservaciones de demostración: memoria de un único proceso de Express.
-const { randomUUID } = require('node:crypto');
+const { randomBytes } = require('node:crypto');
 const peliculas = require('./peliculas');
 const { funciones, publicar, ahoraLocal } = require('./programacion');
 const reservaciones = [];
@@ -30,7 +30,8 @@ function crear(d,clave){
  const usados=ocupados(f.id);
  if(d.asientos.some(a=>usados.has(a)))return error(409,'Uno o más asientos ya están reservados.');
  // Sin await entre la comprobación y la inserción: no se intercalan solicitudes en este proceso.
- const reserva={folio:'CP-'+randomUUID().toUpperCase(),clave,cliente:nombre,peliculaId:p.id,peliculaNombre:p.nombre,cartel:p.cartel||'',funcionId:f.id,fechaISO:f.fechaISO,hora:f.hora,sala:publicar(f).sala,asientos:[...d.asientos],precioBoleto:p.precioBoleto,total:Math.round(p.precioBoleto*100*d.asientos.length)/100,metodo:d.metodo,estado:'confirmada',creadaEn:new Date().toISOString(),ejemplo:false};
+ let folio; do{folio='CP-'+randomBytes(6).toString('hex').toUpperCase();}while(reservaciones.some(r=>r.folio===folio));
+ const reserva={folio,clave,cliente:nombre,peliculaId:p.id,peliculaNombre:p.nombre,cartel:p.cartel||'',funcionId:f.id,fechaISO:f.fechaISO,hora:f.hora,sala:publicar(f).sala,asientos:[...d.asientos],precioBoleto:p.precioBoleto,total:Math.round(p.precioBoleto*100*d.asientos.length)/100,metodo:d.metodo,estado:'confirmada',creadaEn:new Date().toISOString(),ejemplo:false};
  // Correo y teléfono se validan pero no se almacenan: no se envían correos ni SMS.
  reservaciones.unshift(reserva);return propio(reserva);
 }

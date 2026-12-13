@@ -5,6 +5,8 @@
 */
 (async function () {
   'use strict';
+  const usuario=await window.CinePassSesionLista;
+  if(!window.CinePassSesion.demo&&!usuario){window.CinePassSesion.acceso();return;}
   await window.CinePassReservaLista;
   const API = window.CinePassReserva;
   const $ = id => document.getElementById(id);
@@ -289,7 +291,7 @@
     catch(error){errorLista='No se pudieron consultar tus boletos. '+error.message+' Recarga la página.';}
     render();
   }
-  if(API.modoAPI){document.querySelector('.mb-subtitulo').textContent='Consulta tus reservaciones de esta sesión en el servidor (sin validez comercial).';}
+  if(API.modoAPI){document.querySelector('.mb-subtitulo').textContent='Consulta tus reservaciones de tu cuenta en el servidor (sin validez comercial).';}
   $('detalle-reserva').hidden=true;
   await actualizar();
   window.addEventListener('pageshow',actualizar);

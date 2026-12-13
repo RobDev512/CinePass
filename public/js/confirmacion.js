@@ -5,6 +5,8 @@
 */
 (async function () {
   'use strict';
+  const usuario=await window.CinePassSesionLista;
+  if(!window.CinePassSesion.demo&&!usuario){window.CinePassSesion.acceso();return;}
   await window.CinePassReservaLista;
   const API = window.CinePassReserva;
   const ctx = API?.leerContexto();
@@ -23,7 +25,8 @@
     const enlace=document.createElement('a'); enlace.href=volver; enlace.textContent='Elegir otros asientos'; $('confirmacion-error').querySelector('div').append(enlace);
     return;
   }
-  if(API.modoAPI){document.querySelector('#dialogo-terminos p:nth-of-type(2)').textContent='Los datos se envían a Express para validar la reservación. El nombre se conserva en memoria del servidor; el correo y teléfono se validan, pero no se guardan ni se envían notificaciones. La clave privada de tus boletos permanece en esta pestaña. No uses datos personales reales.';}
+  if(API.modoAPI){document.querySelector('#dialogo-terminos p:nth-of-type(2)').textContent='Los datos se envían a Express para validar la reservación. El nombre se conserva en memoria del servidor; el correo y teléfono se validan, pero no se guardan ni se envían notificaciones. Los boletos se asocian a tu cuenta temporal. No uses datos personales reales.';}
+  if(API.modoAPI&&usuario){$('nombre').value=usuario.nombre;$('correo').value=usuario.correo;$('nombre').readOnly=true;$('correo').readOnly=true;}
   $('confirmacion-contenido').hidden=false;
   /* ---------- Resumen ---------- */
   const peli = ctx.pelicula;

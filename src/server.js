@@ -5,11 +5,18 @@ const { rutasSalas, rutasFunciones } = require("./rutas/programacion");
 
 const rutasReservaciones = require("./rutas/reservaciones");
 
+const {router: rutasUsuarios, escrituraAdmin} = require("./rutas/usuarios");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Permite recibir información JSON.
-app.use(express.json());
+app.use(express.json({limit:"32kb"}));
+// No aceptar escrituras iniciadas por páginas de otros orígenes.
+app.use("/api", (req,res,next)=>{
+    if (!["GET","HEAD","OPTIONS"].includes(req.method) && req.get("Sec-Fetch-Site") && req.get("Sec-Fetch-Site")!=="same-origin" && req.get("Sec-Fetch-Site")!=="none") return res.status(403).json({mensaje:"Origen no autorizado."});
+    next();
+});
+app.use("/api/usuarios", rutasUsuarios);
 
 // Ruta de prueba de CinePass.
 app.get("/api/salud", (req, res) => {
@@ -21,9 +28,9 @@ app.get("/api/salud", (req, res) => {
 });
 
 // API REST de películas.
-app.use("/api/peliculas", rutasPeliculas);
-app.use("/api/salas", rutasSalas);
-app.use("/api/funciones", rutasFunciones);
+app.use("/api/peliculas", escrituraAdmin, rutasPeliculas);
+app.use("/api/salas", escrituraAdmin, rutasSalas);
+app.use("/api/funciones", escrituraAdmin, rutasFunciones);
 app.use("/api/reservaciones", rutasReservaciones);
 
 // Los recursos de API desconocidos también responden en JSON.
@@ -49,6 +56,13 @@ app.use((err, req, res, next) => {
 if (require.main === module) {
     app.listen(PORT, () => {
         console.log(`CinePass funcionando en http://localhost:${PORT}`);
+        const correo = (process.env.CINEPASS_ADMIN_EMAIL || "admin@cinepass.test").trim().toLowerCase();
+        const pass = process.env.CINEPASS_ADMIN_PASSWORD || "";
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo) || correo.length > 254 || pass.length < 8 || pass.length > 128) {
+            console.warn("Administración no configurada: revisa el correo y la contraseña (8 a 128 caracteres) antes de iniciar Express.");
+        } else {
+            console.log(`Acceso administrativo configurado: ${correo}`);
+        }
     });
 }
 
