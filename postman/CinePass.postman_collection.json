@@ -1,0 +1,417 @@
+{
+  "info": {
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Proyecto final de Programación Web. Equipo 5 - Los HTTPepes.",
+    "name": "CinePass"
+  },
+  "item": [
+    {
+      "name": "Servidor",
+      "item": [
+        {
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/salud",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "/api/salud"
+        }
+      ]
+    },
+    {
+      "name": "Películas",
+      "item": [
+        {
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/peliculas",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "/api/peliculas"
+        },
+        {
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/peliculas",
+            "header": [
+              {
+                "value": "application/json",
+                "key": "Content-Type"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"sinopsis\": \"Prueba de la API REST.\",\r\n  \"genero\": \"Aventura\",\r\n  \"estado\": \"En cartelera\",\r\n  \"nombre\": \"Prueba Postman\",\r\n  \"precioBoleto\": 80,\r\n  \"clasificacion\": \"B\",\r\n  \"duracion\": 100\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "/api/peliculas"
+        },
+        {
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/peliculas/:id",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "/api/peliculas/:id"
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:3000/api/peliculas/:id",
+            "header": [
+              {
+                "value": "application/json",
+                "key": "Content-Type"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"sinopsis\": \"Película actualizada desde Postman.\",\r\n  \"genero\": \"Acción\",\r\n  \"estado\": \"En cartelera\",\r\n  \"nombre\": \"Prueba Postman editada\",\r\n  \"precioBoleto\": 95,\r\n  \"clasificacion\": \"B15\",\r\n  \"duracion\": 115\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "/api/peliculas/:id"
+        },
+        {
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:3000/api/peliculas/:id",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "/api/peliculas/:id"
+        }
+      ]
+    },
+    {
+      "name": "Salas",
+      "item": [
+        {
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/salas",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "/api/salas"
+        },
+        {
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/salas",
+            "header": [
+              {
+                "value": "application/json",
+                "key": "Content-Type"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"capacidad\": 80,\r\n  \"nombre\": \"Sala prueba\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "/api/salas"
+        },
+        {
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/salas/:id",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "/api/salas/:id"
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:3000/api/salas/:id",
+            "header": [
+              {
+                "value": "application/json",
+                "key": "Content-Type"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"capacidad\": 80,\r\n  \"nombre\": \"Sala VIP prueba\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "/api/salas/:id"
+        },
+        {
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:3000/api/salas/:id",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "/api/salas/:id"
+        }
+      ]
+    },
+    {
+      "name": "Funciones",
+      "item": [
+        {
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/funciones",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "/api/funciones"
+        },
+        {
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/funciones",
+            "header": [
+              {
+                "value": "application/json",
+                "key": "Content-Type"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"peliculaId\": \"orbita-9\",\r\n  \"hora\": \"17:00\",\r\n  \"fechaISO\": \"2026-12-26\",\r\n  \"salaId\": \"sala-2\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "/api/funciones"
+        },
+        {
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/funciones/:id",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "/api/funciones/:id"
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:3000/api/funciones/:id",
+            "header": [
+              {
+                "value": "application/json",
+                "key": "Content-Type"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"peliculaId\": \"orbita-9\",\r\n  \"hora\": \"19:30\",\r\n  \"fechaISO\": \"2026-12-26\",\r\n  \"salaId\": \"sala-2\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "/api/funciones/:id"
+        },
+        {
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:3000/api/funciones/:id",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "/api/funciones/:id"
+        }
+      ]
+    }
+  ]
+}
