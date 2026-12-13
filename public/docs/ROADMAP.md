@@ -1,7 +1,7 @@
 # Roadmap de CinePass
 
-**Versión actual: v0.7.0 — Tras bambalinas**  
-**Estado:** Prototipo público  
+**Versión actual: v0.8.0 — Sistema conectado**  
+**Estado:** Prototipo funcional  
 **Actualizado:** 12 de diciembre de 2026
 
 CinePass se desarrolla en dos fases. De v0.1.0 a v0.7.0 se integran las siete pantallas, una por hito. De v0.8.0 a v1.0.0 se implementa el sistema funcional y se comprueba la rúbrica. Las fechas futuras no están fijadas.
@@ -89,7 +89,7 @@ Las etapas alimentan la vista visual de `roadmap.html`. Estados: Publicada, En d
 ### Pendiente
 - [x] Navegación hacia Selección de asientos habilitada en v0.6.0.
 - [ ] Incorporar tráileres adecuados cuando estén disponibles.
-- [ ] Conectar las funciones y películas a la API en las etapas funcionales.
+- [x] Funciones y películas conectadas a la API en v0.8.0.
 
 ---
 
@@ -148,23 +148,40 @@ La disponibilidad y las reservaciones actuales son simuladas dentro de la sesió
 - [ ] Validar operaciones y relaciones en el servidor.
 
 La primera fase de interfaces queda completada.
-Los formularios administrativos todavía no guardan modificaciones.
+Desde v0.8.0, los formularios de películas, salas y funciones guardan modificaciones en memoria mediante la API.
 
 ---
 
 ## v0.8.0 — Sistema conectado
-**Estado:** Planeada  
-**Responsables:** Robert (backend, API y base de datos)  
-**Objetivo:** Implementar persistencia y el primer CRUD funcional después de completar las siete interfaces.
+**Estado:** Publicada
+**Responsables:** Robert (backend, API e integración)
+**Objetivo:** Implementar la API REST y el CRUD administrativo siguiendo la metodología de Filmoteca de la Unidad 5.
 
-### Planeado
-- [ ] Diseñar e implementar la base de datos de películas, salas, funciones, asientos y reservaciones, con relaciones y restricciones.
-- [ ] Implementar API REST con GET, POST, PUT y DELETE para películas, salas y funciones, respuestas JSON, códigos HTTP y validación del servidor.
-- [ ] Conectar Inicio, Cartelera, Detalle y los formularios de Administración a la API mediante fetch.
-- [ ] Demostrar creación, consulta, actualización y eliminación desde la interfaz, con persistencia tras recargar o reiniciar el servidor.
-- [ ] Definir permisos de acceso administrativo y probar entradas inválidas, errores y estados vacíos.
+### Implementado
+- [x] Servidor Node.js y Express.
+- [x] Almacenamiento mediante arreglos y objetos JavaScript.
+- [x] API REST GET, POST, PUT y DELETE para películas, salas y funciones.
+- [x] Respuestas JSON y códigos HTTP.
+- [x] CRUD desde Administración mediante fetch, async y await.
+- [x] Catálogo y programación conectados con las pantallas.
+- [x] Validación de formularios y relaciones entre registros.
+- [x] Prevención de cruces de horarios en una misma sala.
+- [x] Cuatro pruebas automatizadas de Node.js aprobadas.
+- [x] Colección Postman de 16 peticiones organizadas en carpetas.
+- [x] Consultas y pruebas manuales mediante Postman.
+
+### Dependencias y limitaciones
+- [ ] Conectar las reservaciones al servidor.
+- [ ] Prevenir duplicación de asientos entre clientes.
+- [ ] Resolver persistencia y acceso administrativo.
+- [ ] Desplegar la aplicación funcional mediante Vercel.
+
+El alcance original se ajustó para utilizar las tecnologías estudiadas
+en clase. No se incorporaron gestores externos de bases de datos.
+Los cambios del servidor permanecen en memoria hasta reiniciarlo.
 
 ---
+
 
 ## v0.9.0 — Reservación conectada
 **Estado:** Planeada  

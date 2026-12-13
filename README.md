@@ -1,16 +1,18 @@
 # CinePass 🎬
 
-**Versión actual: v0.7.0 — Tras bambalinas** · Prototipo público.
+**Versión actual: v0.8.0 — Sistema conectado** · Prototipo público.
 
 Proyecto final de **Programación Web** — Equipo 5: Los HTTPepes.
 
-CinePass es una aplicación web para consultar películas, elegir funciones, seleccionar asientos y gestionar reservaciones y boletos digitales. Actualmente se han integrado las siete interfaces previstas: Inicio, Cartelera, Confirmación, Mis boletos, Detalle de película, Selección de asientos y Administración. Las reservaciones son una demostración temporal en el navegador; el sistema real todavía no está implementado.
+CinePass es una aplicación web para consultar películas, elegir funciones, seleccionar asientos y gestionar reservaciones y boletos digitales. Actualmente se han integrado las siete interfaces previstas: Inicio, Cartelera, Confirmación, Mis boletos, Detalle de película, Selección de asientos y Administración. El catálogo, las salas y las funciones están conectados a una API REST con Express. Las reservaciones permanecen en modo DEMO.
 
 ## Tecnologías
 
 - HTML, CSS y JavaScript (frontend).
 - Node.js y Express (servidor).
 - Git y GitHub (trabajo colaborativo).
+- Postman (pruebas de API REST).
+- JSON, arreglos y objetos JavaScript (datos en memoria).
 
 ## Instalación y ejecución en Windows
 
@@ -85,7 +87,7 @@ CinePass funcionando en http://localhost:3000
 - **Detalle:** http://localhost:3000/detalle-pelicula.html?pelicula=sombras
 - **Confirmación (DEMO):** http://localhost:3000/confirmacion.html
 - **Mis boletos (DEMO):** http://localhost:3000/mis-boletos.html
-- **Administración (DEMO):** http://localhost:3000/admin.html
+- **Administración:** http://localhost:3000/admin.html
 - **Prueba del servidor (JSON):** http://localhost:3000/api/salud
 
 La última dirección debe mostrar un objeto JSON con `"estado": "Funcionando"`.
@@ -140,7 +142,7 @@ En GitHub, crea un **Pull Request** desde tu rama hacia `main` para revisar e in
 
 ## Versiones y roadmap
 
-CinePass utiliza versiones con nombre. La actual es **v0.7.0 — Tras bambalinas**. Cada versión hasta v0.7.0 representa la integración de una pantalla; las versiones v0.3.0 y v0.4.0 se publicaron juntas. Las versiones v0.8.0 a v1.0.0 se reservan para la implementación funcional y las pruebas finales.
+CinePass utiliza versiones con nombre. La actual es **v0.8.0 — Sistema conectado**. Cada versión hasta v0.7.0 representa la integración de una pantalla; las versiones v0.3.0 y v0.4.0 se publicaron juntas. Las versiones v0.8.0 a v1.0.0 se reservan para la implementación funcional y las pruebas finales.
 
 | Versión | Nombre | Alcance | Estado |
 | --- | --- | --- | --- |
@@ -151,7 +153,7 @@ CinePass utiliza versiones con nombre. La actual es **v0.7.0 — Tras bambalinas
 | v0.5.0 | Elige tu función | Detalle | Publicada |
 | v0.6.0 | Tu asiento | Selección de asientos | Publicada |
 | v0.7.0 | Tras bambalinas | Administración (interfaz) | Publicada |
-| v0.8.0 | Sistema conectado | Base de datos, API y primer CRUD | Planeada |
+| v0.8.0 | Sistema conectado | API REST y CRUD administrativo | Publicada |
 | v0.9.0 | Reservación conectada | CRUD e integración de reservaciones y boletos | Planeada |
 | v1.0.0 | Estreno oficial | Pruebas, demostración y entrega | Objetivo |
 
@@ -174,11 +176,11 @@ Los siguientes materiales ayudan a organizar el trabajo y visualizar el resultad
 
 - **Inicio y Cartelera (Robert):** versión V2, seis películas ficticias con carteles temporales, navegación, diseño adaptable y filtros.
 - **Confirmación y Mis boletos (Iván Vladimir, integradas por Robert):** interfaces publicadas con reservaciones DEMO en sessionStorage, validaciones del cliente, boleto digital y QR de ejemplo. No representan un sistema de compra real.
-- **Detalle de película (Lance, integrado por Robert):** ficha dinámica de las seis películas, selección de fechas y horarios DEMO, recomendaciones y navegación desde Inicio y Cartelera.
+- **Detalle de película (Lance, integrado por Robert):** ficha dinámica de las seis películas, selección de fechas y horarios desde la API, recomendaciones y navegación desde Inicio y Cartelera.
 - **Selección de asientos (Lance, integrada por Robert):** mapa de 80 butacas, selección de hasta seis asientos, cálculo del importe y conexión con Confirmación y Mis boletos en modo DEMO.
-- **Administración (Jorge, integrada por Robert):** panel con estadísticas DEMO, tablas, búsqueda, ordenamiento, paginación y formularios de preparación para el CRUD de películas, funciones, salas y reservaciones.
-- **Servidor Express:** operativo con la ruta de prueba `/api/salud`.
-- **Base de datos, API REST completa y CRUD (Robert):** siguiente etapa de desarrollo, tras completar las siete interfaces.
+- **Administración (Jorge, integrada por Robert):** panel con estadísticas DEMO, tablas, búsqueda, ordenamiento, paginación y formularios funcionales para el CRUD de películas, funciones y salas. Reservaciones de solo consulta DEMO.
+- **Servidor Express:** API REST operativa para películas, salas y funciones.
+- **API REST y CRUD (Robert):** películas, salas y funciones conectadas mediante fetch, con validaciones y datos en memoria. Reservaciones conectadas al servidor pendientes para v0.9.0.
 
 La entrega final deberá demostrar las siete pantallas funcionales (la rúbrica exige cinco o más), HTML semántico, CSS consistente, navegación, JavaScript/DOM y fetch, formularios validados, API REST GET/POST/PUT/DELETE, CRUD persistente desde la interfaz, colaboración en GitHub y video funcional de 12 a 15 minutos. La lista de control de los diez criterios y sus 100 puntos se encuentra en [ROADMAP.md](public/docs/ROADMAP.md).
 
@@ -206,4 +208,41 @@ El funcionamiento base no depende de ellas.
 
 Ilustraciones cinematográficas e iconos decorativos independientes
 del funcionamiento base del panel administrativo.
+
+
+
+## API REST y pruebas
+
+| Recurso | Ruta |
+| --- | --- |
+| Estado del servidor | /api/salud |
+| Películas | /api/peliculas |
+| Salas | /api/salas |
+| Funciones | /api/funciones |
+
+Los tres recursos administrativos permiten operaciones GET, POST,
+PUT y DELETE mediante Express.
+
+### Pruebas automatizadas
+
+Ejecutar desde la raíz del proyecto:
+
+    node --test
+
+### Postman
+
+Importar postman/CinePass.postman_collection.json.
+
+La colección contiene 16 peticiones organizadas en cuatro carpetas.
+Los identificadores se introducen manualmente, siguiendo la metodología
+de Filmoteca de la Unidad 5.
+
+### Limitaciones actuales
+
+- Los datos se almacenan en memoria del servidor.
+- Las modificaciones se pierden al reiniciar Express.
+- Las reservaciones todavía utilizan sessionStorage.
+- No hay autenticación ni pagos reales.
+- GitHub Pages conserva una vista estática de demostración.
+- El despliegue funcional mediante Vercel queda pendiente.
 
