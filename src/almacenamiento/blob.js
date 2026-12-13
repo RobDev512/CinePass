@@ -6,7 +6,7 @@ function crearAlmacen(sdk,pathname,token){
  const base={access:'private',token};
  function serializar(estado){const texto=JSON.stringify(estado);if(Buffer.byteLength(texto)>MAX_BYTES)throw new Error('Límite del archivo de demostración.');return texto;}
  async function leer(){
-  const r=await sdk.get(pathname,{...base,useCache:false});
+  const r=await sdk.get(pathname,{...base,useCache:false,headers:{'Accept-Encoding':'identity'}});
   if(!r)return null;
   if(r.statusCode!==200||!r.stream||!r.blob?.etag)throw new Error('Respuesta de almacenamiento inválida.');
   if(r.blob.size>MAX_BYTES)throw new Error('Archivo demasiado grande.');
@@ -22,9 +22,14 @@ function crearAlmacen(sdk,pathname,token){
  }
  async function guardar(estado,etag){
   try{await sdk.put(pathname,serializar(estado),{...base,contentType:'application/json',addRandomSuffix:false,allowOverwrite:true,ifMatch:etag});}
-  catch(error){if(sdk.BlobPreconditionFailedError&&error instanceof sdk.BlobPreconditionFailedError)throw new Conflicto('Los datos cambiaron.');throw error;}
+  catch(error){if(sdk.BlobPreconditionFailedError&&error instanceof sdk.BlobPreconditionFailedError){const conflicto=new Conflicto('Los datos cambiaron.');conflicto.etag=etag;throw conflicto;}throw error;}
  }
- return {cargar,guardar};
+ // Solo diagnóstico: jamás sustituir el ETag de la lectura por uno nuevo para guardar.
+ async function diagnosticar(conflicto){
+  try{const meta=await sdk.head(pathname,{token});return meta.etag===conflicto.etag?'etag-coincide':'etag-distinto';}
+  catch{return 'metadatos-no-disponibles';}
+ }
+ return {cargar,guardar,diagnosticar};
 }
 async function transaccion(almacen,operacion,escritura){
  const anterior=await almacen.cargar();

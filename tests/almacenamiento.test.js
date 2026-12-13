@@ -9,7 +9,7 @@ function simularBlob(){
  const archivos=new Map();let revision=0;let falla=false;
  class BlobPreconditionFailedError extends Error{}
  const sdk={BlobPreconditionFailedError,
-  async get(path,opts){assert.equal(opts.access,'private');assert.equal(opts.useCache,false);const r=archivos.get(path);return r?{statusCode:200,blob:{etag:r.etag,size:Buffer.byteLength(r.texto)},stream:new Response(r.texto).body}:null;},
+  async get(path,opts){assert.equal(opts.access,'private');assert.equal(opts.useCache,false);assert.equal(opts.headers['Accept-Encoding'],'identity');const r=archivos.get(path);return r?{statusCode:200,blob:{etag:r.etag,size:Buffer.byteLength(r.texto)},stream:new Response(r.texto).body}:null;},
   async put(path,texto,opts){assert.equal(opts.access,'private');assert.equal(opts.addRandomSuffix,false);if(falla)throw new Error('Sin conexión');const anterior=archivos.get(path);if(anterior&&!opts.allowOverwrite)throw new Error('Ya existe');if(opts.ifMatch!==undefined&&anterior?.etag!==opts.ifMatch)throw new BlobPreconditionFailedError();archivos.set(path,{texto,etag:`"${++revision}"`});return {etag:archivos.get(path).etag};}
  };return {sdk,archivos,falla(v){falla=v;}};
 }
@@ -61,3 +61,17 @@ test('Blob: la respuesta de éxito y la cookie esperan la confirmación de escri
  mock.falla(false);const bien=resSimulada();await handler(req,bien);assert.equal(bien.codigo,201);assert.equal(bien.confirmada,true);assert.equal((await almacen.cargar()).estado.usuarios.length,1);assert.equal(bien.datos.hash,undefined);
  const privado=conDatos((req,res)=>res.json({exito:true}),async()=>almacen,()=>true);const sinCuenta=resSimulada();await privado({method:'GET',usuario:{correo:req.body.correo,clave:'incorrecta',rol:'cliente'}},sinCuenta);assert.equal(sinCuenta.codigo,401);
 });
+
+ test('Blob: reintento de conflicto vuelve a leer y confirma una sola vez',async()=>{
+  const {conDatos}=require('../src/almacenamiento/ruta');
+  const mock=simularBlob(),almacen=crearAlmacen(mock.sdk,rutaEntorno('preview'),'token');await almacen.cargar();
+  const original=mock.sdk.put;let choques=1,lecturas=0,confirmaciones=0;
+  const getOriginal=mock.sdk.get;mock.sdk.get=async(...args)=>{lecturas++;return getOriginal(...args);};
+  mock.sdk.put=async(...args)=>{if(args[2].ifMatch!==undefined&&choques-->0)throw new mock.sdk.BlobPreconditionFailedError();return original(...args);};
+  mock.sdk.head=async(path)=>({etag:mock.archivos.get(path).etag});
+  const req={method:'POST',body:{nombre:'Cliente Reintento',correo:'reintento@example.test',contrasena:'Prueba-123456'}};
+  const resSimulada=()=>({codigo:200,set(){return this;},status(v){this.codigo=v;return this;},json(v){this.datos=v;return this;}});
+  const handler=conDatos((req,res)=>{const u=registrar(req.body);if(u.codigo)return res.status(u.codigo).json({mensaje:u.mensaje});return res.status(201).alConfirmar(real=>{confirmaciones++;return real.status(201).json(seguro(u));}).json(seguro(u));},async()=>almacen,()=>true);
+  const res=resSimulada();await handler(req,res);assert.equal(res.codigo,201);assert.equal(lecturas,2);assert.equal(confirmaciones,1);assert.equal((await almacen.cargar()).estado.usuarios.length,1);
+  choques=3;lecturas=0;const fallo=resSimulada();await handler({...req,body:{...req.body,correo:'persistente@example.test'}},fallo);assert.equal(fallo.codigo,409);assert.equal(lecturas,3);assert.equal(confirmaciones,1);assert.equal((await almacen.cargar()).estado.usuarios.length,1);
+ });
