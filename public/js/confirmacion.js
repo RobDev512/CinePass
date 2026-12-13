@@ -51,6 +51,7 @@
   /* ---------- Avisos ---------- */
   let temporizador;
   function toast(texto, error) {
+    if(window.CinePassExtras){window.CinePassExtras.notificar(texto,error?'error':'exito');return;}
     const t = $('toast');
     t.textContent = texto;
     t.classList.toggle('error', !!error);
@@ -121,14 +122,16 @@
     revisar('terminos', $('terminos').checked, 'Debes aceptar los términos y condiciones.');
 
     if (!ctx.asientos.length) { valido = false; toast('No hay asientos seleccionados. Regresa al paso anterior.', true); }
-    if (!valido) { document.querySelector('[aria-invalid="true"]')?.focus(); return; }
+    if (!valido) { if(ctx.asientos.length)toast('Revisa los campos señalados antes de confirmar.',true); document.querySelector('[aria-invalid="true"]')?.focus(); return; }
 
     if (!API.leerContexto()) { toast('La función ya no está disponible. Regresa a Cartelera.',true); return; }
     const boton=$('formulario-confirmacion').querySelector('[type=submit]');
     enviando=true;boton.disabled=true;
     try {
       const reserva=await API.crearReserva(ctx,nombre,correo,telefono,metodo,$('terminos').checked);
-      location.assign('mis-boletos.html?folio='+encodeURIComponent(reserva.folio));
+      const siguiente='mis-boletos.html?folio='+encodeURIComponent(reserva.folio);
+      window.CinePassExtras?.siguiente('Reservación confirmada. Tu boleto de demostración está listo.',siguiente);
+      location.assign(siguiente);
     } catch(error) {
       toast('No se confirmó la reservación. '+error.message+' Consulta Mis boletos o regresa a Asientos.',true);
       enviando=false;boton.disabled=false;

@@ -35,16 +35,18 @@
     function texto(clase,valor,tag='p'){const e=document.createElement(tag);e.className=clase;e.textContent=valor;return e;}
     function enlace(titulo,url,principal=false){const a=texto('cp-perfil-accion'+(principal?' cp-perfil-principal':''),titulo,'a');a.href=url;return a;}
     function posicionar(){
-      if(menu.hidden)return;
+      if(perfil.getAttribute('aria-expanded')!=='true')return;
       const r=perfil.getBoundingClientRect(),ancho=document.documentElement.clientWidth;
       menu.style.left=Math.max(8,Math.min(r.right-menu.offsetWidth,ancho-menu.offsetWidth-8))+'px';
       menu.style.top=(r.bottom+10)+'px';
       menu.style.maxHeight=Math.max(100,window.innerHeight-r.bottom-18)+'px';
     }
-    function cerrar(foco=false){menu.hidden=true;perfil.setAttribute('aria-expanded','false');if(foco)perfil.focus();}
-    perfil.addEventListener('click',()=>{if(!menu.hidden){cerrar();return;}menu.hidden=false;perfil.setAttribute('aria-expanded','true');posicionar();});
-    document.addEventListener('click',e=>{if(!menu.hidden&&!wrap.contains(e.target))cerrar();});
-    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){e.preventDefault();cerrar(true);}});
+    function abierto(){return perfil.getAttribute('aria-expanded')==='true';}
+    function mostrar(abrir){perfil.setAttribute('aria-expanded',String(abrir));if(window.CinePassExtras)window.CinePassExtras.menu(menu,abrir);else menu.hidden=!abrir;}
+    function cerrar(foco=false){if(foco||menu.contains(document.activeElement))perfil.focus();mostrar(false); }
+    perfil.addEventListener('click',()=>{if(abierto()){cerrar();return;}mostrar(true);posicionar();});
+    document.addEventListener('click',e=>{if(abierto()&&!wrap.contains(e.target))cerrar();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&abierto()){e.preventDefault();cerrar(true);}});
     window.addEventListener('resize',posicionar);window.addEventListener('scroll',posicionar,{passive:true});
     menu.append(texto('cp-perfil-nota','Consultando sesión…'));
     return function actualizar(usuario){
@@ -64,7 +66,7 @@
         acciones.append(enlace('Mi cuenta','cuenta.html'));
         const salir=texto('cp-perfil-accion cp-perfil-salir','Cerrar sesión','button');salir.type='button';acciones.append(salir);
         const aviso=texto('cp-perfil-nota','');aviso.setAttribute('role','status');menu.append(aviso);
-        salir.addEventListener('click',async()=>{salir.disabled=true;try{await api.peticion('logout',{});sessionStorage.removeItem('cinepass_actual_api_v1');location.replace('index.html');}catch(e){aviso.textContent=e.message;salir.disabled=false;posicionar();}});
+        salir.addEventListener('click',async()=>{salir.disabled=true;try{await api.peticion('logout',{});sessionStorage.removeItem('cinepass_actual_api_v1');window.CinePassExtras?.siguiente('Sesión cerrada.','index.html');location.replace('index.html');}catch(e){aviso.textContent=e.message;window.CinePassExtras?.notificar(e.message,'error',false);salir.disabled=false;posicionar();}});
       }else if(demo){acciones.append(texto('cp-perfil-nota','El acceso requiere el servidor Express.'),enlace('Mi cuenta','cuenta.html'));}
       else if(api.error){acciones.append(texto('cp-perfil-nota','No se pudo consultar la sesión. Comprueba el servidor.'),enlace('Ir a Mi cuenta','cuenta.html'));}
       else{

@@ -39,6 +39,7 @@
 
   let temporizador;
   function toast(texto, error) {
+    if(window.CinePassExtras){window.CinePassExtras.notificar(texto,error?'error':'exito');return;}
     const t = $('toast');
     t.textContent = texto;
     t.classList.toggle('error', !!error);
@@ -278,6 +279,7 @@
     try {
       if (navigator.share) {
         await navigator.share({ title: 'Boleto CinePass', text: texto });
+        toast('Datos del boleto compartidos.');
       } else if (navigator.clipboard) {
         await navigator.clipboard.writeText(texto);
         toast('Datos del boleto copiados al portapapeles.');
@@ -291,7 +293,7 @@
 
   async function actualizar(){
     try{await API.cargarReservas();errorLista='';}
-    catch(error){errorLista='No se pudieron consultar tus boletos. '+error.message+' Recarga la página.';}
+    catch(error){errorLista='No se pudieron consultar tus boletos. '+error.message+' Recarga la página.';window.CinePassExtras?.notificar(errorLista,'error');}
     render();
   }
   if(API.modoAPI){document.querySelector('.mb-subtitulo').textContent='Consulta tus reservaciones de tu cuenta en el servidor (sin validez comercial).';}

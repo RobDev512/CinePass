@@ -58,7 +58,7 @@
   }
   function celda(tr,valor) { const td=crear('td'); if(valor instanceof Node)td.append(valor);else td.textContent=valor;tr.append(td);return td; }
   function etiqueta(texto,neutra=false) { return crear('span','admin-estado'+(neutra?' admin-estado-neutro':''),texto); }
-  function mensaje(texto,error=false) { const e=$('admin-mensaje');e.textContent=texto;e.hidden=false;e.classList.toggle('error',error); }
+  function mensaje(texto,error=false) { const e=$('admin-mensaje');e.textContent=texto;e.hidden=false;e.classList.toggle('error',error);window.CinePassExtras?.notificar(texto,error?'error':texto.startsWith('Editando ')?'info':'exito',false); }
   async function consultarReservaciones(){
     if(vistaEstatica){reservaciones=reserva.obtenerReservas();reservasListas=true;return;}
     try{reservaciones=await reserva.consultarAdmin();reservasListas=true;errorReservas='';}
@@ -93,10 +93,10 @@
     [peliculas,salas,funciones]=listas;apiLista=true;
     try{await consultarReservaciones();}catch(error){errorReservas=error.message;}
   }
-  async function cargarPeliculas(){
+  async function cargarPeliculas(evento){
     if(vistaEstatica||ocupado)return;
     ocupado=true;repintar();
-    try{await consultarTodo();prepararPanel();}
+    try{await consultarTodo();prepararPanel();if(evento?.type==='click')window.CinePassExtras?.notificar(errorReservas?'Catálogo actualizado; no se pudieron consultar las reservaciones.':'Datos actualizados correctamente.',errorReservas?'error':'exito');}
     catch(error){apiLista=false;mensaje('No se pudo actualizar la información. '+error.message,true);}
     finally{ocupado=false;repintar();}
   }

@@ -49,7 +49,7 @@
       b.addEventListener('click',()=>{
         if(ocupados.has(a))return;
         if(elegidos.has(a))elegidos.delete(a);
-        else if(elegidos.size>=6){actualizar('Puedes seleccionar un máximo de seis asientos.');return;}
+        else if(elegidos.size>=6){actualizar('Puedes seleccionar un máximo de seis asientos.');window.CinePassExtras?.notificar('Puedes seleccionar un máximo de seis asientos.','info',false);return;}
         else elegidos.add(a);
         actualizar();
       });row.append(b);
@@ -62,12 +62,12 @@
     let cambio=false,aviso;
     try{ocupados=await API.consultarOcupados(funcion.id);disponible=true;for(const a of elegidos){if(ocupados.has(a)){elegidos.delete(a);cambio=true;}}if(cambio)aviso='Algunos asientos ya están ocupados. Selecciona otros.';}
     catch(error){disponible=false;aviso='No se pudo actualizar la disponibilidad. Recarga la página. '+error.message;}
-    finally{consultando=false;actualizar(aviso);}
+    finally{consultando=false;actualizar(aviso);if(aviso)window.CinePassExtras?.notificar(aviso,disponible?'info':'error',false);}
     return disponible&&!cambio;
   }
   $('limpiar-asientos').addEventListener('click',()=>{elegidos.clear();actualizar();});
   $('continuar-confirmacion').addEventListener('click',async()=>{
-    if(!API.leerFuncion(params)){actualizar('Esta función ya no está disponible. Regresa a Detalle.');return;}
+    if(!API.leerFuncion(params)){actualizar('Esta función ya no está disponible. Regresa a Detalle.');window.CinePassExtras?.notificar('Esta función ya no está disponible. Regresa a Detalle.','error',false);return;}
     if(!await refrescar()||!elegidos.size)return;
     location.assign('confirmacion.html?'+new URLSearchParams({...query,asientos:orden().join(',')}));
   });
