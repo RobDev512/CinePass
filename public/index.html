@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="css/catalogo-demo.css">
     <script src="js/version.js" defer></script>
     <script src="js/catalogo-demo.js" defer></script>
+    <script src="js/catalogo-api.js" defer></script>
     <script src="js/catalogo-paginas.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="img/logo-cinepass.svg">
 </head>
@@ -22,7 +23,7 @@
           <img src="img/logo-cinepass.svg" alt="" width="40" height="40">
           <span>Cine<span class="cp-site-brand-pass">Pass</span></span>
         </a>
-        <span class="cp-site-version" data-version-corta>v0.7.0</span>
+        <span class="cp-site-version" data-version-corta>v0.8.0</span>
       </div>
       <nav class="cp-site-nav" aria-label="Navegación principal">
           <a href="index.html" class="activo" aria-current="page">Inicio</a>
@@ -64,7 +65,7 @@
                 <div>
                     <p class="etiqueta">DESCUBRE</p>
                     <h2 id="titulo-destacadas">Películas destacadas</h2>
-                    <p class="descripcion">Una muestra de cómo lucirá nuestra cartelera.</p>
+                    <p class="descripcion">Consulta las películas destacadas de nuestro catálogo.</p>
                 </div>
                 <a class="enlace-texto" href="cartelera.html">Ver todas las películas →</a>
             </div>
@@ -120,7 +121,7 @@
                 <div>
                     <p class="etiqueta">CINEPASS EN DESARROLLO</p>
                     <h2 id="titulo-proximamente">Pronto habrá más funciones</h2>
-                    <p>Las siete interfaces están conectadas en modo DEMO. Consulta también el panel de Administración; la API, la base de datos y el CRUD real se incorporarán en las etapas funcionales.</p>
+                    <p>Películas, salas y funciones se consultan mediante la API de Express. Asientos y reservaciones siguen en demostración; en GitHub Pages los datos son estáticos.</p>
                     <div class="enlaces-proyecto"><a class="enlace-texto" href="cartelera.html">Visitar la cartelera →</a><a class="enlace-texto" href="cartelera.html">Probar una reserva desde Cartelera →</a><a class="enlace-texto" href="admin.html">Ver Administración →</a><a class="enlace-texto" href="roadmap.html">Consultar roadmap →</a></div>
                 </div>
             </div>
@@ -129,7 +130,7 @@
 
     <footer class="cp-site-footer">
     <div class="cp-site-footer-inner">
-      <p><strong>CinePass</strong> · <span data-version>v0.7.0 · Tras bambalinas</span> · Proyecto final de Programación Web</p>
+      <p><strong>CinePass</strong> · <span data-version>v0.8.0 · Sistema conectado</span> · Proyecto final de Programación Web</p>
       <nav class="cp-site-footer-links" aria-label="Enlaces del proyecto">
         <a href="roadmap.html">Roadmap</a>
         <a href="demo.html">Video conceptual</a>

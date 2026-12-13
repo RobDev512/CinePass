@@ -1,7 +1,7 @@
 {
-  "version": "0.7.0",
-  "nombre": "Tras bambalinas",
-  "estado": "Prototipo público",
+  "version": "0.8.0",
+  "nombre": "Sistema conectado",
+  "estado": "Prototipo funcional",
   "fecha": "2026-12-12",
-  "descripcion": "Siete de siete pantallas integradas. Flujo de reservación y panel administrativo en modo DEMO. Primera fase completada; base de datos, API REST y CRUD pendientes."
+  "descripcion": "API REST y CRUD de peliculas, salas y funciones con Express. Catalogo conectado, validaciones y pruebas con Postman. Datos en memoria; reservaciones DEMO."
 }

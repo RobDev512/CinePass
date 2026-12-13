@@ -1,10 +1,18 @@
 /* CinePass: tarjetas de película desde un catálogo único de demostración.
    Renderizado mediante DOM y textContent: evita inyectar datos como HTML.
 */
-(function () {
+(async function () {
   'use strict';
-  const catalogo = window.CinePassCatalogo;
-  if (!catalogo) return;
+  const carteleraInicial = document.getElementById('lista-peliculas');
+  const destacadasInicial = document.getElementById('peliculas-destacadas');
+  const contenedor = carteleraInicial || destacadasInicial;
+  if (!contenedor) return;
+  const aviso = document.getElementById('contador-peliculas') || document.createElement('p');
+  if (!aviso.id) { aviso.className = 'descripcion'; aviso.setAttribute('role','status'); contenedor.before(aviso); }
+  contenedor.replaceChildren(); aviso.textContent = 'Consultando catálogo…';
+  const catalogo = await window.CinePassCatalogoListo;
+  if (!catalogo) { aviso.textContent = 'No se pudo consultar el catálogo. Verifica el servidor y recarga la página.'; return; }
+  const modo = window.CinePassCatalogoModo === 'demo' ? ' · Catálogo DEMO estático' : ' · Catálogo del servidor';
   const crear = (etiqueta, clase, texto) => {
     const e = document.createElement(etiqueta);
     if (clase) e.className = clase;
@@ -32,6 +40,7 @@
     const content = crear('div','tarjeta-contenido');
     content.append(crear('span','categoria',p.genero),crear(encabezado,'',p.nombre),
       crear('p','',p.duracion + ' min · Clasificación ' + p.clasificacion));
+    if (p.estado === 'Próximamente') content.append(crear('p','','Próximamente'));
 
     const detalle = crear('a','enlace-tarjeta','Ver detalles →');
     detalle.href = 'detalle-pelicula.html?' + new URLSearchParams({pelicula:p.id}).toString();
@@ -49,6 +58,7 @@
     const buscador = document.getElementById('buscar-pelicula');
     const selector = document.getElementById('filtrar-genero');
     const contador = document.getElementById('contador-peliculas');
+    selector.replaceChildren(new Option('Todos los géneros','todos'),...Array.from(new Set(catalogo.peliculas.map(p=>p.genero))).sort((a,b)=>a.localeCompare(b,'es')).map(g=>new Option(g,g)));
     const sinResultados = document.getElementById('sin-resultados');
     const normalizar = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
     function filtrar() {
@@ -60,7 +70,7 @@
         card.hidden = !mostrar;
         if (mostrar) visibles++;
       });
-      contador.textContent = 'Mostrando ' + visibles + ' de ' + catalogo.peliculas.length + ' películas de ejemplo';
+      contador.textContent = 'Mostrando ' + visibles + ' de ' + catalogo.peliculas.length + ' películas' + modo;
       sinResultados.hidden = visibles !== 0;
     }
     buscador.addEventListener('input',filtrar);
@@ -69,6 +79,12 @@
   }
 
   const destacadas = document.getElementById('peliculas-destacadas');
-  if (destacadas) destacadas.replaceChildren(...catalogo.peliculas.filter(p=>p.destacada).map(p=>tarjeta(p,'h3')));
+  if (destacadas) {
+    const activas = catalogo.peliculas.filter(p=>p.estado!=='Próximamente');
+    const elegidas = activas.filter(p=>p.destacada);
+    const lista = (elegidas.length ? elegidas : activas).slice(0,3);
+    destacadas.replaceChildren(...lista.map(p=>tarjeta(p,'h3')));
+    aviso.textContent = (lista.length ? 'Películas destacadas' : 'No hay películas destacadas disponibles') + modo;
+  }
 
 })();

@@ -1,14 +1,15 @@
 /* Interacciones de la pantalla original de Lance. Selección DEMO, no bloqueo real. */
-(function(){
+(async function(){
   'use strict';
+  await window.CinePassReservaLista;
   const $=id=>document.getElementById(id), API=window.CinePassReserva;
   const params=new URLSearchParams(location.search), ctx=API?.leerFuncion(params);
-  if(!ctx){$('asientos-error').hidden=false;$('regresar-detalle').textContent='← Volver a Cartelera';return;}
+  if(!ctx){if(!API)$('asientos-error').querySelector('p').textContent='No se pudo consultar el catálogo del servidor. Regresa a Cartelera e inténtalo de nuevo.';$('asientos-error').hidden=false;$('regresar-detalle').textContent='← Volver a Cartelera';return;}
   const {pelicula,funcion,precio}=ctx;
   const query={pelicula:pelicula.id,funcion:funcion.id,fecha:funcion.fechaISO};
   const retorno='detalle-pelicula.html?'+new URLSearchParams(query);
   $('regresar-detalle').href=retorno;$('volver-funcion').href=retorno;
-  for(const id of ['asientos-poster','resumen-poster-asientos']){$(id).src=pelicula.cartel;$(id).alt='Cartel de '+pelicula.nombre;}
+  for(const id of ['asientos-poster','resumen-poster-asientos']){$(id).src=pelicula.cartel||'img/logo-cinepass.svg';$(id).alt='Cartel de '+pelicula.nombre;}
   for(const id of ['asientos-pelicula','compra-pelicula'])$(id).textContent=pelicula.nombre;
   for(const id of ['asientos-fecha','compra-fecha'])$(id).textContent=API.fechaLegible(funcion.fechaISO);
   for(const id of ['asientos-hora','compra-hora'])$(id).textContent=API.horaLegible(funcion.hora);
