@@ -357,3 +357,9 @@
     .mb-titulo { font-size: 36px; }
     .pestanas { flex-wrap: wrap; }
 }
+
+/* Pestañas compactas en móviles pequeños, sin reducir la altura táctil. */
+@media (max-width: 480px) {
+    .pestanas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-left: 0; }
+    .pestana, .pestana.activa { min-width: 0; width: 100%; height: auto; min-height: 44px; padding: 8px 4px; font-size: 14px; }
+}

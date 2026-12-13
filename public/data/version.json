@@ -1,7 +1,7 @@
 {
-  "version": "0.9.0",
-  "nombre": "Reservación conectada",
-  "estado": "Prototipo funcional",
-  "fecha": "2026-12-12",
-  "descripcion": "Catálogo de ocho películas y tráileres, cuentas y roles, disponibilidad y reservaciones mediante Express. Datos en memoria; GitHub Pages en modo DEMO."
+  "version": "1.0.0",
+  "nombre": "Estreno oficial",
+  "estado": "Demostración académica",
+  "fecha": "2026-12-13",
+  "descripcion": "Catálogo, cuentas, funciones, reservaciones, boletos y administración conectados a Express. Persistencia privada con Vercel Blob; memoria local y demostración estática independiente."
 }

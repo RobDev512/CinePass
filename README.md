@@ -1,10 +1,10 @@
 # CinePass 🎬
 
-**Versión actual: v0.9.0 — Reservación conectada** · Prototipo público.
+**Versión: v1.0.0 — Estreno oficial** · Demostración académica.
 
 Proyecto final de **Programación Web** — Equipo 5: Los HTTPepes.
 
-CinePass es una aplicación web para consultar películas, elegir funciones, seleccionar asientos y gestionar reservaciones y boletos digitales. Actualmente se han integrado las siete interfaces previstas: Inicio, Cartelera, Confirmación, Mis boletos, Detalle de película, Selección de asientos y Administración. Con Express, catálogo, salas, funciones, disponibilidad, cuentas y reservaciones se conectan a la API REST. Los datos se conservan en memoria mientras el proceso está activo. GitHub Pages ofrece una demostración estática independiente.
+CinePass es una aplicación web para consultar películas, elegir funciones, seleccionar asientos y gestionar reservaciones y boletos digitales. Actualmente se han integrado las siete interfaces previstas: Inicio, Cartelera, Confirmación, Mis boletos, Detalle de película, Selección de asientos y Administración. Con Express, catálogo, salas, funciones, disponibilidad, cuentas y reservaciones se conectan a la API REST. En desarrollo local los datos se conservan en memoria; en Vercel se utiliza un archivo JSON en Blob privado. GitHub Pages ofrece una demostración estática independiente.
 
 ## Tecnologías
 
@@ -12,7 +12,7 @@ CinePass es una aplicación web para consultar películas, elegir funciones, sel
 - Node.js y Express (servidor).
 - Git y GitHub (trabajo colaborativo).
 - Postman (pruebas de API REST).
-- JSON, arreglos y objetos JavaScript (datos en memoria).
+- JSON, arreglos y objetos JavaScript (memoria local y Vercel Blob privado).
 
 ## Instalación y ejecución en Windows
 
@@ -101,7 +101,7 @@ Registra una cuenta ficticia desde el icono de perfil. Para Administración, det
 ```powershell
 $env:CINEPASS_ADMIN_EMAIL = 'admin@cinepass.test'
 $env:CINEPASS_ADMIN_PASSWORD = Read-Host 'Contraseña administrativa (8 a 128 caracteres)' -MaskInput
-npm.cmd start
+npm start
 ```
 
 Usa el correo configurado y la contraseña elegida en el formulario de acceso. No guardes credenciales en Git. Consulta [API de reservaciones y cuentas](docs/RESERVACIONES_API.md).
@@ -154,7 +154,7 @@ En GitHub, crea un **Pull Request** desde tu rama hacia `main` para revisar e in
 
 ## Versiones y roadmap
 
-CinePass utiliza versiones con nombre. La actual es **v0.9.0 — Reservación conectada**. Cada versión hasta v0.7.0 representa la integración de una pantalla; las versiones v0.3.0 y v0.4.0 se publicaron juntas. Las versiones v0.8.0 a v1.0.0 se reservan para la implementación funcional y las pruebas finales.
+CinePass utiliza versiones con nombre. La versión de entrega es **v1.0.0 — Estreno oficial**. Cada versión hasta v0.7.0 representa la integración de una pantalla; las versiones v0.3.0 y v0.4.0 se publicaron juntas. Las versiones v0.8.0 y v0.9.0 incorporaron la API y las reservaciones; v1.0.0 añade el despliegue persistente y el cierre.
 
 | Versión | Nombre | Alcance | Estado |
 | --- | --- | --- | --- |
@@ -167,11 +167,11 @@ CinePass utiliza versiones con nombre. La actual es **v0.9.0 — Reservación co
 | v0.7.0 | Tras bambalinas | Administración (interfaz) | Publicada |
 | v0.8.0 | Sistema conectado | API REST y CRUD administrativo | Publicada |
 | v0.9.0 | Reservación conectada | Reservaciones, boletos, cuentas y catálogo real | Publicada |
-| v1.0.0 | Estreno oficial | Pruebas, demostración y entrega | Objetivo |
+| v1.0.0 | Estreno oficial | Persistencia, pruebas y entrega | Versión de entrega |
 
-- 🗺️ [Roadmap visual interactivo](https://robdev512.github.io/CinePass/roadmap.html) — etapas, filtros y responsables.
+- 🗺️ [Roadmap visual interactivo](https://cinepass-zeta.vercel.app/roadmap.html) — etapas, filtros y responsables.
 - 📝 [ROADMAP.md](public/docs/ROADMAP.md) — documento editable que alimenta la visualización e incluye el control completo de la rúbrica.
-- 🎞️ [Ver la demostración conceptual en la web](https://robdev512.github.io/CinePass/demo.html) — reproductor en GitHub Pages y enlace alternativo de descarga.
+- 🎞️ [Ver la demostración conceptual en la web](https://cinepass-zeta.vercel.app/demo.html) — reproductor y enlace alternativo de descarga.
 
 La versión se muestra en las páginas mediante `public/data/version.json`. Cuando se publique una actualización, hay que cambiar ese archivo, `package.json`, `package-lock.json`, los indicadores HTML, el nombre de versión aquí y la etapa correspondiente del roadmap.
 
@@ -179,7 +179,7 @@ La versión se muestra en las páginas mediante `public/data/version.json`. Cuan
 
 Los siguientes materiales ayudan a organizar el trabajo y visualizar el resultado esperado:
 
-- 📄 **[Guía de trabajo en equipo (PDF)](docs/Guia_Equipo_CinePass.pdf):** documento histórico de planificación inicial (noviembre de 2026); conserva la rúbrica. Consulta la [guía actualizada de cierre](docs/CIERRE_V0.9.0.md) para el estado vigente.
+- 📄 **[Guía de trabajo en equipo (PDF)](docs/Guia_Equipo_CinePass.pdf):** documento histórico de planificación inicial (noviembre de 2026); conserva la rúbrica. Consulta la [guía actualizada de cierre](docs/CIERRE_V1.0.0.md) para el estado vigente.
 - 🎬 **[Demostración conceptual de CinePass (MP4)](https://github.com/RobDev512/CinePass/releases/tag/demo-conceptual-v1):** video conceptual que ilustra cómo se espera que funcione la aplicación completa.
 
 > **Nota:** el video conceptual no sustituye el video de demostración funcional de 12 a 15 minutos con participación de todos los integrantes, exigido para la entrega.
@@ -190,16 +190,17 @@ Los siguientes materiales ayudan a organizar el trabajo y visualizar el resultad
 - **Detalle y Asientos (Lance, integración de Robert):** fichas, tráileres integrados, funciones y disponibilidad por API, selección múltiple y cálculo del importe.
 - **Confirmación y Mis boletos (Iván Vladimir, integración de Robert):** validaciones, creación y consulta de reservas propias con cuenta, folio y QR demostrativo.
 - **Administración (Jorge, integración de Robert):** CRUD de películas, salas y funciones; consulta y cancelación de reservas con rol administrador.
-- **Backend e integración (Robert):** API REST, validación de precios y ocupación, rechazo de duplicados, registro, login, cookies y permisos. Datos y sesiones en memoria.
+- **Backend e integración (Robert):** API REST, validación de precios y ocupación, rechazo de duplicados, registro, login, cookies y permisos. Datos en memoria local o Blob privado en Vercel; sesiones locales o firmadas según el entorno.
 - **Cuenta:** pantalla de acceso y registro adicional a los siete módulos originales.
 
-La entrega final deberá demostrar las siete pantallas funcionales (la rúbrica exige cinco o más), HTML semántico, CSS consistente, navegación, JavaScript/DOM y fetch, formularios validados, API REST GET/POST/PUT/DELETE, CRUD desde la interfaz (persistencia duradera por verificar/resolver), colaboración en GitHub y video funcional de 12 a 15 minutos. La lista de control de los diez criterios y sus 100 puntos se encuentra en [ROADMAP.md](public/docs/ROADMAP.md).
+La entrega final deberá demostrar las siete pantallas funcionales (la rúbrica exige cinco o más), HTML semántico, CSS consistente, navegación, JavaScript/DOM y fetch, formularios validados, API REST GET/POST/PUT/DELETE, CRUD desde la interfaz (persistencia en JSON privado en Vercel, comprobada en Preview), colaboración en GitHub y video funcional de 12 a 15 minutos. La lista de control de los diez criterios y sus 100 puntos se encuentra en [ROADMAP.md](public/docs/ROADMAP.md).
 
-### Vista previa en línea
+### Aplicación en línea
 
-https://robdev512.github.io/CinePass/
+- **Aplicación conectada (Vercel):** https://cinepass-zeta.vercel.app/ — rama de producción `main`.
+- **Demostración estática (GitHub Pages):** https://robdev512.github.io/CinePass/ — modo DEMO, sin cuentas ni reservaciones de servidor.
 
-Esta URL muestra el **frontend estático** publicado con GitHub Pages. No ejecuta el servidor Express ni sustituye la instalación local para desarrollar el proyecto.
+Los despliegues Preview tienen su propia URL y sus propios datos.
 
 
 ## Mejoras adicionales
@@ -240,24 +241,48 @@ PUT y DELETE mediante Express; las escrituras requieren rol administrador. Las r
 
 Ejecutar desde la raíz del proyecto:
 
-    npm.cmd test
+    npm test
 
-La suite contiene 11 pruebas. También puede ejecutarse con `node --test`.
+La suite contiene 16 pruebas, incluidas cuatro de almacenamiento simulado. Ejecuta también `npm audit --omit=dev`. También puede ejecutarse con `node --test`.
 
 ### Postman
 
 Importar postman/CinePass.postman_collection.json.
 
-La colección contiene 26 peticiones en seis carpetas. Inicia sesión con el rol requerido y conserva la cookie en Postman; no uses Runner ni exportes credenciales.
+La colección contiene 26 peticiones en seis carpetas. La variable de colección `baseUrl` apunta por defecto a `http://localhost:3000`; para probar Vercel, cambia su valor por la URL HTTPS del despliegue sin barra final. Inicia sesión con el rol requerido y conserva la cookie en Postman; no uses Runner ni exportes credenciales.
 Los identificadores se introducen manualmente, siguiendo la metodología
 de Filmoteca de la Unidad 5.
 
+## Despliegue en Vercel
+
+1. Importa el repositorio de GitHub en Vercel y selecciona Express como framework (la configuración `vercel.json` lo declara). Mantén la raíz del repositorio y los valores predeterminados de compilación y salida; no selecciones `public/` como raíz del proyecto.
+2. Configura las variables `CINEPASS_ADMIN_EMAIL`, `CINEPASS_ADMIN_PASSWORD` y `CINEPASS_SESSION_SECRET` desde el panel de Vercel para Preview y Production. Usa una contraseña distinta y fuerte para el despliegue público, no la de desarrollo local. Nunca incluyas secretos en Git, Postman exportado o capturas.
+   Genera un secreto independiente de 32 bytes (`node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`) y guarda los 64 caracteres hexadecimales en `CINEPASS_SESSION_SECRET`. El mismo secreto debe estar disponible en todas las instancias del entorno. No lo compartas.
+   Conecta el almacén privado `cinepass-storage` con el token `BLOB_READ_WRITE_TOKEN` para Preview y Production. Mantén disponibles las variables de sistema `VERCEL` y `VERCEL_ENV`. No descargues el token al entorno local si quieres usar la memoria.
+3. Conserva `main` como rama de producción. Prueba primero la rama `feat/estreno-oficial` mediante un Preview, sin fusionar hasta verificar el funcionamiento.
+4. Abre la URL HTTPS del Preview y comprueba Inicio, Cartelera, `/api/salud`, `/api/peliculas` y `/api/funciones`. Después verifica cuentas, reservaciones y CRUD desde la interfaz y Postman. Si el Preview requiere autenticación de Vercel, utiliza el acceso autorizado del proyecto; no publiques credenciales de acceso.
+5. Fusiona el Pull Request a `main` cuando las verificaciones de Preview estén completas. Comprueba Production con sus propios datos y después publica la Release v1.0.0.
+
+El punto de entrada es `src/server.js`, que exporta Express. Vercel sirve los recursos de `public/` mediante su infraestructura estática; Express conserva `express.static` para el entorno local. No se requiere una base de datos externa para el alcance de demostración seleccionado por el equipo.
+
+Documentación oficial: https://vercel.com/docs/frameworks/backend/express
+
 ### Limitaciones actuales
 
-- Los datos se almacenan en memoria del servidor.
-- Las modificaciones se pierden al reiniciar Express.
-- En Express las reservas y cuentas viven en memoria; sessionStorage se utiliza para el flujo temporal del navegador y la demostración estática, no como fuente de reservas del servidor.
+- Localmente las modificaciones se pierden al reiniciar Express. En Vercel, `cinepass/preview/datos.json` y `cinepass/production/datos.json` contienen estados independientes de películas, salas, funciones, usuarios y reservaciones. Se inicializan automáticamente; los datos perdidos del sistema anterior no se recuperan. Es una separación lógica de rutas dentro del mismo almacén, no de permisos.
+- Las lecturas privadas omiten la caché de Blob y las escrituras usan ETag (`ifMatch`) para detectar cambios concurrentes. Se reintenta hasta tres veces ante conflictos de versión; si persisten se responde 409, y 503 si el almacenamiento falla; no se confirma una escritura antes de guardarla ni se vuelve silenciosamente a memoria. Si hay un fallo de red después de confirmar la escritura en el proveedor, consulta el estado antes de repetir.
+- `sessionStorage` se utiliza para el flujo temporal del navegador y la demostración estática, no como fuente de reservas del servidor. El nombre y correo de las cuentas de prueba y sus hashes se almacenan en el archivo privado; no usar datos personales reales.
+- El JSON completo se lee y reescribe cuando corresponde. Diseño de demostración, limitado a 2 MiB por archivo y a las cuotas de Blob. Las funciones iniciales se crean una sola vez; administra nuevas fechas desde el panel al vencer la programación.
+- Las sesiones firmadas caducan en una hora; cerrar sesión elimina la cookie del navegador, pero una copia robada podría seguir siendo válida en otra instancia hasta caducar. La revocación es local. Cambiar el secreto invalida todas las cookies firmadas; vuelve a desplegar si lo cambias. En desarrollo sin secreto se conserva la sesión local de ocho horas.
 - Hay autenticación y roles de demostración; no hay pagos reales, recuperación de contraseña ni verificación de correo.
 - GitHub Pages conserva una vista estática de demostración.
-- El despliegue funcional mediante Vercel queda pendiente.
+- Persistencia verificada en Preview: los boletos se consultaron inmediatamente y se conservaron tras un redespliegue (comprobación manual del equipo). Production se valida de forma independiente. Consulta [ALMACENAMIENTO.md](docs/ALMACENAMIENTO.md).
 
+
+## Documentación de entrega
+
+- [Cierre v1.0.0 y rúbrica](docs/CIERRE_V1.0.0.md): evidencias, pruebas y publicación.
+- [Manual de usuario](docs/MANUAL_USUARIO.md): recorridos del cliente y administrador.
+- [Arquitectura y correspondencia con el temario](docs/ARQUITECTURA.md): componentes y límites.
+- [Almacenamiento](docs/ALMACENAMIENTO.md) y [API de cuentas y reservaciones](docs/RESERVACIONES_API.md).
+- [Historial de versiones](public/docs/ROADMAP.md) y [cierre histórico v0.9.0](docs/CIERRE_V0.9.0.md).

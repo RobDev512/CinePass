@@ -1,7 +1,7 @@
 {
   "info": {
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Colección manual. Primero inicia sesión según el permiso requerido; Postman conserva la cookie. Sustituye :id, :folio, fechas e identificadores manualmente. No ejecutar como lote.",
+    "description": "CinePass v1.0.0 — Estreno oficial. Colección manual de 26 peticiones. Usa baseUrl sin barra final (localhost o URL del Preview/Production), inicia sesión con la cuenta ficticia del rol requerido y conserva la cookie del mismo host. Sustituye :id, :folio y las variables de ejemplo por datos del entorno antes de enviar. No ejecutar como lote ni exportar secretos. Ver docs/CIERRE_V1.0.0.md.",
     "name": "CinePass"
   },
   "item": [
@@ -11,7 +11,7 @@
         {
           "request": {
             "method": "GET",
-            "url": "http://localhost:3000/api/salud",
+            "url": "{{baseUrl}}/api/salud",
             "header": []
           },
           "event": [
@@ -36,17 +36,17 @@
           "name": "/api/usuarios/registro",
           "request": {
             "method": "POST",
-            "url": "http://localhost:3000/api/usuarios/registro",
+            "url": "{{baseUrl}}/api/usuarios/registro",
             "header": [
               {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
-            "description": "",
+            "description": "Usa correo ficticio único; modifica la variable si ya se registró.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Cliente Prueba\",\n  \"correo\": \"cliente@example.test\",\n  \"contrasena\": \"Prueba-local-123\"\n}",
+              "raw": "{\n  \"nombre\": \"Cliente Prueba\",\n  \"correo\": \"{{correoCliente}}\",\n  \"contrasena\": \"Prueba-local-123\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -70,17 +70,17 @@
           "name": "/api/usuarios/login",
           "request": {
             "method": "POST",
-            "url": "http://localhost:3000/api/usuarios/login",
+            "url": "{{baseUrl}}/api/usuarios/login",
             "header": [
               {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
-            "description": "Sustituir la contraseña antes de enviar; no guardar credenciales reales.",
+            "description": "Introduce el correo y contraseña ficticios correspondientes al rol y entorno; no guardes credenciales reales ni las exportes.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"correo\": \"admin@cinepass.test\",\n  \"contrasena\": \"ESCRIBE_TU_CLAVE_LOCAL\"\n}",
+              "raw": "{\n  \"correo\": \"{{correoAdmin}}\",\n  \"contrasena\": \"ESCRIBE_CLAVE_DEL_ENTORNO\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -104,7 +104,7 @@
           "name": "/api/usuarios/sesion",
           "request": {
             "method": "GET",
-            "url": "http://localhost:3000/api/usuarios/sesion",
+            "url": "{{baseUrl}}/api/usuarios/sesion",
             "header": [],
             "description": ""
           },
@@ -124,7 +124,7 @@
           "name": "/api/usuarios/logout",
           "request": {
             "method": "POST",
-            "url": "http://localhost:3000/api/usuarios/logout",
+            "url": "{{baseUrl}}/api/usuarios/logout",
             "header": [
               {
                 "key": "Content-Type",
@@ -162,7 +162,7 @@
         {
           "request": {
             "method": "GET",
-            "url": "http://localhost:3000/api/peliculas",
+            "url": "{{baseUrl}}/api/peliculas",
             "header": []
           },
           "event": [
@@ -181,7 +181,7 @@
         {
           "request": {
             "method": "POST",
-            "url": "http://localhost:3000/api/peliculas",
+            "url": "{{baseUrl}}/api/peliculas",
             "header": [
               {
                 "value": "application/json",
@@ -214,7 +214,7 @@
         {
           "request": {
             "method": "GET",
-            "url": "http://localhost:3000/api/peliculas/:id",
+            "url": "{{baseUrl}}/api/peliculas/:id",
             "header": []
           },
           "event": [
@@ -233,7 +233,7 @@
         {
           "request": {
             "method": "PUT",
-            "url": "http://localhost:3000/api/peliculas/:id",
+            "url": "{{baseUrl}}/api/peliculas/:id",
             "header": [
               {
                 "value": "application/json",
@@ -266,7 +266,7 @@
         {
           "request": {
             "method": "DELETE",
-            "url": "http://localhost:3000/api/peliculas/:id",
+            "url": "{{baseUrl}}/api/peliculas/:id",
             "header": []
           },
           "event": [
@@ -290,7 +290,7 @@
         {
           "request": {
             "method": "GET",
-            "url": "http://localhost:3000/api/salas",
+            "url": "{{baseUrl}}/api/salas",
             "header": []
           },
           "event": [
@@ -309,7 +309,7 @@
         {
           "request": {
             "method": "POST",
-            "url": "http://localhost:3000/api/salas",
+            "url": "{{baseUrl}}/api/salas",
             "header": [
               {
                 "value": "application/json",
@@ -342,7 +342,7 @@
         {
           "request": {
             "method": "GET",
-            "url": "http://localhost:3000/api/salas/:id",
+            "url": "{{baseUrl}}/api/salas/:id",
             "header": []
           },
           "event": [
@@ -361,7 +361,7 @@
         {
           "request": {
             "method": "PUT",
-            "url": "http://localhost:3000/api/salas/:id",
+            "url": "{{baseUrl}}/api/salas/:id",
             "header": [
               {
                 "value": "application/json",
@@ -394,7 +394,7 @@
         {
           "request": {
             "method": "DELETE",
-            "url": "http://localhost:3000/api/salas/:id",
+            "url": "{{baseUrl}}/api/salas/:id",
             "header": []
           },
           "event": [
@@ -418,7 +418,7 @@
         {
           "request": {
             "method": "GET",
-            "url": "http://localhost:3000/api/funciones",
+            "url": "{{baseUrl}}/api/funciones",
             "header": []
           },
           "event": [
@@ -437,7 +437,7 @@
         {
           "request": {
             "method": "POST",
-            "url": "http://localhost:3000/api/funciones",
+            "url": "{{baseUrl}}/api/funciones",
             "header": [
               {
                 "value": "application/json",
@@ -446,13 +446,14 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"peliculaId\": \"intensamente-2\",\n  \"hora\": \"17:00\",\n  \"fechaISO\": \"2026-12-27\",\n  \"salaId\": \"sala-2\"\n}",
+              "raw": "{\n  \"peliculaId\": \"{{peliculaId}}\",\n  \"hora\": \"17:00\",\n  \"fechaISO\": \"{{fechaFuncion}}\",\n  \"salaId\": \"{{salaId}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "Indica una fecha futura (AAAA-MM-DD), una película y sala existentes y horario sin cruces. Inicia sesión como administrador."
           },
           "event": [
             {
@@ -470,7 +471,7 @@
         {
           "request": {
             "method": "GET",
-            "url": "http://localhost:3000/api/funciones/:id",
+            "url": "{{baseUrl}}/api/funciones/:id",
             "header": []
           },
           "event": [
@@ -489,7 +490,7 @@
         {
           "request": {
             "method": "PUT",
-            "url": "http://localhost:3000/api/funciones/:id",
+            "url": "{{baseUrl}}/api/funciones/:id",
             "header": [
               {
                 "value": "application/json",
@@ -498,13 +499,14 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"peliculaId\": \"intensamente-2\",\n  \"hora\": \"19:30\",\n  \"fechaISO\": \"2026-12-27\",\n  \"salaId\": \"sala-2\"\n}",
+              "raw": "{\n  \"peliculaId\": \"{{peliculaId}}\",\n  \"hora\": \"19:30\",\n  \"fechaISO\": \"{{fechaFuncion}}\",\n  \"salaId\": \"{{salaId}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "Indica una fecha futura (AAAA-MM-DD), una película y sala existentes y horario sin cruces. Inicia sesión como administrador."
           },
           "event": [
             {
@@ -522,7 +524,7 @@
         {
           "request": {
             "method": "DELETE",
-            "url": "http://localhost:3000/api/funciones/:id",
+            "url": "{{baseUrl}}/api/funciones/:id",
             "header": []
           },
           "event": [
@@ -547,7 +549,7 @@
           "name": "/api/reservaciones/disponibilidad/:id",
           "request": {
             "method": "GET",
-            "url": "http://localhost:3000/api/reservaciones/disponibilidad/:id",
+            "url": "{{baseUrl}}/api/reservaciones/disponibilidad/:id",
             "header": [],
             "description": "Sustituye :id por el identificador de una función futura."
           },
@@ -567,7 +569,7 @@
           "name": "/api/reservaciones/mias",
           "request": {
             "method": "GET",
-            "url": "http://localhost:3000/api/reservaciones/mias",
+            "url": "{{baseUrl}}/api/reservaciones/mias",
             "header": [],
             "description": ""
           },
@@ -587,7 +589,7 @@
           "name": "/api/reservaciones/:folio",
           "request": {
             "method": "GET",
-            "url": "http://localhost:3000/api/reservaciones/:folio",
+            "url": "{{baseUrl}}/api/reservaciones/:folio",
             "header": [],
             "description": ""
           },
@@ -607,17 +609,17 @@
           "name": "/api/reservaciones",
           "request": {
             "method": "POST",
-            "url": "http://localhost:3000/api/reservaciones",
+            "url": "{{baseUrl}}/api/reservaciones",
             "header": [
               {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
-            "description": "Inicia sesión como cliente y usa ID, fecha y precio de una función futura.",
+            "description": "Usa función futura existente y asientos libres. Ajusta fecha, película y función a GET /api/funciones; el servidor valida disponibilidad e importe. Inicia sesión como cliente ficticio.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"peliculaId\": \"intensamente-2\",\n  \"funcionId\": \"ESCRIBE_ID_FUNCION\",\n  \"fechaISO\": \"2026-12-27\",\n  \"asientos\": [\n    \"A1\",\n    \"A2\"\n  ],\n  \"precioBoleto\": 90,\n  \"telefono\": \"\",\n  \"terminos\": true,\n  \"metodo\": \"Tarjeta\"\n}",
+              "raw": "{\n  \"peliculaId\": \"{{peliculaId}}\",\n  \"funcionId\": \"{{funcionId}}\",\n  \"fechaISO\": \"{{fechaFuncion}}\",\n  \"asientos\": [\n    \"A1\",\n    \"A2\"\n  ],\n  \"precioBoleto\": 90,\n  \"telefono\": \"\",\n  \"terminos\": true,\n  \"metodo\": \"Tarjeta\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -641,7 +643,7 @@
           "name": "/api/reservaciones",
           "request": {
             "method": "GET",
-            "url": "http://localhost:3000/api/reservaciones",
+            "url": "{{baseUrl}}/api/reservaciones",
             "header": [],
             "description": "Iniciar sesión como administrador."
           },
@@ -661,7 +663,7 @@
           "name": "/api/reservaciones/:folio/cancelacion",
           "request": {
             "method": "PUT",
-            "url": "http://localhost:3000/api/reservaciones/:folio/cancelacion",
+            "url": "{{baseUrl}}/api/reservaciones/:folio/cancelacion",
             "header": [],
             "description": "Iniciar sesión como administrador y usar el folio de prueba."
           },
@@ -678,6 +680,43 @@
           ]
         }
       ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "fechaFuncion",
+      "value": "AAAA-MM-DD",
+      "type": "string"
+    },
+    {
+      "key": "peliculaId",
+      "value": "intensamente-2",
+      "type": "string"
+    },
+    {
+      "key": "salaId",
+      "value": "sala-2",
+      "type": "string"
+    },
+    {
+      "key": "funcionId",
+      "value": "ESCRIBE_ID_FUNCION",
+      "type": "string"
+    },
+    {
+      "key": "correoAdmin",
+      "value": "admin@cinepass.test",
+      "type": "string"
+    },
+    {
+      "key": "correoCliente",
+      "value": "cliente@example.test",
+      "type": "string"
     }
   ]
 }

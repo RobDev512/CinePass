@@ -1,20 +1,20 @@
 # Roadmap de CinePass
 
-**Versión actual: v0.9.0 — Reservación conectada**
-**Estado:** Prototipo funcional
-**Actualizado:** 12 de diciembre de 2026
+**Versión de entrega: v1.0.0 — Estreno oficial**  
+**Estado:** Cierre técnico y académico  
+**Actualizado:** 13 de diciembre de 2026
 
-CinePass se desarrolla en dos fases. De v0.1.0 a v0.7.0 se integran las siete pantallas, una por hito. De v0.8.0 a v1.0.0 se implementa el sistema funcional y se comprueba la rúbrica. Las fechas futuras no están fijadas.
+CinePass se desarrolla en dos fases. De v0.1.0 a v0.7.0 se integran las siete pantallas, una por hito. De v0.8.0 a v1.0.0 se implementa el sistema funcional y se comprueba la rúbrica. Los hitos anteriores se conservan como historial.
 
-Publicada significa que la interfaz del hito está disponible; no acredita por sí sola el funcionamiento real, la persistencia o el cumplimiento de la rúbrica. Las etapas v0.3.0 y v0.4.0 se publicaron juntas. El progreso actual es de siete de siete interfaces integradas (no el porcentaje de desarrollo total). GitHub Pages sirve el frontend estático; Express permite el recorrido conectado en ejecución local.
+Publicada significa que la interfaz del hito está disponible; no acredita por sí sola el funcionamiento real, la persistencia o el cumplimiento de la rúbrica. Las etapas v0.3.0 y v0.4.0 se publicaron juntas. El progreso actual es de siete de siete interfaces integradas (no el porcentaje de desarrollo total). GitHub Pages sirve el frontend estático; Express permite el recorrido conectado en local y Vercel, con persistencia privada en este último.
 
 Las etapas alimentan la vista visual de `roadmap.html`. Estados: Publicada, En desarrollo, Planeada y Objetivo.
 
 ---
 
 ## v0.1.0 — Encendido de cabina
-**Estado:** Publicada
-**Responsables:** Robert
+**Estado:** Publicada  
+**Responsables:** Robert  
 **Objetivo:** Establecer la base del proyecto e integrar Inicio.
 
 ### Implementado
@@ -25,8 +25,8 @@ Las etapas alimentan la vista visual de `roadmap.html`. Estados: Publicada, En d
 ---
 
 ## v0.2.0 — Primera proyección
-**Estado:** Publicada
-**Responsables:** Robert
+**Estado:** Publicada  
+**Responsables:** Robert  
 **Objetivo:** Integrar Cartelera y unificar la identidad visual de las primeras pantallas.
 
 ### Implementado
@@ -39,8 +39,8 @@ Las etapas alimentan la vista visual de `roadmap.html`. Estados: Publicada, En d
 ---
 
 ## v0.3.0 — Reserva confirmada
-**Estado:** Publicada
-**Responsables:** Iván Vladimir (interfaz), Robert (integración)
+**Estado:** Publicada  
+**Responsables:** Iván Vladimir (interfaz), Robert (integración)  
 **Objetivo:** Integrar Confirmación de reservación como interfaz de demostración.
 
 ### Implementado en DEMO
@@ -55,8 +55,8 @@ Las etapas alimentan la vista visual de `roadmap.html`. Estados: Publicada, En d
 ---
 
 ## v0.4.0 — Boleto en mano
-**Estado:** Publicada
-**Responsables:** Iván Vladimir (interfaz), Robert (integración)
+**Estado:** Publicada  
+**Responsables:** Iván Vladimir (interfaz), Robert (integración)  
 **Objetivo:** Integrar Mis boletos y conectar las cuatro pantallas disponibles en modo DEMO.
 
 ### Implementado en DEMO
@@ -73,8 +73,8 @@ Las etapas alimentan la vista visual de `roadmap.html`. Estados: Publicada, En d
 ---
 
 ## v0.5.0 — Elige tu función
-**Estado:** Publicada
-**Responsables:** Lance (interfaz), Robert (integración)
+**Estado:** Publicada  
+**Responsables:** Lance (interfaz), Robert (integración)  
 **Objetivo:** Incorporar Detalle de película y conectarlo con el catálogo compartido.
 
 ### Implementado en DEMO
@@ -116,7 +116,7 @@ Las etapas alimentan la vista visual de `roadmap.html`. Estados: Publicada, En d
 - [x] Disponibilidad por función mediante API y datos en memoria (v0.9.0).
 - [x] Validación y prevención de duplicados dentro de un proceso Express (v0.9.0).
 
-En este hito eran simuladas en el navegador; desde v0.9.0 Express gestiona las reservas en memoria. Pages conserva el DEMO.
+En este hito eran simuladas en el navegador; desde v0.9.0 Express gestiona las reservas y v1.0.0 añade persistencia en Vercel. Pages conserva el DEMO.
 
 ---
 
@@ -174,18 +174,18 @@ Desde v0.8.0, los formularios de películas, salas y funciones guardan modificac
 - [x] Conectar las reservaciones al servidor (v0.9.0).
 - [x] Prevenir duplicación de asientos en un proceso (v0.9.0).
 - [x] Acceso administrativo mediante cuentas (v0.9.0); persistencia duradera pendiente.
-- [ ] Desplegar la aplicación funcional mediante Vercel.
+- [x] Desplegar la aplicación funcional mediante Vercel (v1.0.0, Preview verificado).
 
 El alcance original se ajustó para utilizar las tecnologías estudiadas
 en clase. No se incorporaron gestores externos de bases de datos.
-Los cambios del servidor permanecen en memoria hasta reiniciarlo.
+En ese hito los cambios del servidor permanecían en memoria hasta reiniciarlo; v1.0.0 conserva ese modo en local y añade Blob en Vercel.
 
 ---
 
 
 ## v0.9.0 — Reservación conectada
-**Estado:** Publicada
-**Responsables:** Robert (backend e integración), equipo (pruebas de sus módulos)
+**Estado:** Publicada  
+**Responsables:** Robert (backend e integración), equipo (pruebas de sus módulos)  
 **Objetivo:** Completar la integración funcional de reservaciones, asientos, boletos y Administración en un proceso Express.
 
 ### Implementado
@@ -198,7 +198,7 @@ Los cambios del servidor permanecen en memoria hasta reiniciarlo.
 
 ### Límites y verificación final
 - [ ] Repetir suite y recorrido cliente-administrador antes de integrar a main.
-- [ ] Resolver o acordar con el profesor la persistencia duradera; verificar continuidad entre instancias y reinicios antes de Vercel.
+- [x] Integrar persistencia duradera y comprobar continuidad después de redesplegar Preview (v1.0.0).
 - [ ] Revisar derechos de carteles, disponibilidad externa, responsive y evidencias de entrega en v1.0.0.
 
 Las reservas no se editan libremente ni se borran físicamente; la cancelación conserva el historial. GitHub Pages continúa en modo DEMO. Los estados Publicada describen el alcance de cada versión tras su integración; no certifican una publicación remota ni una calificación.
@@ -206,19 +206,26 @@ Las reservas no se editan libremente ni se borran físicamente; la cancelación 
 ---
 
 ## v1.0.0 — Estreno oficial
-**Estado:** Objetivo
-**Responsables:** Todo el equipo
-**Objetivo:** Entregar CinePass completo, funcional y demostrable de acuerdo con la rúbrica.
+**Estado:** Publicada  
+**Responsables:** Todo el equipo  
+**Objetivo:** Entregar CinePass como demostración académica funcional; publicar después de validar la versión final.
 
-### Resultado esperado
-- [ ] Siete pantallas funcionales, conectadas y con datos persistentes (mínimo exigido: cinco).
-- [ ] HTML semántico y bien estructurado, CSS consistente y adaptable, navegación clara.
-- [ ] JavaScript con DOM, eventos, funciones, arreglos y peticiones asíncronas mediante fetch.
-- [ ] Formularios con validaciones del cliente y del servidor y mensajes claros.
-- [ ] API REST GET, POST, PUT y DELETE con JSON y códigos HTTP; CRUD completo desde la interfaz con persistencia.
-- [ ] Pruebas del flujo completo, de errores, de reservas duplicadas y de persistencia.
-- [ ] README de instalación y demostración, repositorio con ramas, commits y participación de todos los integrantes.
-- [ ] Video de demostración funcional de 12 a 15 minutos con explicación y participación de todo el equipo.
+### Implementado y comprobado
+- [x] Siete interfaces originales y pantalla adicional de Cuenta.
+- [x] API REST, CRUD administrativo, validaciones y roles en Express.
+- [x] Sesiones firmadas y persistencia con Vercel Blob privado; ambientes Preview y Production separados por ruta.
+- [x] Reintentos ante conflictos de escritura y protección mediante ETag.
+- [x] Consulta inmediata de boletos y conservación de registros tras Redeploy en Preview, reportadas por Robert.
+- [x] 16 pruebas automatizadas aprobadas y auditoría de dependencias sin vulnerabilidades detectadas sobre el commit 0c3b3a3.
+- [x] Revisión visual representativa en móviles y tablet, con corrección de textos obsoletos y ajustes menores.
+- [x] Documentación de entrega, manual y colección de Postman.
+
+### Verificación de entrega
+- [ ] Repetir pruebas y revisión de los cambios de cierre; validar el flujo, CRUD y cancelaciones en Preview.
+- [ ] Integrar a main, verificar Production y publicar la Release v1.0.0.
+- [ ] Entregar video funcional de 12 a 15 minutos con participación de todo el equipo y evidencias de colaboración.
+
+La versión queda preparada para publicación. El estado Publicada se registra al integrar la versión; no equivale a una calificación ni a completar el video.
 
 ---
 
