@@ -1,0 +1,29 @@
+/* Extras opcionales de CinePass. No cambian el flujo ni las reglas del servidor. */
+@view-transition { navigation: auto; }
+::view-transition-group(root) { animation-duration: 180ms; }
+::view-transition-group(cp-cartelera) { animation-duration: 330ms; animation-timing-function: cubic-bezier(.22,.8,.25,1); }
+::view-transition-old(cp-cartelera), ::view-transition-new(cp-cartelera) { animation-duration: 330ms; }
+::view-transition-group(cp-nav-indicador) { animation-duration: 260ms; animation-timing-function: cubic-bezier(.22,.8,.25,1); }
+::view-transition-old(cp-nav-indicador), ::view-transition-new(cp-nav-indicador) { animation: none; mix-blend-mode: normal; }
+[data-cp-explorar] { display:inline-block; }
+/* La línea original queda como respaldo cuando no se carga JS. */
+.cp-site-nav > a.cp-nav-con-indicador::after { display:none; }
+.cp-nav-indicador { position:absolute; left:0; bottom:9px; width:100%; height:3px; background:var(--cp-site-coral,#ff6171); border-radius:5px; pointer-events:none; view-transition-name:cp-nav-indicador; }
+@media(max-width:900px) { .cp-nav-indicador { bottom:3px; } }
+.cp-menu-perfil { transform-origin:top right; }
+.cp-notificaciones { position:fixed; z-index:1000; right:max(16px,env(safe-area-inset-right)); bottom:max(16px,env(safe-area-inset-bottom)); width:min(365px,calc(100vw - 32px)); display:flex; flex-direction:column; gap:10px; pointer-events:none; }
+.cp-notificacion { --cp-aviso:#3fe0b0; position:relative; overflow:hidden; display:grid; grid-template-columns:28px minmax(0,1fr) 28px; align-items:start; gap:10px; padding:15px 12px 19px; border:1px solid #41516a; border-left:3px solid var(--cp-aviso); border-radius:12px; background:#141e31; color:#f3f5f9; box-shadow:0 12px 35px #0008; pointer-events:auto; font:400 14px/1.45 var(--cp-site-body,Arial,sans-serif); }
+.cp-notificacion[data-tipo=error] { --cp-aviso:#ff6171; }
+.cp-notificacion[data-tipo=info] { --cp-aviso:#80c9ff; }
+.cp-notificacion-icono { color:var(--cp-aviso); font-size:20px; font-weight:800; text-align:center; }
+.cp-notificacion strong { display:block; font-size:14px; color:var(--cp-aviso); }
+.cp-notificacion p { margin:3px 0 0; color:#e4e9f4; overflow-wrap:anywhere; }
+.cp-notificacion button { display:grid; place-items:center; width:28px; height:28px; margin:0; padding:0; border:0; border-radius:6px; background:transparent; color:#cbd5e1; font:22px/1 Arial,sans-serif; cursor:pointer; }
+.cp-notificacion button:hover { background:#303e57; color:white; }
+.cp-notificacion button:focus-visible { outline:2px solid var(--cp-aviso); outline-offset:2px; }
+.cp-notificacion-tiempo { position:absolute; bottom:0; left:0; width:100%; height:3px; background:var(--cp-aviso); transform-origin:left; }
+.cp-notificacion-vivo { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@media(prefers-reduced-motion:reduce) {
+  @view-transition { navigation:none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration:0s!important; }
+}

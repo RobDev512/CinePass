@@ -1,18 +1,21 @@
 /* CinePass | Mis boletos.
    Basado en el trabajo de Iván Vladimir: pestañas, tarjeta seleccionable,
    boleto grande, descarga y compartir. Ajustado al diseño conceptual.
-   Muestra las reservaciones guardadas en esta pestaña (sessionStorage).
+   Consulta reservaciones privadas en Express o ejemplos de la sesión DEMO.
 */
 (async function () {
   'use strict';
+  const usuario=await window.CinePassSesionLista;
+  if(!window.CinePassSesion.demo&&!usuario){window.CinePassSesion.acceso();return;}
   await window.CinePassReservaLista;
   const API = window.CinePassReserva;
   const $ = id => document.getElementById(id);
-  if (!API) { $('lista-vacia').hidden=false; $('lista-vacia').textContent='No se pudo consultar el catálogo del servidor. Recarga la página. Tus boletos DEMO no se han borrado.'; $('detalle-vacio').hidden=false; return; }
+  if (!API) { $('lista-vacia').hidden=false; $('lista-vacia').querySelector('p').textContent='No se pudo consultar el catálogo del servidor. Recarga la página.'; $('detalle-vacio').hidden=false; $('detalle-reserva').hidden=true; return; }
   const params = new URLSearchParams(location.search);
 
   let filtro = 'activos';
-  let seleccionado = params.get('folio') || sessionStorage.getItem(API.CLAVE_ACTUAL);
+  let seleccionado = params.get('folio');
+  try{seleccionado ||= sessionStorage.getItem(API.CLAVE_ACTUAL);}catch(_){}
   const pestanas = Array.from(document.querySelectorAll('[data-filtro]'));
 
   /* ---------- Utilidades ---------- */
@@ -36,6 +39,7 @@
 
   let temporizador;
   function toast(texto, error) {
+    if(window.CinePassExtras){window.CinePassExtras.notificar(texto,error?'error':'exito');return;}
     const t = $('toast');
     t.textContent = texto;
     t.classList.toggle('error', !!error);
@@ -53,7 +57,7 @@
     });
   }
 
-  function pelicula(r) { return API.PELICULAS[r.peliculaId] || API.PELICULAS.sombras; }
+  function pelicula(r) { return r.peliculaNombre ? {nombre:r.peliculaNombre,cartel:r.cartel} : API.PELICULAS[r.peliculaId] || {nombre:'Película',cartel:''}; }
 
   /* ---------- Tarjeta de la lista ---------- */
   function tarjeta(r) {
@@ -117,11 +121,17 @@
     $('boleto-asientos').textContent = API.listaAsientos(r.asientos);
     $('boleto-cliente').textContent = r.cliente;
     $('boleto-folio').textContent = r.folio;
-    $('qr-caja').innerHTML = API.qrSVG(r);
+    $('qr-caja').innerHTML = r.estado==='cancelada'?'':API.qrSVG(r);
+    $('descargar-boleto').disabled=r.estado==='cancelada';
+    $('compartir-boleto').disabled=r.estado==='cancelada';
+    $('boleto-folio').textContent=r.folio+(r.estado==='cancelada'?' · CANCELADO':'');
   }
 
+  let errorLista='';
+  const mensajeVacio=$('lista-vacia').querySelector('p').textContent;
   function render() {
-    const lista = visibles();
+    const lista = errorLista?[]:visibles();
+    $('lista-vacia').querySelector('p').textContent=errorLista||mensajeVacio;
     if (!lista.some(r => r.folio === seleccionado)) seleccionado = lista[0] ? lista[0].folio : null;
     $('lista-boletos').replaceChildren(...lista.map(tarjeta));
     $('lista-vacia').hidden = lista.length > 0;
@@ -165,7 +175,10 @@
     ctx.scale(S, S);
     try { await document.fonts.ready; } catch (_) {}
 
-    const [cartel, logo] = await Promise.all([cargarImagen(pelicula(r).arteBoleto || pelicula(r).cartel || 'img/logo-cinepass.svg'), cargarImagen('img/logo-cinepass-flujo.svg')]);
+    // Los carteles remotos podrían impedir exportar el canvas por CORS.
+    // El boleto descargado conserva todos los datos y utiliza la marca local.
+    const rutaCartel=pelicula(r).arteBoleto||pelicula(r).cartel||'img/logo-cinepass.svg';
+    const [cartel, logo] = await Promise.all([cargarImagen(/^img\//.test(rutaCartel)?rutaCartel:'img/logo-cinepass.svg').catch(()=>cargarImagen('img/logo-cinepass.svg')), cargarImagen('img/logo-cinepass-flujo.svg')]);
 
     // Fondo
     ctx.fillStyle = '#0c1322';
@@ -240,7 +253,7 @@
 
   $('descargar-boleto').addEventListener('click', async () => {
     const r = actual();
-    if (!r) return;
+    if (!r || r.estado==='cancelada') return;
     try {
       const blob = await dibujarBoleto(r);
       const enlace = document.createElement('a');
@@ -260,12 +273,13 @@
   /* ---------- Compartir ---------- */
   $('compartir-boleto').addEventListener('click', async () => {
     const r = actual();
-    if (!r) return;
+    if (!r || r.estado==='cancelada') return;
     const texto = 'Mi boleto de CinePass: ' + pelicula(r).nombre + ' · ' + API.fechaLegible(r.fechaISO) + ' · ' +
       API.horaLegible(r.hora) + ' · ' + r.sala + ' · Asientos ' + API.listaAsientos(r.asientos) + ' · Folio ' + r.folio;
     try {
       if (navigator.share) {
         await navigator.share({ title: 'Boleto CinePass', text: texto });
+        toast('Datos del boleto compartidos.');
       } else if (navigator.clipboard) {
         await navigator.clipboard.writeText(texto);
         toast('Datos del boleto copiados al portapapeles.');
@@ -277,5 +291,14 @@
     }
   });
 
-  render();
+  async function actualizar(){
+    try{await API.cargarReservas();errorLista='';}
+    catch(error){errorLista='No se pudieron consultar tus boletos. '+error.message+' Recarga la página.';window.CinePassExtras?.notificar(errorLista,'error');}
+    render();
+  }
+  if(API.modoAPI){document.querySelector('.mb-subtitulo').textContent='Consulta tus reservaciones de tu cuenta en el servidor (sin validez comercial).';}
+  $('detalle-reserva').hidden=true;
+  await actualizar();
+  window.addEventListener('pageshow',actualizar);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)actualizar();});
 })();

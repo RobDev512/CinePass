@@ -61,7 +61,9 @@
     selector.replaceChildren(new Option('Todos los géneros','todos'),...Array.from(new Set(catalogo.peliculas.map(p=>p.genero))).sort((a,b)=>a.localeCompare(b,'es')).map(g=>new Option(g,g)));
     const sinResultados = document.getElementById('sin-resultados');
     const normalizar = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-    function filtrar() {
+    function filtrar(animacion = true) {
+      const extra = window.CinePassExtras;
+      const antes = animacion !== false ? extra?.antesDeFiltrar(cartelera) : null;
       const query = normalizar(buscador.value);
       const genero = selector.value;
       let visibles = 0;
@@ -72,10 +74,11 @@
       });
       contador.textContent = 'Mostrando ' + visibles + ' de ' + catalogo.peliculas.length + ' películas' + modo;
       sinResultados.hidden = visibles !== 0;
+      if (antes) extra.despuesDeFiltrar(cartelera, antes);
     }
     buscador.addEventListener('input',filtrar);
     selector.addEventListener('change',filtrar);
-    filtrar();
+    filtrar(false);
   }
 
   const destacadas = document.getElementById('peliculas-destacadas');

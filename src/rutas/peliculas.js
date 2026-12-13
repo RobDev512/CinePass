@@ -2,8 +2,7 @@ const express = require('express');
 const peliculas = require('../datos/peliculas');
 const router = express.Router();
 const { funciones, conflicto } = require('../datos/programacion');
-// Las películas iniciales todavía tienen referencias en funciones y reservas DEMO.
-const idsDemo = new Set(peliculas.map(p => p.id));
+// La baja se protege por sus relaciones actuales, no por ser una película inicial.
 
 const clasificaciones = ['AA', 'A', 'B', 'B15', 'C', 'D'];
 const estados = ['En cartelera', 'Próximamente'];
@@ -49,6 +48,11 @@ function validar(datos) {
     if (datos.destacada !== undefined && typeof datos.destacada !== 'boolean') {
         errores.push('El campo destacada debe ser verdadero o falso.');
     }
+    for(const clave of ['cartel','trailer']) {
+        if(datos[clave]===undefined || datos[clave]==='') continue;
+        try { const u=new URL(datos[clave]); if(typeof datos[clave]!=='string'||datos[clave].length>2048||u.protocol!=='https:'||u.username||u.password) throw new Error(); }
+        catch (_) { errores.push('El campo '+clave+' debe ser una URL HTTPS válida o estar vacío.'); }
+    }
     return errores;
 }
 
@@ -59,7 +63,7 @@ function campos(datos) {
         duracion: datos.duracion, clasificacion: datos.clasificacion,
         precioBoleto: datos.precioBoleto
     };
-    for (const clave of ['estado', 'estreno', 'destacada']) {
+    for (const clave of ['estado', 'estreno', 'destacada', 'cartel', 'trailer']) {
         if (datos[clave] !== undefined) resultado[clave] = datos[clave];
     }
     if (datos.sinopsis !== undefined) resultado.sinopsis = datos.sinopsis.trim();
@@ -95,7 +99,7 @@ router.post('/', (req, res) => {
     if (existeNombre(req.body.nombre)) return res.status(409).json({ mensaje: 'Ya existe una película con ese nombre.' });
     const pelicula = {
         id: generarId(req.body.nombre), estado: 'En cartelera', estreno: null,
-        sinopsis: '', destacada: false, cartel: '', posterClase: 'poster-uno',
+        sinopsis: '', destacada: false, cartel: '', trailer: '', posterClase: 'poster-uno',
         simbolo: '✦', lema: 'CINEPASS', ...campos(req.body)
     };
     peliculas.push(pelicula);
@@ -111,6 +115,7 @@ router.put('/:id', (req, res) => {
     if (existeNombre(req.body.nombre, req.params.id)) return res.status(409).json({ mensaje: 'Ya existe una película con ese nombre.' });
     const anterior = peliculas[indice];
     const actualizada = { ...anterior, ...campos(req.body) };
+    if (actualizada.cartel !== anterior.cartel || actualizada.trailer !== anterior.trailer) delete actualizada.fuente;
     if (actualizada.duracion !== anterior.duracion && funciones.some(f => f.peliculaId === anterior.id && conflicto(f, actualizada.duracion, f.id, actualizada))) return res.status(409).json({mensaje:'La nueva duración cruza funciones programadas.'});
     if (actualizada.estado === 'Próximamente' && funciones.some(f => f.peliculaId === anterior.id)) return res.status(409).json({mensaje:'Retira las funciones programadas antes de cambiar el estado.'});
     if (actualizada.genero !== anterior.genero) delete actualizada.generoDetalle;
@@ -123,7 +128,6 @@ router.delete('/:id', (req, res) => {
     const indice = peliculas.findIndex(p => p.id === req.params.id);
     if (indice === -1) return res.status(404).json({ mensaje: 'Película no encontrada.' });
     if (funciones.some(f => f.peliculaId === req.params.id)) return res.status(409).json({mensaje: "La película tiene funciones asignadas."});
-    if (idsDemo.has(req.params.id)) return res.status(409).json({ mensaje: 'La película tiene referencias DEMO. Elimina únicamente películas nuevas hasta integrar funciones y reservaciones.' });
     peliculas.splice(indice, 1);
     res.status(200).json({ mensaje: 'Película eliminada.', id: req.params.id });
 });

@@ -1,13 +1,13 @@
 /* CinePass | Datos y utilidades del flujo de reservación.
    Basado en el trabajo de Iván Vladimir (rama-ivan) y ajustado al diseño conceptual.
 
-   IMPORTANTE: catálogo y programación usan API, las reservaciones todavía no.
+   Express: catálogo, programación y reservaciones usan API. Pages: DEMO local.
    - Las reservaciones se guardan en sessionStorage (solo en esta pestaña).
    - La programación inicial tiene fechas relativas al día actual para que
      los filtros Activos / Próximos / Historial no muestren fechas vencidas como futuras.
 
    Contrato DEMO con la pantalla de Asientos (Lance):
-   confirmacion.html?pelicula=sombras&funcion=demo-01&fecha=AAAA-MM-DD&asientos=D5,D6
+   confirmacion.html?pelicula=intensamente-2&funcion=ID&fecha=AAAA-MM-DD&asientos=D5,D6
    Nunca pasar nombre, correo ni teléfono por URL.
 */
 window.CinePassReservaLista = (async function () {
@@ -16,19 +16,17 @@ window.CinePassReservaLista = (async function () {
 
   if (window.CinePassFuncionesLista && !await window.CinePassFuncionesLista) return null;
 
-  const CLAVE_RESERVAS = 'cinepass_reservas_v3_claude';
-  const CLAVE_ACTUAL = 'cinepass_reserva_actual_v3_claude';
+  const modoAPI = window.CinePassCatalogoModo === 'api';
+  let reservasAPI = [];
+  const CLAVE_RESERVAS = 'cinepass_reservas_v4_catalogo';
+  const CLAVE_ACTUAL = modoAPI ? 'cinepass_actual_api_v1' : 'cinepass_reserva_actual_v4_catalogo';
   const HOY_DEMO = new Date();
   const proveedor = window.CinePassFuncionesDemo;
   const PELICULAS = Object.freeze(Object.fromEntries(window.CinePassCatalogo.peliculas.map(p => [p.id,Object.freeze({...p,genero:p.generoDetalle||p.genero})])));
   const FUNCIONES = proveedor.porId;
 
   // Reservaciones de ejemplo que se muestran la primera vez (como en el concepto).
-  const SEMILLA = [
-    { folio: 'CP-2026-1148', funcionId: 'demo-01', asientos: ['D5', 'D6'], cliente: 'Alex García (ejemplo)', estado: 'confirmada' },
-    { folio: 'CP-2026-1097', funcionId: 'demo-02', asientos: ['F7', 'F8'], cliente: 'Alex García (ejemplo)', estado: 'confirmada' },
-    { folio: 'CP-2026-0983', funcionId: 'demo-00', asientos: ['C3'], cliente: 'Alex García (ejemplo)', estado: 'usada' }
-  ];
+  const SEMILLA = [];
 
   /* ---------- Formatos ---------- */
   const DIAS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
@@ -114,6 +112,7 @@ window.CinePassReservaLista = (async function () {
   }
 
   function obtenerReservas() {
+    if (modoAPI) return reservasAPI.slice();
     let lista = leerCrudo();
     if (!lista) {
       lista = SEMILLA.filter(r=>FUNCIONES[r.funcionId] && Object.hasOwn(PELICULAS,FUNCIONES[r.funcionId].peliculaId)).map(completar);
@@ -123,6 +122,7 @@ window.CinePassReservaLista = (async function () {
   }
 
   function guardarReserva(reserva) {
+    if (modoAPI) throw new Error("En modo API usa crearReserva.");
     const funcion=Object.hasOwn(FUNCIONES,reserva.funcionId)?FUNCIONES[reserva.funcionId]:null;
     if (!funcion || !PELICULAS[funcion.peliculaId] || PELICULAS[funcion.peliculaId].estado === 'Próximamente' || !proveedor.vigente(funcion) || funcion.peliculaId!==reserva.peliculaId || funcion.fechaISO!==reserva.fechaISO || funcion.hora!==reserva.hora || funcion.sala!==reserva.sala || reserva.precioBoleto!==PELICULAS[funcion.peliculaId].precioBoleto || !validarAsientos(reserva.asientos.join(',')) || choqueDeAsientos(funcion.id,reserva.asientos)) return false;
     const lista = obtenerReservas();
@@ -134,6 +134,7 @@ window.CinePassReservaLista = (async function () {
 
   // Ocupación ficticia determinista por función. Los boletos de ejemplo no bloquean asientos.
   function asientosOcupados(funcionId) {
+    if (modoAPI) throw new Error("En modo API consulta disponibilidad en el servidor.");
     const f=Object.hasOwn(FUNCIONES,funcionId)?FUNCIONES[funcionId]:null;
     if (!f) return new Set();
     const ocupados=new Set(['A3','A4','B6','B7','C2','C3','E5','E6','F8','G4','G5','H9']);
@@ -154,9 +155,51 @@ window.CinePassReservaLista = (async function () {
     return folio;
   }
 
+  // La cookie de sesión HttpOnly identifica la cuenta.
+  async function peticion(ruta, opciones = {}) {
+    const respuesta = await fetch('/api/reservaciones' + ruta, {cache:'no-store',credentials:'same-origin', ...opciones});
+    const datos = await respuesta.json().catch(() => null);
+    if (!respuesta.ok) throw new Error(datos?.mensaje || 'Error HTTP ' + respuesta.status);
+    if (datos === null) throw new Error('Respuesta de reservaciones no válida.');
+    return datos;
+  }
+  async function consultarOcupados(id) {
+    if (!modoAPI) return asientosOcupados(id);
+    const datos = await peticion('/disponibilidad/' + encodeURIComponent(id));
+    if (!Array.isArray(datos.ocupados) || datos.funcionId !== id || datos.capacidad !== 80 || !datos.ocupados.every(a=>ASIENTO_VALIDO.test(a))) throw new Error('Disponibilidad no válida.');
+    return new Set(datos.ocupados);
+  }
+  async function cargarReservas() {
+    if (!modoAPI) return obtenerReservas();
+    reservasAPI=[];
+    const datos = await peticion('/mias');
+    if (!Array.isArray(datos)) throw new Error('Lista de reservaciones no válida.');
+    reservasAPI = datos;
+    return obtenerReservas();
+  }
+  async function crearReserva(ctx, cliente, correo, telefono, metodo, terminos) {
+    if (!modoAPI) {
+      const r = {folio:folioNuevo(),peliculaId:ctx.pelicula.id,funcionId:ctx.funcion.id,fechaISO:ctx.funcion.fechaISO,hora:ctx.funcion.hora,sala:ctx.funcion.sala,asientos:ctx.asientos.slice(),precioBoleto:ctx.precio,cliente,correo,telefono,metodo,estado:'confirmada',creadaEn:new Date().toISOString(),ejemplo:false};
+      if (!guardarReserva(r)) throw new Error('No se pudo guardar la reservación DEMO.');
+      return r;
+    }
+    const r = await peticion('',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({peliculaId:ctx.pelicula.id,funcionId:ctx.funcion.id,fechaISO:ctx.funcion.fechaISO,asientos:ctx.asientos,precioBoleto:ctx.precio,cliente,correo,telefono,metodo,terminos})});
+    if (typeof r.folio !== 'string') throw new Error('Respuesta sin folio. Consulta Mis boletos antes de volver a intentar.');
+    try {sessionStorage.setItem(CLAVE_ACTUAL,r.folio);} catch (_) {}
+    return r;
+  }
+  async function consultarAdmin() {
+    const datos=await peticion('');
+    if(!Array.isArray(datos))throw new Error('Lista administrativa no válida.');
+    return datos;
+  }
+  function cancelarAdmin(folio) {
+    return peticion('/'+encodeURIComponent(folio)+'/cancelacion',{method:'PUT'});
+  }
+
   // activos: confirmada y la función no ha pasado · proximos: dentro de 3 días · historial: usada/cancelada/pasada
   function estadoReserva(r) {
-    if (r.estado !== 'confirmada') return 'historial';
+    if (r.estado !== 'confirmada' || !proveedor.vigente(r)) return 'historial';
     const inicio = fechaDesdeISO(r.fechaISO, r.hora).getTime();
     const ahora = HOY_DEMO.getTime();
     if (inicio < ahora) return 'historial';
@@ -188,7 +231,7 @@ window.CinePassReservaLista = (async function () {
   }
 
   window.CinePassReserva = {
-    PELICULAS, FUNCIONES, CLAVE_ACTUAL,
+    PELICULAS, FUNCIONES, CLAVE_ACTUAL, modoAPI, consultarOcupados, cargarReservas, crearReserva, consultarAdmin, cancelarAdmin,
     leerFuncion, validarAsientos, asientosOcupados, leerContexto, obtenerReservas, guardarReserva, choqueDeAsientos, folioNuevo, estadoReserva,
     fechaLegible, partesFecha, horaLegible, dinero, listaAsientos, qrSVG, qrMatriz
   };

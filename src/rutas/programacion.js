@@ -1,5 +1,6 @@
 const express=require('express');
 const {salas,funciones,protegidas,nuevaId,validarSala,validarFuncion,publicar}=require('../datos/programacion');
+const {tieneReservaciones}=require('../datos/reservaciones');
 const rutasSalas=express.Router(), rutasFunciones=express.Router();
 function configurar(router,lista,recurso,validar,campos,mostrar,impedirEdicion,impedirBaja){
  const buscar=id=>lista.find(x=>x.id===id);
@@ -12,7 +13,7 @@ function configurar(router,lista,recurso,validar,campos,mostrar,impedirEdicion,i
  router.delete('/:id',(req,res)=>{const r=buscar(req.params.id);if(!r)return noExiste(res);const e=impedirBaja(r);if(e)return error(res,e);lista.splice(lista.indexOf(r),1);res.json({mensaje:'Registro eliminado.',id:r.id});});
 }
 const vinculoSala=r=>funciones.some(f=>f.salaId===r.id)?{codigo:409,mensaje:'La sala tiene funciones asignadas. Retira o reasigna sus funciones primero.'}:null;
-const vinculoFuncion=r=>protegidas.has(r.id)?{codigo:409,mensaje:'La función tiene boletos DEMO de ejemplo y está protegida.'}:null;
+const vinculoFuncion=r=>tieneReservaciones(r.id)?{codigo:409,mensaje:'La función tiene reservaciones registradas y está protegida.'}:protegidas.has(r.id)?{codigo:409,mensaje:'La función tiene boletos DEMO de ejemplo y está protegida.'}:null;
 configurar(rutasSalas,salas,'sala',validarSala,d=>({nombre:d.nombre.trim(),capacidad:80}),r=>r,(r,d)=>typeof d?.nombre==='string'&&d.nombre.trim()!==r.nombre?vinculoSala(r):null,vinculoSala);
 configurar(rutasFunciones,funciones,'funcion',validarFuncion,d=>({peliculaId:d.peliculaId,salaId:d.salaId,fechaISO:d.fechaISO,hora:d.hora}),publicar,vinculoFuncion,vinculoFuncion);
 module.exports={rutasSalas,rutasFunciones};

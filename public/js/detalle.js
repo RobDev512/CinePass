@@ -36,7 +36,32 @@
     $('calificacion-pelicula').hidden = false;
   }
   const imagenTrailer = crear('img'); imagenTrailer.alt = ''; imagenTrailer.src = cartel(pelicula);
-  $('trailer-portada').prepend(imagenTrailer);
+  const portada=$('trailer-portada');portada.prepend(imagenTrailer);
+  // Reproducir únicamente identificadores válidos de YouTube, sin HTML de terceros.
+  let url=null,video=null;
+  try {const u=new URL(pelicula.trailer);if(u.protocol==='https:'&&!u.username&&!u.password){url=u;const h=u.hostname; if(['youtube.com','www.youtube.com','m.youtube.com'].includes(h)&&u.pathname==='/watch')video=u.searchParams.get('v');else if(h==='youtu.be')video=u.pathname.slice(1);else if(['youtube.com','www.youtube.com','www.youtube-nocookie.com'].includes(h)&&u.pathname.startsWith('/embed/'))video=u.pathname.split('/')[2];if(!/^[A-Za-z0-9_-]{11}$/.test(video||''))video=null;}}catch(_){}
+  if(url){
+    const texto=portada.querySelector('.detalle-trailer-texto');texto.replaceChildren();
+    if(video){
+      const b=crear('button','cp-trailer-enlace','▶ Reproducir tráiler');
+      b.type='button';
+      b.addEventListener('click',()=>{
+        const iframe=crear('iframe','cp-trailer-video');
+        iframe.src='https://www.youtube-nocookie.com/embed/'+video+'?autoplay=1&playsinline=1&hl=es&cc_lang_pref=es';
+        iframe.title='Tráiler de '+pelicula.nombre;
+        iframe.referrerPolicy='strict-origin-when-cross-origin';
+        iframe.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+        iframe.allowFullscreen=true;
+        portada.replaceChildren(iframe);
+      });
+      texto.append(b);
+    }else{
+      const enlace=crear('a','cp-trailer-enlace','Ver tráiler en el sitio oficial');
+      enlace.href=url.href;enlace.target='_blank';enlace.rel='noopener noreferrer';texto.append(enlace);
+    }
+    const pie=crear('p','detalle-nota','Material promocional de sus respectivos titulares.');portada.after(pie);
+    if(pelicula.fuente){const f=crear('a','cp-fuente-pelicula','Ficha oficial');f.href=pelicula.fuente;f.target='_blank';f.rel='noopener noreferrer';pie.append(' · ',f);}
+  }
   const recomendaciones = catalogo.peliculas.filter(p => p.id !== id).slice(0,3);
   recomendaciones.forEach(p => {
     const articulo = crear('article','detalle-recomendada');
@@ -47,7 +72,7 @@
     enlace.append(img,texto); articulo.append(enlace); $('recomendaciones').append(articulo);
   });
   const funciones = pelicula.estado === 'Próximamente' ? [] : proveedor.listar(pelicula.id);
-  document.querySelector('.detalle-demo').textContent = window.CinePassCatalogoModo === 'demo' ? 'DATOS DE DEMOSTRACIÓN' : 'CATÁLOGO Y FUNCIONES API · RESERVA DEMO';
+  document.querySelector('.detalle-demo').textContent = window.CinePassCatalogoModo === 'demo' ? 'DATOS DE DEMOSTRACIÓN' : 'CATÁLOGO Y FUNCIONES API · PAGO SIMULADO';
   const fechas = [...new Set(funciones.map(f=>f.fechaISO))];
   let seleccion = funciones.find(f=>f.id===params.get('funcion') && (!params.has('fecha') || params.get('fecha')===f.fechaISO)) || null;
   let fecha = seleccion?.fechaISO || fechas[0] || null;
@@ -58,7 +83,7 @@
     $('seleccionar-asientos').dataset.pelicula = pelicula.id;
     $('seleccionar-asientos').dataset.funcion = seleccion ? seleccion.id : '';
     $('seleccionar-asientos').disabled = !seleccion;
-    $('aviso-asientos').textContent = seleccion ? 'La disponibilidad es simulada; no se apartan asientos reales.' : funciones.length ? 'Selecciona una función para continuar.' : 'No es posible reservar hasta que se programe una función.';
+    $('aviso-asientos').textContent = seleccion ? 'Consulta los asientos disponibles. El pago es simulado.' : funciones.length ? 'Selecciona una función para continuar.' : 'No es posible reservar hasta que se programe una función.';
   }
   function renderFechas() {
     $('fechas').replaceChildren();

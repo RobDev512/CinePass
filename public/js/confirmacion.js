@@ -1,10 +1,12 @@
 /* CinePass | Confirmar reservación.
    Basado en el módulo de Iván Vladimir: resumen, validaciones por campo,
    método de pago simulado y paso a Mis boletos.
-   Los datos se guardan en sessionStorage SOLAMENTE para la demostración.
+   Express valida y guarda en memoria; Pages conserva el DEMO local.
 */
 (async function () {
   'use strict';
+  const usuario=await window.CinePassSesionLista;
+  if(!window.CinePassSesion.demo&&!usuario){window.CinePassSesion.acceso();return;}
   await window.CinePassReservaLista;
   const API = window.CinePassReserva;
   const ctx = API?.leerContexto();
@@ -14,12 +16,17 @@
   if (!ctx) { if(!API) $('error-contexto-mensaje').textContent='No se pudo consultar el catálogo del servidor. Vuelve a Cartelera.'; $('confirmacion-error').hidden=false; return; }
   const volver='asientos.html?'+new URLSearchParams({pelicula:ctx.pelicula.id,funcion:ctx.funcion.id,fecha:ctx.funcion.fechaISO,asientos:ctx.asientos.join(',')});
   $('volver-asientos').href=volver;
-  if (API.choqueDeAsientos(ctx.funcion.id,ctx.asientos)) {
+  let conflicto;
+  try {const ocupados=await API.consultarOcupados(ctx.funcion.id);conflicto=ctx.asientos.some(a=>ocupados.has(a));}
+  catch(error){$('confirmacion-error').hidden=false;$('error-contexto-mensaje').textContent='No se pudo consultar la disponibilidad. '+error.message;return;}
+  if (conflicto) {
     $('confirmacion-error').hidden=false;
-    $('error-contexto-mensaje').textContent='Uno o más asientos no están disponibles en esta demostración.';
+    $('error-contexto-mensaje').textContent='Uno o más asientos no están disponibles para esta función.';
     const enlace=document.createElement('a'); enlace.href=volver; enlace.textContent='Elegir otros asientos'; $('confirmacion-error').querySelector('div').append(enlace);
     return;
   }
+  if(API.modoAPI){document.querySelector('#dialogo-terminos p:nth-of-type(2)').textContent='Los datos se envían a Express para validar la reservación. El nombre se conserva en memoria del servidor; el correo y teléfono se validan, pero no se guardan ni se envían notificaciones. Los boletos se asocian a tu cuenta temporal. No uses datos personales reales.';}
+  if(API.modoAPI&&usuario){$('nombre').value=usuario.nombre;$('correo').value=usuario.correo;$('nombre').readOnly=true;$('correo').readOnly=true;}
   $('confirmacion-contenido').hidden=false;
   /* ---------- Resumen ---------- */
   const peli = ctx.pelicula;
@@ -44,6 +51,7 @@
   /* ---------- Avisos ---------- */
   let temporizador;
   function toast(texto, error) {
+    if(window.CinePassExtras){window.CinePassExtras.notificar(texto,error?'error':'exito');return;}
     const t = $('toast');
     t.textContent = texto;
     t.classList.toggle('error', !!error);
@@ -96,8 +104,10 @@
   $('terminos').addEventListener('change', () => errorCampo('terminos', ''));
 
   /* ---------- Envío ---------- */
-  $('formulario-confirmacion').addEventListener('submit', e => {
+  let enviando=false;
+  $('formulario-confirmacion').addEventListener('submit', async e => {
     e.preventDefault();
+    if(enviando)return;
     const nombre = $('nombre').value.trim().replace(/\s+/g, ' ');
     const correo = $('correo').value.trim();
     const telefono = $('telefono').value.trim();
@@ -112,37 +122,19 @@
     revisar('terminos', $('terminos').checked, 'Debes aceptar los términos y condiciones.');
 
     if (!ctx.asientos.length) { valido = false; toast('No hay asientos seleccionados. Regresa al paso anterior.', true); }
-    if (!valido) { document.querySelector('[aria-invalid="true"]')?.focus(); return; }
-
-    if (API.choqueDeAsientos(ctx.funcion.id, ctx.asientos)) {
-      toast('Esos asientos ya están reservados en esta función. Elige otros.', true);
-      return;
-    }
+    if (!valido) { if(ctx.asientos.length)toast('Revisa los campos señalados antes de confirmar.',true); document.querySelector('[aria-invalid="true"]')?.focus(); return; }
 
     if (!API.leerContexto()) { toast('La función ya no está disponible. Regresa a Cartelera.',true); return; }
-    const reserva = {
-      folio: API.folioNuevo(),
-      peliculaId: peli.id,
-      funcionId: ctx.funcion.id,
-      fechaISO: ctx.funcion.fechaISO,
-      hora: ctx.funcion.hora,
-      sala: ctx.funcion.sala,
-      asientos: ctx.asientos.slice(),
-      precioBoleto: ctx.precio,
-      cliente: nombre,
-      correo,
-      telefono: digitos.slice(-10),
-      metodo,
-      estado: 'confirmada',
-      creadaEn: new Date().toISOString(),
-      ejemplo: false
-    };
-
-    if (!API.guardarReserva(reserva)) {
-      toast('No pudimos guardar la reservación en este navegador.', true);
-      return;
+    const boton=$('formulario-confirmacion').querySelector('[type=submit]');
+    enviando=true;boton.disabled=true;
+    try {
+      const reserva=await API.crearReserva(ctx,nombre,correo,telefono,metodo,$('terminos').checked);
+      const siguiente='mis-boletos.html?folio='+encodeURIComponent(reserva.folio);
+      window.CinePassExtras?.siguiente('Reservación confirmada. Tu boleto de demostración está listo.',siguiente);
+      location.assign(siguiente);
+    } catch(error) {
+      toast('No se confirmó la reservación. '+error.message+' Consulta Mis boletos o regresa a Asientos.',true);
+      enviando=false;boton.disabled=false;
     }
-    e.submitter && (e.submitter.disabled = true);
-    location.assign('mis-boletos.html?folio=' + encodeURIComponent(reserva.folio));
   });
 })();

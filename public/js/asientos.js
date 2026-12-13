@@ -1,4 +1,4 @@
-/* Interacciones de la pantalla original de Lance. Selección DEMO, no bloqueo real. */
+/* Interacciones de la pantalla original de Lance. Consulta API o DEMO estática; la confirmación se valida en Express. */
 (async function(){
   'use strict';
   await window.CinePassReservaLista;
@@ -16,21 +16,28 @@
   for(const id of ['asientos-sala','compra-sala'])$(id).textContent=funcion.sala;
   $('compra-precio').textContent=API.dinero(precio);
   document.title='Asientos · '+pelicula.nombre+' | CinePass';
-  let ocupados=API.asientosOcupados(funcion.id);
+  let ocupados;
+  try { ocupados=await API.consultarOcupados(funcion.id); }
+  catch(error){$('asientos-error').querySelector('p').textContent='No se pudo consultar la disponibilidad. '+error.message;$('asientos-error').hidden=false;return;}
+  if(API.modoAPI){
+    document.querySelector('.asientos-demo').textContent='DISPONIBILIDAD DEL SERVIDOR';
+    document.querySelectorAll('.asientos-nota').forEach(p=>{if(p.textContent.includes('Disponibilidad simulada'))p.textContent='Disponibilidad consultada en Express. La reserva se confirma al finalizar.';if(p.textContent.includes('función de ejemplo'))p.textContent='Elige hasta seis butacas para esta función.';});
+  }
+  let consultando=false, disponible=true;
   const elegidos=new Set((API.validarAsientos(params.get('asientos'))||[]).filter(a=>!ocupados.has(a)));
   const botones=new Map();
   const orden=()=>Array.from(elegidos).sort((a,b)=>a[0].localeCompare(b[0])||Number(a.slice(1))-Number(b.slice(1)));
   function actualizar(aviso){
     const lista=orden();
     for(const [a,b] of botones){
-      b.disabled=ocupados.has(a);b.setAttribute('aria-pressed',String(elegidos.has(a)));
-      b.setAttribute('aria-label','Asiento '+a+', '+(b.disabled?'ocupado':elegidos.has(a)?'seleccionado':'disponible'));
+      b.disabled=ocupados.has(a)||consultando||!disponible;b.setAttribute('aria-pressed',String(elegidos.has(a)));
+      b.setAttribute('aria-label','Asiento '+a+', '+(ocupados.has(a)?'ocupado':consultando||!disponible?'disponibilidad por consultar':elegidos.has(a)?'seleccionado':'disponible'));
     }
     $('compra-asientos').textContent=lista.length?API.listaAsientos(lista):'—';
     $('compra-cantidad').textContent=String(lista.length);
     $('compra-subtotal').textContent=API.dinero(lista.length*precio);
     $('compra-total').textContent=API.dinero(lista.length*precio);
-    $('continuar-confirmacion').disabled=!lista.length;
+    $('continuar-confirmacion').disabled=!lista.length||consultando||!disponible;
     $('limpiar-asientos').disabled=!lista.length;
     $('estado-seleccion').textContent=aviso||(lista.length===6?'Máximo de seis asientos alcanzado.':lista.length+' de 6 asientos seleccionados.');
   }
@@ -42,18 +49,26 @@
       b.addEventListener('click',()=>{
         if(ocupados.has(a))return;
         if(elegidos.has(a))elegidos.delete(a);
-        else if(elegidos.size>=6){actualizar('Puedes seleccionar un máximo de seis asientos.');return;}
+        else if(elegidos.size>=6){actualizar('Puedes seleccionar un máximo de seis asientos.');window.CinePassExtras?.notificar('Puedes seleccionar un máximo de seis asientos.','info',false);return;}
         else elegidos.add(a);
         actualizar();
       });row.append(b);
     }
     $('mapa-asientos').append(row);
   }
-  function refrescar(){ocupados=API.asientosOcupados(funcion.id);let cambio=false;for(const a of elegidos){if(ocupados.has(a)){elegidos.delete(a);cambio=true;}}actualizar(cambio?'Algunos asientos ya están ocupados. Selecciona otros.':undefined);return !cambio;}
+  async function refrescar(){
+    if(consultando)return false;
+    consultando=true;actualizar('Consultando disponibilidad…');
+    let cambio=false,aviso;
+    try{ocupados=await API.consultarOcupados(funcion.id);disponible=true;for(const a of elegidos){if(ocupados.has(a)){elegidos.delete(a);cambio=true;}}if(cambio)aviso='Algunos asientos ya están ocupados. Selecciona otros.';}
+    catch(error){disponible=false;aviso='No se pudo actualizar la disponibilidad. Recarga la página. '+error.message;}
+    finally{consultando=false;actualizar(aviso);if(aviso)window.CinePassExtras?.notificar(aviso,disponible?'info':'error',false);}
+    return disponible&&!cambio;
+  }
   $('limpiar-asientos').addEventListener('click',()=>{elegidos.clear();actualizar();});
-  $('continuar-confirmacion').addEventListener('click',()=>{
-    if(!API.leerFuncion(params)){actualizar('Esta función ya no está disponible. Regresa a Detalle.');return;}
-    if(!refrescar()||!elegidos.size)return;
+  $('continuar-confirmacion').addEventListener('click',async()=>{
+    if(!API.leerFuncion(params)){actualizar('Esta función ya no está disponible. Regresa a Detalle.');window.CinePassExtras?.notificar('Esta función ya no está disponible. Regresa a Detalle.','error',false);return;}
+    if(!await refrescar()||!elegidos.size)return;
     location.assign('confirmacion.html?'+new URLSearchParams({...query,asientos:orden().join(',')}));
   });
   window.addEventListener('pageshow',refrescar);

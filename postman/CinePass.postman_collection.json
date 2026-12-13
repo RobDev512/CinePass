@@ -1,7 +1,7 @@
 {
   "info": {
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Proyecto final de Programación Web. Equipo 5 - Los HTTPepes.",
+    "description": "Colección manual. Primero inicia sesión según el permiso requerido; Postman conserva la cookie. Sustituye :id, :folio, fechas e identificadores manualmente. No ejecutar como lote.",
     "name": "CinePass"
   },
   "item": [
@@ -26,6 +26,133 @@
             }
           ],
           "name": "/api/salud"
+        }
+      ]
+    },
+    {
+      "name": "Usuarios",
+      "item": [
+        {
+          "name": "/api/usuarios/registro",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/usuarios/registro",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Cliente Prueba\",\n  \"correo\": \"cliente@example.test\",\n  \"contrasena\": \"Prueba-local-123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "/api/usuarios/login",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/usuarios/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Sustituir la contraseña antes de enviar; no guardar credenciales reales.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"admin@cinepass.test\",\n  \"contrasena\": \"ESCRIBE_TU_CLAVE_LOCAL\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "/api/usuarios/sesion",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/usuarios/sesion",
+            "header": [],
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "/api/usuarios/logout",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/usuarios/logout",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -63,7 +190,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"sinopsis\": \"Prueba de la API REST.\",\r\n  \"genero\": \"Aventura\",\r\n  \"estado\": \"En cartelera\",\r\n  \"nombre\": \"Prueba Postman\",\r\n  \"precioBoleto\": 80,\r\n  \"clasificacion\": \"B\",\r\n  \"duracion\": 100\r\n}",
+              "raw": "{\n  \"sinopsis\": \"Prueba de la API REST.\",\n  \"genero\": \"Aventura\",\n  \"estado\": \"En cartelera\",\n  \"nombre\": \"Prueba Postman\",\n  \"precioBoleto\": 80,\n  \"clasificacion\": \"B\",\n  \"duracion\": 100\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -115,7 +242,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"sinopsis\": \"Película actualizada desde Postman.\",\r\n  \"genero\": \"Acción\",\r\n  \"estado\": \"En cartelera\",\r\n  \"nombre\": \"Prueba Postman editada\",\r\n  \"precioBoleto\": 95,\r\n  \"clasificacion\": \"B15\",\r\n  \"duracion\": 115\r\n}",
+              "raw": "{\n  \"sinopsis\": \"Película actualizada desde Postman.\",\n  \"genero\": \"Acción\",\n  \"estado\": \"En cartelera\",\n  \"nombre\": \"Prueba Postman editada\",\n  \"precioBoleto\": 95,\n  \"clasificacion\": \"B15\",\n  \"duracion\": 115\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -191,7 +318,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"capacidad\": 80,\r\n  \"nombre\": \"Sala prueba\"\r\n}",
+              "raw": "{\n  \"capacidad\": 80,\n  \"nombre\": \"Sala prueba\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -243,7 +370,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"capacidad\": 80,\r\n  \"nombre\": \"Sala VIP prueba\"\r\n}",
+              "raw": "{\n  \"capacidad\": 80,\n  \"nombre\": \"Sala VIP prueba\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -319,7 +446,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"peliculaId\": \"orbita-9\",\r\n  \"hora\": \"17:00\",\r\n  \"fechaISO\": \"2026-12-26\",\r\n  \"salaId\": \"sala-2\"\r\n}",
+              "raw": "{\n  \"peliculaId\": \"intensamente-2\",\n  \"hora\": \"17:00\",\n  \"fechaISO\": \"2026-12-27\",\n  \"salaId\": \"sala-2\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -371,7 +498,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"peliculaId\": \"orbita-9\",\r\n  \"hora\": \"19:30\",\r\n  \"fechaISO\": \"2026-12-26\",\r\n  \"salaId\": \"sala-2\"\r\n}",
+              "raw": "{\n  \"peliculaId\": \"intensamente-2\",\n  \"hora\": \"19:30\",\n  \"fechaISO\": \"2026-12-27\",\n  \"salaId\": \"sala-2\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -410,6 +537,145 @@
             }
           ],
           "name": "/api/funciones/:id"
+        }
+      ]
+    },
+    {
+      "name": "Reservaciones",
+      "item": [
+        {
+          "name": "/api/reservaciones/disponibilidad/:id",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/reservaciones/disponibilidad/:id",
+            "header": [],
+            "description": "Sustituye :id por el identificador de una función futura."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "/api/reservaciones/mias",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/reservaciones/mias",
+            "header": [],
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "/api/reservaciones/:folio",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/reservaciones/:folio",
+            "header": [],
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "/api/reservaciones",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/reservaciones",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Inicia sesión como cliente y usa ID, fecha y precio de una función futura.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"peliculaId\": \"intensamente-2\",\n  \"funcionId\": \"ESCRIBE_ID_FUNCION\",\n  \"fechaISO\": \"2026-12-27\",\n  \"asientos\": [\n    \"A1\",\n    \"A2\"\n  ],\n  \"precioBoleto\": 90,\n  \"telefono\": \"\",\n  \"terminos\": true,\n  \"metodo\": \"Tarjeta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "/api/reservaciones",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/reservaciones",
+            "header": [],
+            "description": "Iniciar sesión como administrador."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "/api/reservaciones/:folio/cancelacion",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:3000/api/reservaciones/:folio/cancelacion",
+            "header": [],
+            "description": "Iniciar sesión como administrador y usar el folio de prueba."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
         }
       ]
     }

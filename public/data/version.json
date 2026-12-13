@@ -1,7 +1,7 @@
 {
-  "version": "0.8.0",
-  "nombre": "Sistema conectado",
+  "version": "0.9.0",
+  "nombre": "Reservación conectada",
   "estado": "Prototipo funcional",
   "fecha": "2026-12-12",
-  "descripcion": "API REST y CRUD de peliculas, salas y funciones con Express. Catalogo conectado, validaciones y pruebas con Postman. Datos en memoria; reservaciones DEMO."
+  "descripcion": "Catálogo de ocho películas y tráileres, cuentas y roles, disponibilidad y reservaciones mediante Express. Datos en memoria; GitHub Pages en modo DEMO."
 }

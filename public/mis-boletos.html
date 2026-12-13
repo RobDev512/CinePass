@@ -9,7 +9,10 @@
   <link rel="stylesheet" href="css/reserva-flujo.css">
   <link rel="stylesheet" href="css/mis-boletos.css">
   <link rel="stylesheet" href="css/identidad-cinepass.css">
-  <script src="js/version.js" defer></script>
+  <link rel="stylesheet" href="css/extras/movimiento.css">
+    <script src="js/extras/movimiento.js" defer></script>
+    <script src="js/version.js" defer></script>
+    <script src="js/sesion.js" defer></script>
   <script src="js/vendor/qrcode.js" defer></script>
   <script src="js/catalogo-demo.js" defer></script>
   <script src="js/catalogo-api.js" defer></script>
@@ -48,16 +51,16 @@
           <img src="img/logo-cinepass.svg" alt="" width="40" height="40">
           <span>Cine<span class="cp-site-brand-pass">Pass</span></span>
         </a>
-        <span class="cp-site-version" data-version-corta>v0.8.0</span>
+        <span class="cp-site-version" data-version-corta>v0.9.0</span>
       </div>
       <nav class="cp-site-nav" aria-label="Navegación principal">
           <a href="index.html">Inicio</a>
           <a href="cartelera.html">Cartelera</a>
           <a href="mis-boletos.html" class="activo" aria-current="page">Mis boletos</a>
           <a href="admin.html">Administración</a>
-        <span class="cp-site-avatar" role="img" aria-label="Perfil de usuario próximamente" title="Perfil de usuario: próximamente">
+        <a class="cp-site-avatar" href="cuenta.html" aria-label="Mi cuenta" title="Mi cuenta">
           <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.3-4.4 3.5-7 8-7s7.7 2.6 8 7"/></svg>
-        </span>
+        </a>
       </nav>
     </div>
   </header>
@@ -96,7 +99,7 @@
         <div id="detalle-reserva">
           <article class="boleto" aria-label="Boleto digital">
             <div class="boleto-lado">
-              <img id="boleto-cartel" class="boleto-cartel" src="img/boleto-sombras-faro.svg" alt="">
+              <img id="boleto-cartel" class="boleto-cartel" src="img/logo-cinepass.svg" alt="">
               <div class="boleto-marca"><img src="img/logo-cinepass-flujo.svg" alt=""><span>Cine<span class="pass">Pass</span></span></div>
             </div>
 
@@ -133,7 +136,7 @@
 
   <footer class="cp-site-footer">
     <div class="cp-site-footer-inner">
-      <p><strong>CinePass</strong> · <span data-version>v0.8.0 · Sistema conectado</span> · Proyecto final de Programación Web</p>
+      <p><strong>CinePass</strong> · <span data-version>v0.9.0 · Reservación conectada</span> · Proyecto final de Programación Web</p>
       <nav class="cp-site-footer-links" aria-label="Enlaces del proyecto">
         <a href="roadmap.html">Roadmap</a>
         <a href="demo.html">Video conceptual</a>

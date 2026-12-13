@@ -1,0 +1,13 @@
+const express=require('express');
+const {requiereUsuario,requiereAdmin}=require('./usuarios');
+const {reservaciones,disponibilidad,crear,cancelar,publico,propio}=require('../datos/reservaciones');
+const router=express.Router();
+const responder=(res,r,codigo=200)=>res.status(r.codigo||codigo).json(r.codigo?{mensaje:r.mensaje}:r);
+router.use((req,res,next)=>{res.set('Cache-Control','no-store');next();});
+router.get('/disponibilidad/:id',(req,res)=>responder(res,disponibilidad(req.params.id)));
+router.get('/mias',requiereUsuario,(req,res)=>res.json(reservaciones.filter(r=>r.clave===req.usuario.clave).map(propio)));
+router.get('/',requiereAdmin,(req,res)=>res.json(reservaciones.map(publico)));
+router.get('/:folio',requiereUsuario,(req,res)=>{const r=reservaciones.find(r=>r.folio===req.params.folio&&r.clave===req.usuario.clave);return r?res.json(propio(r)):res.status(404).json({mensaje:'Reservación no encontrada.'});});
+router.post('/',requiereUsuario,(req,res)=>responder(res,crear({...req.body,cliente:req.usuario.nombre,correo:req.usuario.correo},req.usuario.clave),201));
+router.put('/:folio/cancelacion',requiereAdmin,(req,res)=>responder(res,cancelar(req.params.folio)));
+module.exports=router;

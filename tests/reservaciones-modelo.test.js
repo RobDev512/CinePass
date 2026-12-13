@@ -1,0 +1,21 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {funciones}=require('../src/datos/programacion');
+const {reservaciones,crear,disponibilidad,cancelar,publico,tieneReservaciones}=require('../src/datos/reservaciones');
+const peliculas=require('../src/datos/peliculas');
+test('Reservaciones: validaciones, importe, ocupación y cancelación',()=>{
+ const f=funciones.find(f=>f.peliculaId==='intensamente-2');const p=peliculas.find(p=>p.id===f.peliculaId);
+ const clave='a'.repeat(64), d={funcionId:f.id,peliculaId:p.id,fechaISO:f.fechaISO,asientos:['A1','A2'],precioBoleto:p.precioBoleto,cliente:'Cliente Prueba',correo:'prueba@example.com',telefono:'',terminos:true,metodo:'Tarjeta'};
+ assert.equal(disponibilidad(f.id).disponibles.length,80);
+ for(const asientos of [[],['A0'],['H11'],['A1','A1'],['A1','A2','A3','A4','A5','A6','A7']])assert.equal(crear({...d,asientos},clave).codigo,400);
+ assert.equal(crear({...d,precioBoleto:1},clave).codigo,409);
+ assert.equal(crear({...d,fechaISO:'2000-01-01'},clave).codigo,409);
+ assert.equal(crear({...d,terminos:false},clave).codigo,400);
+ assert.equal(crear({...d,metodo:'Otro'},clave).codigo,400);
+ const r=crear(d,clave);assert.equal(r.total,2*p.precioBoleto);assert.ok(r.folio);assert.equal(r.clave,undefined);
+ assert.equal(publico(reservaciones[0]).cliente,undefined);assert.equal(reservaciones[0].correo,undefined);
+ assert.equal(crear(d,'b'.repeat(64)).codigo,409);assert.deepEqual(disponibilidad(f.id).ocupados,['A1','A2']);
+ assert.ok(tieneReservaciones(f.id));assert.equal(cancelar(r.folio).estado,'cancelada');assert.equal(cancelar(r.folio).codigo,409);
+ assert.equal(disponibilidad(f.id).disponibles.length,80);assert.equal(crear(d,'b'.repeat(64)).estado,'confirmada');
+ assert.equal(disponibilidad('no-existe').codigo,404);
+});
