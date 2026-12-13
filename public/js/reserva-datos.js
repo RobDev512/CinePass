@@ -7,7 +7,7 @@
      los filtros Activos / Próximos / Historial no muestren fechas vencidas como futuras.
 
    Contrato DEMO con la pantalla de Asientos (Lance):
-   confirmacion.html?pelicula=sombras&funcion=demo-01&fecha=AAAA-MM-DD&asientos=D5,D6
+   confirmacion.html?pelicula=intensamente-2&funcion=ID&fecha=AAAA-MM-DD&asientos=D5,D6
    Nunca pasar nombre, correo ni teléfono por URL.
 */
 window.CinePassReservaLista = (async function () {
@@ -18,19 +18,15 @@ window.CinePassReservaLista = (async function () {
 
   const modoAPI = window.CinePassCatalogoModo === 'api';
   let reservasAPI = [];
-  const CLAVE_RESERVAS = 'cinepass_reservas_v3_claude';
-  const CLAVE_ACTUAL = modoAPI ? 'cinepass_actual_api_v1' : 'cinepass_reserva_actual_v3_claude';
+  const CLAVE_RESERVAS = 'cinepass_reservas_v4_catalogo';
+  const CLAVE_ACTUAL = modoAPI ? 'cinepass_actual_api_v1' : 'cinepass_reserva_actual_v4_catalogo';
   const HOY_DEMO = new Date();
   const proveedor = window.CinePassFuncionesDemo;
   const PELICULAS = Object.freeze(Object.fromEntries(window.CinePassCatalogo.peliculas.map(p => [p.id,Object.freeze({...p,genero:p.generoDetalle||p.genero})])));
   const FUNCIONES = proveedor.porId;
 
   // Reservaciones de ejemplo que se muestran la primera vez (como en el concepto).
-  const SEMILLA = [
-    { folio: 'CP-2026-1148', funcionId: 'demo-01', asientos: ['D5', 'D6'], cliente: 'Alex García (ejemplo)', estado: 'confirmada' },
-    { folio: 'CP-2026-1097', funcionId: 'demo-02', asientos: ['F7', 'F8'], cliente: 'Alex García (ejemplo)', estado: 'confirmada' },
-    { folio: 'CP-2026-0983', funcionId: 'demo-00', asientos: ['C3'], cliente: 'Alex García (ejemplo)', estado: 'usada' }
-  ];
+  const SEMILLA = [];
 
   /* ---------- Formatos ---------- */
   const DIAS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];

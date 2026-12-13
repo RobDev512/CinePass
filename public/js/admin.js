@@ -113,6 +113,7 @@
     $('pelicula-duracion').value=p.duracion;$('pelicula-clasificacion').value=p.clasificacion;
     $('pelicula-estreno').value=p.estreno||'';$('pelicula-precio').value=p.precioBoleto;
     $('pelicula-estado').value=p.estado||'En cartelera';$('pelicula-sinopsis').value=p.sinopsis||'';
+    $('pelicula-cartel').value=p.cartel||'';$('pelicula-trailer').value=p.trailer||'';$('pelicula-destacada').checked=!!p.destacada;
     sincronizarControles();mensaje('Editando '+p.nombre+'. El identificador se conservará.');
     $('pelicula-titulo').focus();
   }
@@ -247,7 +248,7 @@
     const errores=campos.filter(c=>(c.required&&!c.value.trim())||!c.validity.valid);
     campos.forEach(c=>c.setAttribute('aria-invalid',String(errores.includes(c))));
     if(errores.length){mensaje('Completa los campos obligatorios con valores válidos. Revisa duración y precio.',true);errores[0].focus();return;}
-    const datos={nombre:$('pelicula-titulo').value.trim(),genero:$('pelicula-genero').value.trim(),duracion:Number($('pelicula-duracion').value),clasificacion:$('pelicula-clasificacion').value,precioBoleto:Number($('pelicula-precio').value),estado:$('pelicula-estado').value,estreno:$('pelicula-estreno').value||null,sinopsis:$('pelicula-sinopsis').value.trim()};
+    const datos={nombre:$('pelicula-titulo').value.trim(),genero:$('pelicula-genero').value.trim(),duracion:Number($('pelicula-duracion').value),clasificacion:$('pelicula-clasificacion').value,precioBoleto:Number($('pelicula-precio').value),estado:$('pelicula-estado').value,estreno:$('pelicula-estreno').value||null,sinopsis:$('pelicula-sinopsis').value.trim(),cartel:$('pelicula-cartel').value.trim(),trailer:$('pelicula-trailer').value.trim(),destacada:$('pelicula-destacada').checked};
     const id=idEdicion;ocupado=true;repintar();
     try{const p=await peticion(id?'PUT':'POST',id||'',datos);if(!p.id)throw new Error('Respuesta sin identificador.');if(id)peliculas=peliculas.map(x=>x.id===id?p:x);else peliculas.push(p);limpiar();$('buscar-admin').value='';if(!id){orden={col:null,dir:1};pagina=Math.ceil(peliculas.length/porPagina);}mensaje(id?'Película actualizada correctamente.':'Película agregada correctamente.');}
     catch(error){mensaje('No se confirmó el guardado. '+error.message,true);}

@@ -157,3 +157,9 @@ body.pagina-base .enlaces-proyecto a { font-size: 14px; }
 .cp-site-nav .cp-menu-perfil .cp-perfil-salir { color:#ff8997; border-top-color:#34425b; }
 .cp-site-nav .cp-menu-perfil .cp-perfil-accion:focus-visible { outline:2px solid #3fe0b0; outline-offset:1px; }
 .cp-site-nav .cp-menu-perfil .cp-perfil-accion:disabled { opacity:.6; cursor:wait; }
+
+/* Multimedia del catálogo: enlaces oficiales y reproducción opcional de YouTube. */
+.cp-trailer-enlace {display:inline-block; padding:10px 15px; border-radius:8px; border:1px solid #ef3f52; background:#141e31; color:#fff; font:inherit; font-weight:700; text-decoration:none; cursor:pointer; text-align:center; max-width:100%;}
+.cp-trailer-enlace:hover,.cp-trailer-enlace:focus-visible {background:#ef3f52;color:#fff;}
+.cp-trailer-video {position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2;}
+.cp-fuente-pelicula {color:#ff97a1;}

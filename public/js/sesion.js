@@ -61,8 +61,7 @@
       menu.append(encabezado);
       const acciones=document.createElement('div');acciones.className='cp-perfil-acciones';menu.append(acciones);
       if(usuario){
-        acciones.append(enlace('Mi cuenta','cuenta.html'),enlace('Mis boletos','mis-boletos.html'));
-        if(usuario.rol==='admin')acciones.append(enlace('Administración','admin.html'));
+        acciones.append(enlace('Mi cuenta','cuenta.html'));
         const salir=texto('cp-perfil-accion cp-perfil-salir','Cerrar sesión','button');salir.type='button';acciones.append(salir);
         const aviso=texto('cp-perfil-nota','');aviso.setAttribute('role','status');menu.append(aviso);
         salir.addEventListener('click',async()=>{salir.disabled=true;try{await api.peticion('logout',{});sessionStorage.removeItem('cinepass_actual_api_v1');location.replace('index.html');}catch(e){aviso.textContent=e.message;salir.disabled=false;posicionar();}});
@@ -81,6 +80,7 @@
     if(!demo){try{usuario=(await peticion('sesion')).usuario;}catch(error){api.error=error.message;}}
     api.usuario=usuario;
     if(!demo&&usuario?.rol!=='admin')document.querySelectorAll('.cp-site-nav a[href="admin.html"]').forEach(a=>{a.hidden=true;a.style.display='none';});
+    if(!demo&&!usuario)document.querySelectorAll('.cp-site-nav a[href="mis-boletos.html"]').forEach(a=>{a.hidden=true;a.style.display='none';});
     actualizarMenu(usuario);
     return usuario;
   })();

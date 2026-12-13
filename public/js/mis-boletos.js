@@ -174,7 +174,10 @@
     ctx.scale(S, S);
     try { await document.fonts.ready; } catch (_) {}
 
-    const [cartel, logo] = await Promise.all([cargarImagen(pelicula(r).arteBoleto || pelicula(r).cartel || 'img/logo-cinepass.svg'), cargarImagen('img/logo-cinepass-flujo.svg')]);
+    // Los carteles remotos podrían impedir exportar el canvas por CORS.
+    // El boleto descargado conserva todos los datos y utiliza la marca local.
+    const rutaCartel=pelicula(r).arteBoleto||pelicula(r).cartel||'img/logo-cinepass.svg';
+    const [cartel, logo] = await Promise.all([cargarImagen(/^img\//.test(rutaCartel)?rutaCartel:'img/logo-cinepass.svg').catch(()=>cargarImagen('img/logo-cinepass.svg')), cargarImagen('img/logo-cinepass-flujo.svg')]);
 
     // Fondo
     ctx.fillStyle = '#0c1322';

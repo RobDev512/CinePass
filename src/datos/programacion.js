@@ -2,7 +2,7 @@ const peliculas = require('./peliculas');
 const { randomUUID } = require('node:crypto');
 const salas = Array.from({length:7}, (_,i) => ({id:`sala-${i+1}`,nombre:`Sala ${i+1}`,capacidad:80}));
 const funciones = [];
-const protegidas = new Set(['demo-00','demo-01','demo-02']);
+const protegidas = new Set();
 // Fecha del cine (Tepic), independiente de la zona del servidor.
 const zona = 'America/Mazatlan';
 function ahoraLocal() {
@@ -11,12 +11,11 @@ function ahoraLocal() {
 }
 function fechaRelativa(dias) {const f=new Date(ahoraLocal().slice(0,10)+'T12:00:00Z');f.setUTCDate(f.getUTCDate()+dias);return f.toISOString().slice(0,10);}
 function alta(id,peliculaId,fechaISO,hora,salaId){funciones.push({id,peliculaId,fechaISO,hora,salaId});}
-alta('demo-01','sombras',fechaRelativa(2),'19:30','sala-3');
-alta('demo-02','sombras',fechaRelativa(6),'17:10','sala-3');
-alta('demo-00','sombras',fechaRelativa(-4),'20:00','sala-1');
-const salasFijas={'orbita-9':'sala-2','ruta-salvaje':'sala-4','ultima-toma':'sala-6','codigo-eclipse':'sala-7'};
-for(const p of peliculas.filter(p=>p.id!=='sombras')) for(let d=1;d<=3;d++) {
- const fecha=fechaRelativa(d);[['17:10','sala-3'],['19:30','sala-5'],['23:10','sala-1']].forEach(([hora,sala],i)=>alta(`detalle-${p.id}-${fecha}-${i+1}`,p.id,fecha,hora,salasFijas[p.id]||sala));
+// Ocho películas, dos funciones diarias durante tres días: 48 funciones.
+for(const [i,p] of peliculas.entries()) for(let d=1;d<=3;d++) {
+ const fecha=fechaRelativa(d),sala='sala-'+(i%7+1);
+ const horas=i<7?['17:10','23:10']:['14:00','20:15'];
+ horas.forEach((hora,j)=>alta(`detalle-${p.id}-${fecha}-${j+1}`,p.id,fecha,hora,sala));
 }
 const nuevaId= prefijo => `${prefijo}-${randomUUID()}`;
 const normalizar = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase().replace(/\s+/g,' ');

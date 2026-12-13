@@ -1,18 +1,155 @@
-/* CINEPASS · Catálogo único de películas de DEMOSTRACIÓN.
-   Los datos se comparten entre Inicio, Cartelera y el flujo de reserva de Iván.
-   Próximo reemplazo: GET /api/peliculas y GET /api/funciones.
-   Detalle consume esta misma fuente. Sinopsis y precios adicionales son ficticios;
-   la sinopsis de Aventura Pixel procede de Lance. */
-(function () {
+/* Catálogo inicial compartido por Express y la vista estática.
+   Precios, clasificación de prueba y programación ficticios. */
+(function(){
   'use strict';
   const peliculas = [
-    {id:'orbita-9',nombre:'Órbita 9',genero:'Ciencia ficción',duracion:120,clasificacion:'B',posterClase:'poster-uno',simbolo:'✦',lema:'MÁS ALLÁ DE LAS ESTRELLAS',destacada:true,cartel:'img/poster-orbita-9.svg',sinopsis:'Una expedición espacial descubre una señal misteriosa más allá de la órbita conocida y debe decidir hasta dónde está dispuesta a llegar.',precioBoleto:90},
-    {id:'sombras',nombre:'Sombras del Faro',genero:'Misterio',generoDetalle:'Misterio / Suspenso',duracion:105,clasificacion:'B15',posterClase:'poster-dos',simbolo:'◆',lema:'EL MISTERIO TE ESPERA',destacada:true,cartel:'img/poster-sombras-del-faro.svg',arteBoleto:'img/boleto-sombras-faro.svg',calificacion:8.4,votos:2316,sinopsis:'Un pueblo costero, un faro y un oscuro secreto del pasado que sale a la luz.',precioBoleto:90,funcionDemo:'demo-01'},
-    {id:'aventura-pixel',nombre:'Aventura Pixel',genero:'Animación',duracion:95,clasificacion:'A',posterClase:'poster-tres',simbolo:'★',lema:'EL JUEGO APENAS COMIENZA',destacada:true,cartel:'img/poster-aventura-pixel.svg',sinopsis:'La gran aventura de un grupo de amigos pixelados que llega a un mundo desconocido para ellos.',calificacion:8.9,votos:2316,precioBoleto:75},
-    {id:'ruta-salvaje',nombre:'Ruta Salvaje',genero:'Aventura',duracion:112,clasificacion:'B',posterClase:'poster-cuatro',simbolo:'▲',lema:'NADA ESTÁ ESCRITO',cartel:'img/poster-ruta-salvaje.svg',sinopsis:'Un grupo de viajeros se adentra en una ruta desconocida, donde cada decisión pone a prueba su amistad y su capacidad de sobrevivir.',precioBoleto:85},
-    {id:'ultima-toma',nombre:'La Última Toma',genero:'Drama',duracion:108,clasificacion:'B',posterClase:'poster-cinco',simbolo:'◈',lema:'UNA HISTORIA POR CONTAR',cartel:'img/poster-la-ultima-toma.svg',sinopsis:'Una cineasta regresa a su ciudad para terminar una película que la obliga a enfrentar recuerdos y decisiones pendientes.',precioBoleto:85},
-    {id:'codigo-eclipse',nombre:'Código Eclipse',genero:'Acción',duracion:118,clasificacion:'B15',posterClase:'poster-seis',simbolo:'✧',lema:'CADA SEGUNDO CUENTA',cartel:'img/poster-codigo-eclipse.svg',sinopsis:'Un mensaje cifrado desencadena una carrera contra el tiempo para descubrir quién está detrás de un apagón tecnológico.',precioBoleto:95}
-  ];
-  const porId = Object.freeze(Object.fromEntries(peliculas.map(p => [p.id,Object.freeze(p)])));
-  window.CinePassCatalogo = Object.freeze({peliculas:Object.freeze(peliculas),porId});
+  {
+    "id": "intensamente-2",
+    "nombre": "Intensa-Mente 2",
+    "genero": "Animación",
+    "duracion": 96,
+    "clasificacion": "A",
+    "precioBoleto": 90,
+    "cartel": "https://lumiere-a.akamaihd.net/v1/images/image_33cbada0.jpeg?region=0%2C0%2C540%2C810",
+    "trailer": "https://www.youtube.com/watch?v=9bol4Yyx9Gs",
+    "fuente": "https://www.disney.es/peliculas/del-reves-2",
+    "sinopsis": "Riley llega a la adolescencia y sus emociones deben adaptarse a nuevas experiencias.",
+    "destacada": true,
+    "estado": "En cartelera",
+    "estreno": null,
+    "posterClase": "poster-uno",
+    "simbolo": "✦",
+    "lema": "CINEPASS"
+  },
+  {
+    "id": "cuatro-fantasticos",
+    "nombre": "Los Cuatro Fantásticos: Primeros pasos",
+    "genero": "Acción",
+    "duracion": 115,
+    "clasificacion": "B",
+    "precioBoleto": 95,
+    "cartel": "https://lumiere-a.akamaihd.net/v1/images/image_402eff21.jpeg?region=0%2C0%2C540%2C810",
+    "trailer": "https://www.youtube.com/watch?v=big1YWw_TgM",
+    "fuente": "https://www.disney.es/peliculas/los-cuatro-fantasticos-primeros-pasos",
+    "sinopsis": "Una familia de superhéroes debe proteger la Tierra de una amenaza cósmica.",
+    "destacada": true,
+    "estado": "En cartelera",
+    "estreno": null,
+    "posterClase": "poster-uno",
+    "simbolo": "✦",
+    "lema": "CINEPASS"
+  },
+  {
+    "id": "encanto",
+    "nombre": "Encanto",
+    "genero": "Fantasía",
+    "duracion": 102,
+    "clasificacion": "A",
+    "precioBoleto": 85,
+    "cartel": "https://lumiere-a.akamaihd.net/v1/images/image_adf151ff.jpeg?region=0%2C0%2C540%2C810",
+    "trailer": "https://www.youtube.com/watch?v=a95mklAnsuQ",
+    "fuente": "https://www.disney.es/peliculas/encanto",
+    "sinopsis": "Mirabel descubre que la magia que sostiene a su familia está en peligro.",
+    "destacada": true,
+    "estado": "En cartelera",
+    "estreno": null,
+    "posterClase": "poster-uno",
+    "simbolo": "✦",
+    "lema": "CINEPASS"
+  },
+  {
+    "id": "elio",
+    "nombre": "Elio",
+    "genero": "Ciencia ficción",
+    "duracion": 99,
+    "clasificacion": "A",
+    "precioBoleto": 85,
+    "cartel": "https://lumiere-a.akamaihd.net/v1/images/image_49e4e7ce.jpeg?region=0%2C0%2C540%2C810",
+    "trailer": "https://www.youtube.com/watch?v=a0iCIowxyYw",
+    "fuente": "https://www.disney.es/peliculas/elio",
+    "sinopsis": "Un niño fascinado por el espacio es confundido con el representante de la Tierra.",
+    "destacada": false,
+    "estado": "En cartelera",
+    "estreno": null,
+    "posterClase": "poster-uno",
+    "simbolo": "✦",
+    "lema": "CINEPASS"
+  },
+  {
+    "id": "lilo-y-stitch",
+    "nombre": "Lilo y Stitch (2025)",
+    "genero": "Comedia",
+    "duracion": 112,
+    "clasificacion": "A",
+    "precioBoleto": 90,
+    "cartel": "https://lumiere-a.akamaihd.net/v1/images/image_a6ed3fab.jpeg?region=0%2C0%2C540%2C810",
+    "trailer": "https://www.youtube.com/watch?v=9JIyINjMfcc",
+    "fuente": "https://www.disney.es/peliculas/lilo-y-stitch-2025",
+    "sinopsis": "Una niña hawaiana encuentra un inesperado compañero extraterrestre.",
+    "destacada": false,
+    "estado": "En cartelera",
+    "estreno": null,
+    "posterClase": "poster-uno",
+    "simbolo": "✦",
+    "lema": "CINEPASS"
+  },
+  {
+    "id": "luca",
+    "nombre": "Luca",
+    "genero": "Aventura",
+    "duracion": 95,
+    "clasificacion": "A",
+    "precioBoleto": 80,
+    "cartel": "https://lumiere-a.akamaihd.net/v1/images/image_2ff75a5c.jpeg?region=0%2C0%2C540%2C810",
+    "trailer": "https://www.youtube.com/watch?v=3hgACB_fBvQ",
+    "fuente": "https://www.disney.es/peliculas/luca",
+    "sinopsis": "Dos amigos disfrutan el verano italiano mientras esconden su verdadera naturaleza.",
+    "destacada": false,
+    "estado": "En cartelera",
+    "estreno": null,
+    "posterClase": "poster-uno",
+    "simbolo": "✦",
+    "lema": "CINEPASS"
+  },
+  {
+    "id": "soul",
+    "nombre": "Soul",
+    "genero": "Drama",
+    "duracion": 100,
+    "clasificacion": "A",
+    "precioBoleto": 80,
+    "cartel": "https://lumiere-a.akamaihd.net/v1/images/image_220cf15f.jpeg?region=0%2C0%2C540%2C810",
+    "trailer": "https://www.youtube.com/watch?v=3vrYj91NzNg",
+    "fuente": "https://www.disney.es/peliculas/soul",
+    "sinopsis": "Un profesor de jazz emprende un viaje que transforma su idea de vivir.",
+    "destacada": false,
+    "estado": "En cartelera",
+    "estreno": null,
+    "posterClase": "poster-uno",
+    "simbolo": "✦",
+    "lema": "CINEPASS"
+  },
+  {
+    "id": "mufasa",
+    "nombre": "Mufasa: El Rey León",
+    "genero": "Aventura",
+    "duracion": 118,
+    "clasificacion": "A",
+    "precioBoleto": 95,
+    "cartel": "https://lumiere-a.akamaihd.net/v1/images/image_956cb480.jpeg?region=0%2C0%2C540%2C810",
+    "trailer": "https://www.youtube.com/watch?v=jYGUYAaqmlU",
+    "fuente": "https://www.disney.es/peliculas/mufasa-el-rey-leon",
+    "sinopsis": "Un cachorro huérfano inicia una travesía que marcará su destino.",
+    "destacada": false,
+    "estado": "En cartelera",
+    "estreno": null,
+    "posterClase": "poster-uno",
+    "simbolo": "✦",
+    "lema": "CINEPASS"
+  }
+];
+  if(typeof module==='object' && module.exports){module.exports=peliculas;return;}
+  peliculas.forEach(Object.freeze);
+  window.CinePassCatalogo=Object.freeze({peliculas:Object.freeze(peliculas),porId:Object.freeze(Object.fromEntries(peliculas.map(p=>[p.id,p])))});
+  document.addEventListener('error',e=>{if(e.target.tagName==='IMG' && /^https:\/\//i.test(e.target.getAttribute('src')||'')){e.target.src='img/logo-cinepass.svg';}},true);
 })();

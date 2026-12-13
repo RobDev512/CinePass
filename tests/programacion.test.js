@@ -19,7 +19,7 @@ test('CRUD HTTP de salas y funciones con integridad de relaciones',async()=>{
  const peli={nombre:'Prueba programación',genero:'Aventura',duracion:100,clasificacion:'B',precioBoleto:80};
  const creada=await p('POST','/peliculas',peli);assert.equal(creada.codigo,201);
  const pr='/peliculas/'+creada.datos.id;
- const fecha=fs.datos.find(f=>f.peliculaId==='orbita-9').fechaISO;
+ const fecha=fs.datos.find(f=>f.peliculaId==='intensamente-2').fechaISO;
  const d={peliculaId:creada.datos.id,salaId:s.datos.id,fechaISO:fecha,hora:'17:00'};
  assert.equal((await p('POST','/funciones',{...d,salaId:'no-existe'})).codigo,400);
  const f=await p('POST','/funciones',d);assert.equal(f.codigo,201);const fr='/funciones/'+f.datos.id;
@@ -28,7 +28,7 @@ test('CRUD HTTP de salas y funciones con integridad de relaciones',async()=>{
  assert.equal((await p('DELETE',sr)).codigo,409);assert.equal((await p('DELETE',pr)).codigo,409);
  assert.equal((await p('PUT',fr,{...d,hora:'18:00'})).codigo,200);
  assert.equal((await p('GET',fr)).datos.hora,'18:00');
- assert.equal((await p('DELETE','/funciones/demo-01')).codigo,409);
+ assert.equal((await p('DELETE','/funciones/no-existe')).codigo,404);
  assert.equal((await p('DELETE',fr)).codigo,200);assert.equal((await p('GET',fr)).codigo,404);
  assert.equal((await p('DELETE',sr)).codigo,200);assert.equal((await p('GET',sr)).codigo,404);
  assert.equal((await p('DELETE',pr)).codigo,200);

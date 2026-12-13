@@ -7,7 +7,7 @@ test('API HTTP de reservaciones: acceso, conflicto concurrente y cancelación',a
  async function q(m,path,d,headers={}){const r=await fetch(base+path,{method:m,headers:{...headers,...(d===undefined?{}:{'Content-Type':'application/json'})},...(d===undefined?{}:{body:JSON.stringify(d)})});return {codigo:r.status,d:await r.json()};}
  async function entrar(ruta,d){const r=await fetch(base+'/usuarios/'+ruta,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});assert.equal(r.status,ruta==='registro'?201:200);return {Cookie:r.headers.get('set-cookie').split(';')[0]};}
  const a=await entrar('registro',{nombre:'Cliente Uno',correo:'uno@example.test',contrasena:'Prueba-local-123'}),b=await entrar('registro',{nombre:'Cliente Dos',correo:'dos@example.test',contrasena:'Prueba-local-123'}),adm=await entrar('login',{correo:'admin@cinepass.test',contrasena:process.env.CINEPASS_ADMIN_PASSWORD});
- const f=(await q('GET','/funciones')).d.find(f=>f.peliculaId==='orbita-9');const p=(await q('GET','/peliculas/'+f.peliculaId)).d;
+ const f=(await q('GET','/funciones')).d.find(f=>f.peliculaId==='intensamente-2');const p=(await q('GET','/peliculas/'+f.peliculaId)).d;
  const d={funcionId:f.id,peliculaId:p.id,fechaISO:f.fechaISO,asientos:['A1','A2'],precioBoleto:p.precioBoleto,cliente:'Cliente Prueba',correo:'prueba@example.com',telefono:'',terminos:true,metodo:'Tarjeta'};
  assert.equal((await q('POST','/reservaciones',d)).codigo,401);
  assert.equal((await q('GET','/reservaciones')).codigo,401);

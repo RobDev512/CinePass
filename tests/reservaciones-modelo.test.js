@@ -4,7 +4,7 @@ const {funciones}=require('../src/datos/programacion');
 const {reservaciones,crear,disponibilidad,cancelar,publico,tieneReservaciones}=require('../src/datos/reservaciones');
 const peliculas=require('../src/datos/peliculas');
 test('Reservaciones: validaciones, importe, ocupación y cancelación',()=>{
- const f=funciones.find(f=>f.peliculaId==='orbita-9');const p=peliculas.find(p=>p.id===f.peliculaId);
+ const f=funciones.find(f=>f.peliculaId==='intensamente-2');const p=peliculas.find(p=>p.id===f.peliculaId);
  const clave='a'.repeat(64), d={funcionId:f.id,peliculaId:p.id,fechaISO:f.fechaISO,asientos:['A1','A2'],precioBoleto:p.precioBoleto,cliente:'Cliente Prueba',correo:'prueba@example.com',telefono:'',terminos:true,metodo:'Tarjeta'};
  assert.equal(disponibilidad(f.id).disponibles.length,80);
  for(const asientos of [[],['A0'],['H11'],['A1','A1'],['A1','A2','A3','A4','A5','A6','A7']])assert.equal(crear({...d,asientos},clave).codigo,400);

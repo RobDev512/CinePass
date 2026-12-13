@@ -73,6 +73,9 @@
                         <div class="admin-campo"><label for="pelicula-precio">Precio (MXN) <span class="requerido">*</span></label><input type="number" id="pelicula-precio" name="precioBoleto" min="0.01" max="10000" step="0.01" placeholder="Ej. 90" required></div>
                         <div class="admin-campo"><label for="pelicula-estado">Estado</label><select id="pelicula-estado" name="estado"><option>En cartelera</option><option>Próximamente</option></select></div>
                         <div class="admin-campo admin-campo-completo"><label for="pelicula-sinopsis">Sinopsis (opcional)</label><input type="text" id="pelicula-sinopsis" name="sinopsis" maxlength="2000" placeholder="Descripción de la película"></div>
+                        <div class="admin-campo admin-campo-completo"><label for="pelicula-cartel">URL del cartel (HTTPS)</label><input type="url" id="pelicula-cartel" maxlength="2048" placeholder="https://..."></div>
+                        <div class="admin-campo admin-campo-completo"><label for="pelicula-trailer">URL del tráiler oficial (HTTPS)</label><input type="url" id="pelicula-trailer" maxlength="2048" placeholder="https://www.youtube.com/watch?v=..."></div>
+                        <div class="admin-campo admin-campo-completo"><label><input type="checkbox" id="pelicula-destacada" style="width:auto; min-height:0; accent-color:#3fe0b0"> Mostrar en películas destacadas</label></div>
                         <button type="submit" id="admin-guardar" class="admin-boton-guardar admin-campo-completo" disabled>Guardar película</button>
                         <button type="button" id="admin-limpiar" class="admin-boton admin-boton-neutro admin-campo-completo">Limpiar formulario</button>
                     </form>
