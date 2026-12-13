@@ -10,7 +10,13 @@
   const catalogo = await window.CinePassCatalogoListo;
   if (!catalogo || !Array.isArray(catalogo.peliculas)) return;
 
-  const candidatas = catalogo.peliculas.filter(p => p.destacada && p.estado === 'En cartelera' && typeof p.cartel === 'string' && p.cartel.trim());
+  // Priorizar destacadas y completar con el resto de la cartelera, hasta ocho.
+  const MAX_CARTELES = 8;
+  const disponibles = catalogo.peliculas.filter(p => p.estado === 'En cartelera' && typeof p.cartel === 'string' && p.cartel.trim());
+  const candidatas = [
+    ...disponibles.filter(p => p.destacada),
+    ...disponibles.filter(p => !p.destacada)
+  ].slice(0, MAX_CARTELES);
   const entradas = [];
   let actual = 0, reloj = null, pausaManual = false, dentro = false, foco = false;
 
