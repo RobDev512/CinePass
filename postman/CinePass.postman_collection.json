@@ -1,7 +1,7 @@
 {
   "info": {
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Colección manual. Primero inicia sesión según el permiso requerido; Postman conserva la cookie. Sustituye :id, :folio, fechas e identificadores manualmente. No ejecutar como lote.",
+    "description": "Colección manual. Primero inicia sesión según el permiso requerido; Postman conserva la cookie. Sustituye :id, :folio, fechas e identificadores manualmente. No ejecutar como lote. Cambia la variable de colección baseUrl a la URL HTTPS de Vercel (sin barra final) para probar el despliegue; usa credenciales de prueba del entorno correspondiente.",
     "name": "CinePass"
   },
   "item": [
@@ -11,7 +11,7 @@
         {
           "request": {
             "method": "GET",
-            "url": "http://localhost:3000/api/salud",
+            "url": "{{baseUrl}}/api/salud",
             "header": []
           },
           "event": [
@@ -36,7 +36,7 @@
           "name": "/api/usuarios/registro",
           "request": {
             "method": "POST",
-            "url": "http://localhost:3000/api/usuarios/registro",
+            "url": "{{baseUrl}}/api/usuarios/registro",
             "header": [
               {
                 "key": "Content-Type",
@@ -70,7 +70,7 @@
           "name": "/api/usuarios/login",
           "request": {
             "method": "POST",
-            "url": "http://localhost:3000/api/usuarios/login",
+            "url": "{{baseUrl}}/api/usuarios/login",
             "header": [
               {
                 "key": "Content-Type",
@@ -104,7 +104,7 @@
           "name": "/api/usuarios/sesion",
           "request": {
             "method": "GET",
-            "url": "http://localhost:3000/api/usuarios/sesion",
+            "url": "{{baseUrl}}/api/usuarios/sesion",
             "header": [],
             "description": ""
           },
@@ -124,7 +124,7 @@
           "name": "/api/usuarios/logout",
           "request": {
             "method": "POST",
-            "url": "http://localhost:3000/api/usuarios/logout",
+            "url": "{{baseUrl}}/api/usuarios/logout",
             "header": [
               {
                 "key": "Content-Type",
@@ -162,7 +162,7 @@
         {
           "request": {
             "method": "GET",
-            "url": "http://localhost:3000/api/peliculas",
+            "url": "{{baseUrl}}/api/peliculas",
             "header": []
           },
           "event": [
@@ -181,7 +181,7 @@
         {
           "request": {
             "method": "POST",
-            "url": "http://localhost:3000/api/peliculas",
+            "url": "{{baseUrl}}/api/peliculas",
             "header": [
               {
                 "value": "application/json",
@@ -214,7 +214,7 @@
         {
           "request": {
             "method": "GET",
-            "url": "http://localhost:3000/api/peliculas/:id",
+            "url": "{{baseUrl}}/api/peliculas/:id",
             "header": []
           },
           "event": [
@@ -233,7 +233,7 @@
         {
           "request": {
             "method": "PUT",
-            "url": "http://localhost:3000/api/peliculas/:id",
+            "url": "{{baseUrl}}/api/peliculas/:id",
             "header": [
               {
                 "value": "application/json",
@@ -266,7 +266,7 @@
         {
           "request": {
             "method": "DELETE",
-            "url": "http://localhost:3000/api/peliculas/:id",
+            "url": "{{baseUrl}}/api/peliculas/:id",
             "header": []
           },
           "event": [
@@ -290,7 +290,7 @@
         {
           "request": {
             "method": "GET",
-            "url": "http://localhost:3000/api/salas",
+            "url": "{{baseUrl}}/api/salas",
             "header": []
           },
           "event": [
@@ -309,7 +309,7 @@
         {
           "request": {
             "method": "POST",
-            "url": "http://localhost:3000/api/salas",
+            "url": "{{baseUrl}}/api/salas",
             "header": [
               {
                 "value": "application/json",
@@ -342,7 +342,7 @@
         {
           "request": {
             "method": "GET",
-            "url": "http://localhost:3000/api/salas/:id",
+            "url": "{{baseUrl}}/api/salas/:id",
             "header": []
           },
           "event": [
@@ -361,7 +361,7 @@
         {
           "request": {
             "method": "PUT",
-            "url": "http://localhost:3000/api/salas/:id",
+            "url": "{{baseUrl}}/api/salas/:id",
             "header": [
               {
                 "value": "application/json",
@@ -394,7 +394,7 @@
         {
           "request": {
             "method": "DELETE",
-            "url": "http://localhost:3000/api/salas/:id",
+            "url": "{{baseUrl}}/api/salas/:id",
             "header": []
           },
           "event": [
@@ -418,7 +418,7 @@
         {
           "request": {
             "method": "GET",
-            "url": "http://localhost:3000/api/funciones",
+            "url": "{{baseUrl}}/api/funciones",
             "header": []
           },
           "event": [
@@ -437,7 +437,7 @@
         {
           "request": {
             "method": "POST",
-            "url": "http://localhost:3000/api/funciones",
+            "url": "{{baseUrl}}/api/funciones",
             "header": [
               {
                 "value": "application/json",
@@ -470,7 +470,7 @@
         {
           "request": {
             "method": "GET",
-            "url": "http://localhost:3000/api/funciones/:id",
+            "url": "{{baseUrl}}/api/funciones/:id",
             "header": []
           },
           "event": [
@@ -489,7 +489,7 @@
         {
           "request": {
             "method": "PUT",
-            "url": "http://localhost:3000/api/funciones/:id",
+            "url": "{{baseUrl}}/api/funciones/:id",
             "header": [
               {
                 "value": "application/json",
@@ -522,7 +522,7 @@
         {
           "request": {
             "method": "DELETE",
-            "url": "http://localhost:3000/api/funciones/:id",
+            "url": "{{baseUrl}}/api/funciones/:id",
             "header": []
           },
           "event": [
@@ -547,7 +547,7 @@
           "name": "/api/reservaciones/disponibilidad/:id",
           "request": {
             "method": "GET",
-            "url": "http://localhost:3000/api/reservaciones/disponibilidad/:id",
+            "url": "{{baseUrl}}/api/reservaciones/disponibilidad/:id",
             "header": [],
             "description": "Sustituye :id por el identificador de una función futura."
           },
@@ -567,7 +567,7 @@
           "name": "/api/reservaciones/mias",
           "request": {
             "method": "GET",
-            "url": "http://localhost:3000/api/reservaciones/mias",
+            "url": "{{baseUrl}}/api/reservaciones/mias",
             "header": [],
             "description": ""
           },
@@ -587,7 +587,7 @@
           "name": "/api/reservaciones/:folio",
           "request": {
             "method": "GET",
-            "url": "http://localhost:3000/api/reservaciones/:folio",
+            "url": "{{baseUrl}}/api/reservaciones/:folio",
             "header": [],
             "description": ""
           },
@@ -607,7 +607,7 @@
           "name": "/api/reservaciones",
           "request": {
             "method": "POST",
-            "url": "http://localhost:3000/api/reservaciones",
+            "url": "{{baseUrl}}/api/reservaciones",
             "header": [
               {
                 "key": "Content-Type",
@@ -641,7 +641,7 @@
           "name": "/api/reservaciones",
           "request": {
             "method": "GET",
-            "url": "http://localhost:3000/api/reservaciones",
+            "url": "{{baseUrl}}/api/reservaciones",
             "header": [],
             "description": "Iniciar sesión como administrador."
           },
@@ -661,7 +661,7 @@
           "name": "/api/reservaciones/:folio/cancelacion",
           "request": {
             "method": "PUT",
-            "url": "http://localhost:3000/api/reservaciones/:folio/cancelacion",
+            "url": "{{baseUrl}}/api/reservaciones/:folio/cancelacion",
             "header": [],
             "description": "Iniciar sesión como administrador y usar el folio de prueba."
           },
@@ -678,6 +678,13 @@
           ]
         }
       ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
     }
   ]
 }

@@ -101,7 +101,7 @@ Registra una cuenta ficticia desde el icono de perfil. Para Administración, det
 ```powershell
 $env:CINEPASS_ADMIN_EMAIL = 'admin@cinepass.test'
 $env:CINEPASS_ADMIN_PASSWORD = Read-Host 'Contraseña administrativa (8 a 128 caracteres)' -MaskInput
-npm.cmd start
+npm start
 ```
 
 Usa el correo configurado y la contraseña elegida en el formulario de acceso. No guardes credenciales en Git. Consulta [API de reservaciones y cuentas](docs/RESERVACIONES_API.md).
@@ -193,7 +193,7 @@ Los siguientes materiales ayudan a organizar el trabajo y visualizar el resultad
 - **Backend e integración (Robert):** API REST, validación de precios y ocupación, rechazo de duplicados, registro, login, cookies y permisos. Datos y sesiones en memoria.
 - **Cuenta:** pantalla de acceso y registro adicional a los siete módulos originales.
 
-La entrega final deberá demostrar las siete pantallas funcionales (la rúbrica exige cinco o más), HTML semántico, CSS consistente, navegación, JavaScript/DOM y fetch, formularios validados, API REST GET/POST/PUT/DELETE, CRUD desde la interfaz (persistencia duradera por verificar/resolver), colaboración en GitHub y video funcional de 12 a 15 minutos. La lista de control de los diez criterios y sus 100 puntos se encuentra en [ROADMAP.md](public/docs/ROADMAP.md).
+La entrega final deberá demostrar las siete pantallas funcionales (la rúbrica exige cinco o más), HTML semántico, CSS consistente, navegación, JavaScript/DOM y fetch, formularios validados, API REST GET/POST/PUT/DELETE, CRUD desde la interfaz (datos en memoria; persistencia duradera no implementada; confirmar su aceptación si la rúbrica la exige), colaboración en GitHub y video funcional de 12 a 15 minutos. La lista de control de los diez criterios y sus 100 puntos se encuentra en [ROADMAP.md](public/docs/ROADMAP.md).
 
 ### Vista previa en línea
 
@@ -240,7 +240,7 @@ PUT y DELETE mediante Express; las escrituras requieren rol administrador. Las r
 
 Ejecutar desde la raíz del proyecto:
 
-    npm.cmd test
+    npm test
 
 La suite contiene 11 pruebas. También puede ejecutarse con `node --test`.
 
@@ -248,16 +248,28 @@ La suite contiene 11 pruebas. También puede ejecutarse con `node --test`.
 
 Importar postman/CinePass.postman_collection.json.
 
-La colección contiene 26 peticiones en seis carpetas. Inicia sesión con el rol requerido y conserva la cookie en Postman; no uses Runner ni exportes credenciales.
+La colección contiene 26 peticiones en seis carpetas. La variable de colección `baseUrl` apunta por defecto a `http://localhost:3000`; para probar Vercel, cambia su valor por la URL HTTPS del despliegue sin barra final. Inicia sesión con el rol requerido y conserva la cookie en Postman; no uses Runner ni exportes credenciales.
 Los identificadores se introducen manualmente, siguiendo la metodología
 de Filmoteca de la Unidad 5.
+
+## Despliegue de prueba en Vercel
+
+1. Importa el repositorio de GitHub en Vercel y selecciona Express como framework (la configuración `vercel.json` lo declara). Mantén la raíz del repositorio y los valores predeterminados de compilación y salida; no selecciones `public/` como raíz del proyecto.
+2. Configura las variables `CINEPASS_ADMIN_EMAIL` y `CINEPASS_ADMIN_PASSWORD` desde el panel de Vercel para Preview y Production. Usa una contraseña distinta y fuerte para el despliegue público, no la de desarrollo local. Nunca incluyas secretos en Git, Postman exportado o capturas.
+3. Conserva `main` como rama de producción. Prueba primero la rama `feat/estreno-oficial` mediante un Preview, sin fusionar hasta verificar el funcionamiento.
+4. Abre la URL HTTPS del Preview y comprueba Inicio, Cartelera, `/api/salud`, `/api/peliculas` y `/api/funciones`. Después verifica cuentas, reservaciones y CRUD desde la interfaz y Postman. Si el Preview requiere autenticación de Vercel, utiliza el acceso autorizado del proyecto; no publiques credenciales de acceso.
+5. Solo después de completar las verificaciones se publicará la versión 1.0.0.
+
+El punto de entrada es `src/server.js`, que exporta Express. Vercel sirve los recursos de `public/` mediante su infraestructura estática; Express conserva `express.static` para el entorno local. No se requiere una base de datos externa para el alcance de demostración seleccionado por el equipo.
+
+Documentación oficial: https://vercel.com/docs/frameworks/backend/express
 
 ### Limitaciones actuales
 
 - Los datos se almacenan en memoria del servidor.
-- Las modificaciones se pierden al reiniciar Express.
+- Las modificaciones se pierden al reiniciar Express. En Vercel también pueden perderse al reciclar o cambiar de instancia, incluso durante una demostración. No hay coordinación de cuentas, sesiones ni asientos entre instancias. Utiliza únicamente datos ficticios y verifica el flujo en el despliegue real.
 - En Express las reservas y cuentas viven en memoria; sessionStorage se utiliza para el flujo temporal del navegador y la demostración estática, no como fuente de reservas del servidor.
 - Hay autenticación y roles de demostración; no hay pagos reales, recuperación de contraseña ni verificación de correo.
 - GitHub Pages conserva una vista estática de demostración.
-- El despliegue funcional mediante Vercel queda pendiente.
+- Configuración de Vercel preparada; el despliegue funcional y su validación todavía están pendientes.
 
