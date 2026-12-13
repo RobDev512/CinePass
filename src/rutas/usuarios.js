@@ -1,3 +1,4 @@
+const {conDatos}=require('../almacenamiento/ruta');
 const express=require('express');
 const {registrar,autenticar,sesionNueva,sesion,cerrar,seguro,sesionDisponible,duracionSesion,modoSesion}=require('../datos/usuarios');
 const router=express.Router();
@@ -13,8 +14,9 @@ const intentos=new Map();
 function limitar(req,res,next){const ahora=Date.now();for(const [k,v] of intentos)if(v.hasta<=ahora)intentos.delete(k);const ip=req.ip;let i=intentos.get(ip);if(!i){if(intentos.size>=2000)return res.status(429).json({mensaje:'Demasiados intentos. Intenta más tarde.'});i={n:0,hasta:ahora+60000};intentos.set(ip,i);}if(++i.n>20)return res.status(429).json({mensaje:'Demasiados intentos. Intenta en un minuto.'});next();}
 router.use((req,res,next)=>{res.set({'Cache-Control':'private, no-store, max-age=0','CDN-Cache-Control':'no-store','Vercel-CDN-Cache-Control':'no-store'});next();});
 function configurada(req,res,next){if(!sesionDisponible())return res.status(503).json({mensaje:'La autenticación del servidor no está configurada.'});next();}
-router.post('/registro',configurada,limitar,(req,res)=>{const u=registrar(req.body);if(u.codigo)return res.status(u.codigo).json({mensaje:u.mensaje});return iniciar(req,res,u,201);});
-router.post('/login',configurada,limitar,(req,res)=>{const u=autenticar(req.body);return u?iniciar(req,res,u,200):res.status(401).json({mensaje:'Correo o contraseña incorrectos.'});});
+function iniciarGuardado(req,res,u,codigo){return res.alConfirmar?res.status(codigo).alConfirmar(real=>iniciar(req,real,u,codigo)).json(seguro(u)):iniciar(req,res,u,codigo);}
+router.post('/registro',configurada,limitar,conDatos((req,res)=>{const u=registrar(req.body);if(u.codigo)return res.status(u.codigo).json({mensaje:u.mensaje});return iniciarGuardado(req,res,u,201);}));
+router.post('/login',configurada,limitar,conDatos((req,res)=>{const u=autenticar(req.body);return u?iniciarGuardado(req,res,u,200):res.status(401).json({mensaje:'Correo o contraseña incorrectos.'});}));
 router.get('/sesion',(req,res)=>{
  const modo=modoSesion();
  const t=token(req);

@@ -83,7 +83,7 @@
     return cuerpo;
   }
   function estadoConexion() {
-    $('admin-aviso-api').textContent=vistaEstatica?'GitHub Pages: datos DEMO de solo lectura.':apiLista?'Películas, salas y funciones conectadas a Express. Reservaciones protegidas por rol de administrador. Datos en memoria; sin cobros reales.':ocupado?'Consultando la API…':'API no disponible. Verifica Express y actualiza los datos.';
+    $('admin-aviso-api').textContent=vistaEstatica?'GitHub Pages: datos DEMO de solo lectura.':apiLista?'Películas, salas y funciones conectadas a Express. Reservaciones protegidas por rol de administrador. Almacenamiento según el entorno; sin cobros reales.':ocupado?'Consultando la API…':'API no disponible. Verifica Express y actualiza los datos.';
     $('admin-form-ayuda').textContent=modulo==='reservaciones'?(vistaEstatica?'Consulta de reservaciones DEMO.':'Puedes cancelar una reservación confirmada de una función vigente.'):apiLista?'Los cambios se guardan en memoria hasta reiniciar el servidor.':'Vista de solo lectura.';
   }
   function repintar(){actualizarEstadisticas();recientes();render();sincronizarControles();estadoConexion();}

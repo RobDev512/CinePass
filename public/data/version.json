@@ -3,5 +3,5 @@
   "nombre": "Reservación conectada",
   "estado": "Prototipo funcional",
   "fecha": "2026-12-12",
-  "descripcion": "Catálogo de ocho películas y tráileres, cuentas y roles, disponibilidad y reservaciones mediante Express. Datos en memoria; GitHub Pages en modo DEMO."
+  "descripcion": "Catálogo de ocho películas y tráileres, cuentas y roles, disponibilidad y reservaciones mediante Express. Memoria local y Vercel Blob privado; GitHub Pages en modo DEMO."
 }

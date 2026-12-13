@@ -1,6 +1,6 @@
 # CinePass — API de reservaciones y cuentas (v0.9.0 — Reservación conectada)
 
-La aplicación utiliza Node.js, Express y datos en memoria por proceso. El pago y QR son demostrativos. No hay base de datos ni persistencia entre reinicios. No usar datos personales reales. GitHub Pages sigue mostrando el DEMO local, sin cuentas de servidor.
+La aplicación utiliza Node.js, Express, memoria local y un archivo JSON privado persistente en Vercel Blob. El pago y QR son demostrativos. No hay motor de base de datos. No usar datos personales reales. GitHub Pages sigue mostrando el DEMO local, sin cuentas de servidor.
 
 ## Iniciar Express con administrador
 
@@ -12,7 +12,7 @@ $env:CINEPASS_ADMIN_PASSWORD = Read-Host 'Contraseña administrativa (mínimo 8 
 npm start
 ```
 
-Iniciar sesión desde el icono de perfil. No compartir ni guardar contraseñas en Git. La cuenta administrativa se inicializa al iniciar sesión con las credenciales configuradas. Sin una contraseña válida no es posible iniciar sesión como administrador; el correo reservado no se puede registrar como cliente. Para cambiar la contraseña, detener y reiniciar Express con otra configuración. La antigua variable CINEPASS_ADMIN_TOKEN ya no se utiliza.
+Iniciar sesión desde el icono de perfil. No compartir ni guardar contraseñas en Git. La cuenta administrativa se inicializa al iniciar sesión con las credenciales configuradas. Sin una contraseña válida no es posible iniciar sesión como administrador; el correo reservado no se puede registrar como cliente. Para cambiar la contraseña, detener y reiniciar Express con otra configuración (o actualizar la variable en Vercel y redesplegar). Se conserva el identificador administrativo cuando el correo permanece igual. La antigua variable CINEPASS_ADMIN_TOKEN ya no se utiliza.
 
 ## Rutas y permisos
 
@@ -37,16 +37,16 @@ Los boletos pertenecen a la cuenta, no a la pestaña. El servidor toma nombre y 
 
 ## Pruebas
 
-`node --test` debe ejecutar 12 pruebas: cinco de catálogo/programación (incluida la semilla de películas reales), dos de modelo/API de reservaciones, dos del cliente y tres de cuentas/permisos, incluida la verificación de sesiones firmadas entre instancias.
+`node --test` debe ejecutar 15 pruebas: cinco de catálogo/programación (incluida la semilla de películas reales), dos de modelo/API de reservaciones, dos del cliente y tres de cuentas/permisos, incluida la verificación de sesiones firmadas entre instancias, y tres de almacenamiento Blob simulado.
 
 1. Crear una cuenta cliente desde el perfil usando datos ficticios; confirmar una función con dos asientos.
-2. Consultar Mis boletos, cerrar sesión e iniciar con la misma cuenta en otra ventana: debe aparecer el mismo boleto mientras Express no se reinicie.
+2. Consultar Mis boletos, cerrar sesión e iniciar con la misma cuenta en otra ventana: debe aparecer el mismo boleto mientras Express no se reinicie en local; también tras un redespliegue en Vercel dentro del mismo entorno.
 3. Comprobar que un cliente no pueda abrir Administración y que las escrituras directas a la API devuelvan 403. Sin iniciar sesión deben devolver 401.
 4. Iniciar sesión como administrador en otra ventana, cancelar el folio y comprobar el historial del cliente y la disponibilidad de los asientos. No debe aparecer Cancelar en una fila ya cancelada.
 
 La colección Postman actual contiene 26 peticiones en seis carpetas, incluidas cuentas y reservaciones. No ejecutar como lote. Para hacer escrituras manuales, primero iniciar sesión administrativa mediante POST /api/usuarios/login en Postman y conservar la cookie en el mismo host. No guardar contraseñas ni cookies en la colección exportada.
 
-No hay recuperación de contraseña, verificación de correo, almacenamiento duradero ni coordinación entre instancias. El control de acceso se aplica a las operaciones de Express, pero el proyecto no es un servicio comercial. Vercel puede reiniciar o distribuir las solicitudes entre instancias; las cuentas y reservas en memoria no son fiables allí. La firma mantiene una sesión vigente entre instancias, pero un cliente puede no poder volver a iniciar sesión si su cuenta temporal ya no existe; tampoco garantiza recuperar boletos ni evitar duplicados entre procesos. No publicar credenciales reales ni usar la demostración como servicio de venta.
+No hay recuperación de contraseña ni verificación de correo. En Vercel los estados se comparten mediante Blob privado y escrituras condicionales; las cuentas antiguas en memoria no se migran. Los conflictos de escritura devuelven 409 y los errores de almacenamiento 503. Las cookies anteriores al cambio se invalidan: volver a iniciar sesión y recrear las cuentas ficticias. No publicar credenciales reales ni usar la demostración como servicio de venta. Véase [ALMACENAMIENTO.md](ALMACENAMIENTO.md).
 
 ### Diagnóstico de sesión en Vercel
 

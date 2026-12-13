@@ -1,3 +1,4 @@
+const {conDatos}=require('../almacenamiento/ruta');
 const express = require('express');
 const peliculas = require('../datos/peliculas');
 const router = express.Router();
@@ -83,17 +84,17 @@ function generarId(nombre) {
 }
 
 // GET: consulta del catálogo completo.
-router.get('/', (req, res) => res.status(200).json(peliculas));
+router.get('/', conDatos((req, res) => res.status(200).json(peliculas)));
 
 // GET: consulta por identificador.
-router.get('/:id', (req, res) => {
+router.get('/:id', conDatos((req, res) => {
     const pelicula = peliculas.find(p => p.id === req.params.id);
     if (!pelicula) return res.status(404).json({ mensaje: 'Película no encontrada.' });
     res.status(200).json(pelicula);
-});
+}));
 
 // POST: alta de una película.
-router.post('/', (req, res) => {
+router.post('/', conDatos((req, res) => {
     const errores = validar(req.body);
     if (errores.length) return res.status(400).json({ mensaje: 'Datos no válidos.', errores });
     if (existeNombre(req.body.nombre)) return res.status(409).json({ mensaje: 'Ya existe una película con ese nombre.' });
@@ -104,10 +105,10 @@ router.post('/', (req, res) => {
     };
     peliculas.push(pelicula);
     res.location(`/api/peliculas/${pelicula.id}`).status(201).json(pelicula);
-});
+}));
 
 // PUT: actualización de campos básicos; conserva los metadatos del catálogo.
-router.put('/:id', (req, res) => {
+router.put('/:id', conDatos((req, res) => {
     const indice = peliculas.findIndex(p => p.id === req.params.id);
     if (indice === -1) return res.status(404).json({ mensaje: 'Película no encontrada.' });
     const errores = validar(req.body);
@@ -121,15 +122,15 @@ router.put('/:id', (req, res) => {
     if (actualizada.genero !== anterior.genero) delete actualizada.generoDetalle;
     peliculas[indice] = actualizada;
     res.status(200).json(actualizada);
-});
+}));
 
 // DELETE: baja en memoria. Las películas iniciales están protegidas hasta migrar funciones y reservas.
-router.delete('/:id', (req, res) => {
+router.delete('/:id', conDatos((req, res) => {
     const indice = peliculas.findIndex(p => p.id === req.params.id);
     if (indice === -1) return res.status(404).json({ mensaje: 'Película no encontrada.' });
     if (funciones.some(f => f.peliculaId === req.params.id)) return res.status(409).json({mensaje: "La película tiene funciones asignadas."});
     peliculas.splice(indice, 1);
     res.status(200).json({ mensaje: 'Película eliminada.', id: req.params.id });
-});
+}));
 
 module.exports = router;
