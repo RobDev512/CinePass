@@ -1,0 +1,60 @@
+/* CinePass: extra visual del hero. Carteles completos, sin textos ni flechas. */
+.hero-visual.cp-hero-carrusel {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #526079;
+  background: #141e31;
+  box-shadow: 0 20px 40px #00000045;
+}
+.cp-hero-imagenes { position: absolute; inset: 0; overflow: hidden; }
+.cp-hero-respaldo { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); object-fit: contain; }
+.cp-hero-diapositiva {
+  position: absolute; inset: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 540ms ease, visibility 0s linear 540ms;
+}
+.cp-hero-diapositiva.activa { opacity: 1; visibility: visible; transition-delay: 0s; }
+.cp-hero-fondo {
+  position: absolute; width: 100%; height: 100%; object-fit: cover;
+  filter: blur(22px) brightness(.52) saturate(1.14); transform: scale(1.18);
+}
+.cp-hero-cartel {
+  position: relative; width: 100%; height: 100%; min-height: 0;
+  object-fit: contain; padding: 12px 12px 40px; box-sizing: border-box;
+  filter: drop-shadow(0 9px 14px #0009);
+  transform: scale(.98); transition: transform 650ms cubic-bezier(.22,.8,.25,1);
+}
+.cp-hero-diapositiva.activa .cp-hero-cartel { transform: scale(1); }
+.cp-hero-puntos {
+  position: absolute; z-index: 2; bottom: 6px; left: 12px; right: 12px;
+  display: flex; justify-content: center; align-items: center; gap: 3px;
+  overflow-x: auto; padding: 2px 3px; scrollbar-width: thin;
+}
+.cp-hero-puntos[hidden] { display: none; }
+.cp-hero-punto {
+  appearance: none; flex: 0 0 26px; display: grid; place-items: center;
+  width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; cursor: pointer;
+}
+.cp-hero-punto::before {
+  content: ''; width: 8px; height: 8px; border-radius: 50%;
+  background: #a9b6ca; border: 1px solid #ffffff90;
+  box-shadow: 0 1px 5px #000b; transition: transform 200ms, background 200ms;
+}
+.cp-hero-punto[aria-current="true"]::before { background: #ff6572; border-color: #ffb1b8; transform: scale(1.35); }
+.cp-hero-punto:hover::before { background: #fff; }
+.cp-hero-punto:focus-visible { outline: 2px solid #ff9ba4; outline-offset: -2px; }
+@media (max-width: 800px) {
+  .hero-visual.cp-hero-carrusel { max-width: 580px; justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cp-hero-diapositiva, .cp-hero-cartel, .cp-hero-punto::before { transition: none; }
+  .cp-hero-cartel { transform: none; }
+}

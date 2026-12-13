@@ -9,12 +9,14 @@
     <link rel="stylesheet" href="css/identidad-cinepass.css">
     <link rel="stylesheet" href="css/catalogo-demo.css">
     <link rel="stylesheet" href="css/extras/movimiento.css">
+    <link rel="stylesheet" href="css/extras/carrusel-hero.css">
     <script src="js/extras/movimiento.js" defer></script>
     <script src="js/version.js" defer></script>
     <script src="js/sesion.js" defer></script>
     <script src="js/catalogo-demo.js" defer></script>
     <script src="js/catalogo-api.js" defer></script>
     <script src="js/catalogo-paginas.js" defer></script>
+    <script src="js/extras/carrusel-hero.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="img/logo-cinepass.svg">
 </head>
 <body class="pagina-base pagina-inicio">
@@ -53,11 +55,11 @@
                         <a class="boton boton-secundario" href="#como-funciona">¿Cómo funciona?</a>
                     </div>
                 </div>
-                <div class="hero-visual" aria-hidden="true">
-                    <span class="hero-visual-etiqueta">VIVE EL CINE</span>
-                    <span class="hero-visual-icono">✦</span>
-                    <strong>LA MAGIA DEL CINE</strong>
-                    <span class="hero-visual-subtitulo">Una historia en cada función</span>
+                <div class="hero-visual cp-hero-carrusel" id="carrusel-hero" role="region" aria-label="Carteles de películas destacadas">
+                    <div class="cp-hero-imagenes" data-hero-imagenes>
+                        <img class="cp-hero-respaldo" src="img/logo-cinepass.svg" alt="CinePass" width="112" height="112">
+                    </div>
+                    <div class="cp-hero-puntos" data-hero-puntos role="group" aria-label="Seleccionar imagen del carrusel" hidden></div>
                 </div>
             </div>
         </section>
