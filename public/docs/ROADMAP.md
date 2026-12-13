@@ -206,7 +206,7 @@ Las reservas no se editan libremente ni se borran físicamente; la cancelación 
 ---
 
 ## v1.0.0 — Estreno oficial
-**Estado:** En desarrollo  
+**Estado:** Publicada  
 **Responsables:** Todo el equipo  
 **Objetivo:** Entregar CinePass como demostración académica funcional; publicar después de validar la versión final.
 
