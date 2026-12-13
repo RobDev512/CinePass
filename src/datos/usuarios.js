@@ -1,7 +1,9 @@
-// Cuentas y sesiones temporales para la demostración de CinePass.
-const {randomBytes,scryptSync,timingSafeEqual}=require('node:crypto');
+// Cuentas temporales y sesiones locales o firmadas para CinePass.
+const {randomBytes,scryptSync,timingSafeEqual,createHmac}=require('node:crypto');
 const usuarios=new Map(), sesiones=new Map();
 const DURACION=8*60*60*1000;
+const DURACION_FIRMADA=60*60*1000;
+const revocadas=new Map();
 const normalizar=c=>typeof c==='string'?c.trim().toLowerCase():'';
 const correoValido=c=>c.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c);
 const contrasenaValida=p=>typeof p==='string'&&p.length>=8&&p.length<=128;
@@ -36,11 +38,58 @@ function autenticar(d){
  const hash=scryptSync(pass,u?.salt||saltFalso,64);
  return timingSafeEqual(hash,u?.hash||hashFalso)&&u?u:null;
 }
+// El secreto se configura únicamente en el entorno del servidor.
+// En producción no se permite volver silenciosamente a sesiones en memoria.
+function modoSesion(){
+ const valor=process.env.CINEPASS_SESSION_SECRET;
+ if(typeof valor==='string'&&/^[a-fA-F0-9]{64}$/.test(valor))return 'firmada';
+ if(valor!==undefined||process.env.VERCEL==='1'||process.env.NODE_ENV==='production')return 'invalida';
+ return 'local';
+}
+function sesionDisponible(){return modoSesion()!=='invalida';}
+function duracionSesion(){return modoSesion()==='firmada'?DURACION_FIRMADA:DURACION;}
+function firma(cuerpo){return createHmac('sha256',Buffer.from(process.env.CINEPASS_SESSION_SECRET,'hex')).update('cinepass-sesion-v1.'+cuerpo).digest('hex');}
+function limpiarRevocadas(ahora){for(const [id,exp] of revocadas)if(exp<=ahora)revocadas.delete(id);}
+function leerFirmada(token){
+ if(typeof token!=='string'||token.length>2048||!/^[A-Za-z0-9_-]+\.[a-f0-9]{64}$/.test(token))return null;
+ const [cuerpo,mac]=token.split('.');
+ if(!timingSafeEqual(Buffer.from(mac,'hex'),Buffer.from(firma(cuerpo),'hex')))return null;
+ try{
+  const d=JSON.parse(Buffer.from(cuerpo,'base64url').toString('utf8')),ahora=Date.now();
+  if(d.v!==1||!Number.isSafeInteger(d.exp)||d.exp<=ahora||d.exp>ahora+DURACION_FIRMADA||!(/^[a-f0-9]{32}$/.test(d.id))||!(/^[a-f0-9]{64}$/.test(d.clave)))return null;
+  if(typeof d.nombre!=='string'||d.nombre.length<3||d.nombre.length>100||typeof d.correo!=='string'||!correoValido(d.correo)||d.correo!==normalizar(d.correo))return null;
+  if(d.rol==='admin'){
+   if(d.correo!==correoAdmin()||!contrasenaValida(process.env.CINEPASS_ADMIN_PASSWORD))return null;
+  }else if(d.rol!=='cliente'||d.correo===correoAdmin())return null;
+  limpiarRevocadas(ahora);if(revocadas.has(d.id))return null;
+  return d;
+ }catch{return null;}
+}
 function sesionNueva(u){
+ const modo=modoSesion();if(modo==='invalida')return null;
+ if(modo==='firmada'){
+  const d={v:1,...seguro(u),clave:u.clave,id:randomBytes(16).toString('hex'),exp:Date.now()+DURACION_FIRMADA};
+  const cuerpo=Buffer.from(JSON.stringify(d)).toString('base64url');return cuerpo+'.'+firma(cuerpo);
+ }
  const ahora=Date.now();for(const [k,s] of sesiones)if(s.expira<=ahora)sesiones.delete(k);
  if(sesiones.size>=2000)return null;
  const token=randomBytes(32).toString('hex');sesiones.set(token,{u,expira:ahora+DURACION});return token;
 }
-function sesion(token){const s=sesiones.get(token);if(!s)return null;if(s.expira<=Date.now()){sesiones.delete(token);return null;}return s.u;}
-function cerrar(token){sesiones.delete(token);}
-module.exports={registrar,autenticar,sesionNueva,sesion,cerrar,seguro,DURACION};
+function sesion(token){
+ const modo=modoSesion();if(modo==='invalida')return null;
+ if(modo==='firmada'){
+  const d=leerFirmada(token);if(!d)return null;
+  // La clave de cuenta conserva la propiedad de los boletos sin confiar en el navegador.
+  return {nombre:d.nombre,correo:d.correo,rol:d.rol,clave:d.clave};
+ }
+ const s=sesiones.get(token);if(!s)return null;if(s.expira<=Date.now()){sesiones.delete(token);return null;}return s.u;}
+function cerrar(token){
+ if(modoSesion()==='firmada'){
+  const d=leerFirmada(token);if(d){
+   // Revocación de mejor esfuerzo, solo en esta instancia. La cookie se borra siempre.
+   if(revocadas.size>=2000)revocadas.delete(revocadas.keys().next().value);
+   revocadas.set(d.id,d.exp);
+  }
+ }else sesiones.delete(token);
+}
+module.exports={registrar,autenticar,sesionNueva,sesion,cerrar,seguro,DURACION,sesionDisponible,duracionSesion};

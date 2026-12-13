@@ -1,6 +1,6 @@
 # CinePass — API de reservaciones y cuentas (v0.9.0 — Reservación conectada)
 
-La aplicación utiliza Node.js, Express y datos en memoria de un único proceso. El pago y QR son demostrativos. No hay base de datos ni persistencia entre reinicios. No usar datos personales reales. GitHub Pages sigue mostrando el DEMO local, sin cuentas de servidor.
+La aplicación utiliza Node.js, Express y datos en memoria por proceso. El pago y QR son demostrativos. No hay base de datos ni persistencia entre reinicios. No usar datos personales reales. GitHub Pages sigue mostrando el DEMO local, sin cuentas de servidor.
 
 ## Iniciar Express con administrador
 
@@ -31,13 +31,13 @@ Iniciar sesión desde el icono de perfil. No compartir ni guardar contraseñas e
 | GET | /api/peliculas, /api/salas, /api/funciones | Público |
 | POST, PUT, DELETE | /api/peliculas, /api/salas, /api/funciones | Administrador |
 
-Registro recibe nombre, correo y contrasena. Login recibe correo y contrasena. Las contraseñas se protegen mediante scrypt y salt aleatorio. El servidor entrega una cookie de sesión HttpOnly, SameSite=Strict y Secure en producción HTTPS; caduca en ocho horas. No se utilizan los encabezados anteriores X-CinePass-Cliente y X-CinePass-Admin. No se aceptan roles proporcionados por el formulario de registro. Se limita la frecuencia de registro y login por IP para la demostración.
+Registro recibe nombre, correo y contrasena. Login recibe correo y contrasena. Las contraseñas se protegen mediante scrypt y salt aleatorio. El servidor entrega una cookie de sesión HttpOnly, SameSite=Strict y Secure en producción HTTPS; caduca en ocho horas en desarrollo sin secreto, o en una hora cuando se configura la firma. En Vercel es obligatorio configurar `CINEPASS_SESSION_SECRET` (64 caracteres hexadecimales aleatorios), común a las instancias del mismo entorno. El token contiene identidad, rol, identificador interno y expiración, pero no contraseña ni hash; se autentica mediante HMAC-SHA256, no se cifra. Cerrar sesión elimina la cookie y la revoca localmente; no hay revocación global de copias del token. Cambiar el secreto invalida todas las sesiones firmadas. No se utilizan los encabezados anteriores X-CinePass-Cliente y X-CinePass-Admin. No se aceptan roles proporcionados por el formulario de registro. Se limita la frecuencia de registro y login por IP para la demostración.
 
 Los boletos pertenecen a la cuenta, no a la pestaña. El servidor toma nombre y correo de la cuenta; no confía en esos campos del cuerpo de la reservación. Teléfono opcional se valida pero no se guarda; no hay notificaciones. Los folios son aleatorios, más cortos y no sustituyen el control de acceso. La consulta administrativa no expone los datos privados del cliente. Los importes se calculan en Express y se verifica la disponibilidad antes de insertar. Cancelar libera butacas y conserva historial. Las funciones con reservas registradas siguen protegidas de modificación/eliminación.
 
 ## Pruebas
 
-`node --test` debe ejecutar 11 pruebas: cinco de catálogo/programación (incluida la semilla de películas reales), dos de modelo/API de reservaciones, dos del cliente y dos de cuentas/permisos.
+`node --test` debe ejecutar 12 pruebas: cinco de catálogo/programación (incluida la semilla de películas reales), dos de modelo/API de reservaciones, dos del cliente y tres de cuentas/permisos, incluida la verificación de sesiones firmadas entre instancias.
 
 1. Crear una cuenta cliente desde el perfil usando datos ficticios; confirmar una función con dos asientos.
 2. Consultar Mis boletos, cerrar sesión e iniciar con la misma cuenta en otra ventana: debe aparecer el mismo boleto mientras Express no se reinicie.
@@ -46,4 +46,4 @@ Los boletos pertenecen a la cuenta, no a la pestaña. El servidor toma nombre y 
 
 La colección Postman actual contiene 26 peticiones en seis carpetas, incluidas cuentas y reservaciones. No ejecutar como lote. Para hacer escrituras manuales, primero iniciar sesión administrativa mediante POST /api/usuarios/login en Postman y conservar la cookie en el mismo host. No guardar contraseñas ni cookies en la colección exportada.
 
-No hay recuperación de contraseña, verificación de correo, almacenamiento duradero ni coordinación entre instancias. El control de acceso se aplica a las operaciones de Express, pero el proyecto no es un servicio comercial. Vercel puede reiniciar o distribuir las solicitudes entre instancias; las cuentas y reservas en memoria no son fiables allí. No publicar credenciales reales ni usar la demostración como servicio de venta.
+No hay recuperación de contraseña, verificación de correo, almacenamiento duradero ni coordinación entre instancias. El control de acceso se aplica a las operaciones de Express, pero el proyecto no es un servicio comercial. Vercel puede reiniciar o distribuir las solicitudes entre instancias; las cuentas y reservas en memoria no son fiables allí. La firma mantiene una sesión vigente entre instancias, pero un cliente puede no poder volver a iniciar sesión si su cuenta temporal ya no existe; tampoco garantiza recuperar boletos ni evitar duplicados entre procesos. No publicar credenciales reales ni usar la demostración como servicio de venta.
