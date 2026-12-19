@@ -1,14 +1,33 @@
 # Roadmap de CinePass
 
-**Versión de entrega: v1.0.0 — Estreno oficial**  
-**Estado:** Cierre técnico y académico  
-**Actualizado:** 13 de diciembre de 2026
+**Versión vigente: v1.0.0 — Estreno oficial**
+**Estado:** Desarrollo académico finalizado; transición al desarrollo personal.
+**Actualizado:** 19 de diciembre de 2026
 
-CinePass se desarrolla en dos fases. De v0.1.0 a v0.7.0 se integran las siete pantallas, una por hito. De v0.8.0 a v1.0.0 se implementa el sistema funcional y se comprueba la rúbrica. Los hitos anteriores se conservan como historial.
+CinePass nació como proyecto final de Programación Web del Equipo 5, Los HTTPepes, del Instituto Tecnológico de Tepic.
 
-Publicada significa que la interfaz del hito está disponible; no acredita por sí sola el funcionamiento real, la persistencia o el cumplimiento de la rúbrica. Las etapas v0.3.0 y v0.4.0 se publicaron juntas. El progreso actual es de siete de siete interfaces integradas (no el porcentaje de desarrollo total). GitHub Pages sirve el frontend estático; Express permite el recorrido conectado en local y Vercel, con persistencia privada en este último.
+La etapa académica concluyó con la publicación de v1.0.0 y la entrega del proyecto. A partir de esta base, CinePass continúa como proyecto personal mantenido por Robert, conservando el historial y el reconocimiento de las contribuciones originales.
 
-Las etapas alimentan la vista visual de `roadmap.html`. Estados: Publicada, En desarrollo, Planeada y Objetivo.
+## Organización del desarrollo
+
+| Etapa | Bloque | Versiones |
+| --- | --- | --- |
+| Académica | Construcción de interfaces | v0.1.0 a v0.7.0 |
+| Académica | Integración funcional | v0.8.0 a v1.0.0 |
+| Personal | Evolución y consolidación | v1.1.0 a v1.5.0 |
+| Personal | Expansión del ecosistema | v1.6.0 a v2.0.0 |
+
+Estados de los hitos: Publicada, En desarrollo, Planeada y Objetivo.
+
+Las versiones futuras representan una planificación flexible, no compromisos de publicación ni funcionalidades disponibles.
+
+Las correcciones menores podrán publicarse como versiones de parche y registrarse en CHANGELOG.md.
+
+# Etapa I — Desarrollo académico
+
+Estado: Finalizada.
+
+Los hitos siguientes conservan el registro histórico del desarrollo académico, incluyendo sus responsables, objetivos, alcances y limitaciones originales.
 
 ---
 
@@ -222,14 +241,179 @@ Las reservas no se editan libremente ni se borran físicamente; la cancelación 
 
 ### Verificación de entrega
 - [ ] Repetir pruebas y revisión de los cambios de cierre; validar el flujo, CRUD y cancelaciones en Preview.
-- [ ] Integrar a main, verificar Production y publicar la Release v1.0.0.
-- [ ] Entregar video funcional de 12 a 15 minutos con participación de todo el equipo y evidencias de colaboración.
+- [x] Integrar a main, verificar Production y publicar la Release v1.0.0.
+- [x] Entregar el video funcional y las evidencias de colaboración.
 
-La versión queda preparada para publicación. El estado Publicada se registra al integrar la versión; no equivale a una calificación ni a completar el video.
+La versión académica fue publicada como v1.0.0. La presentación y la entrega final se realizaron. El commit de cierre es beed51c. Las verificaciones históricas que no cuentan con confirmación específica conservan su estado original.
 
 ---
 
-## Control de la rúbrica del profesor (100 puntos)
+# Etapa II — Desarrollo personal
+
+Estado: Planificación.
+
+Responsable del mantenimiento: Robert.
+
+Esta etapa conserva la versión académica como referencia histórica y amplía CinePass mediante actualizaciones progresivas.
+
+---
+
+## v1.1.0 — Nueva identidad
+**Estado:** Planeada
+**Responsables:** Robert
+**Objetivo:** Renovar la identidad de CinePass y establecer una experiencia visual coherente para su desarrollo personal.
+
+### Mejoras previstas
+- [ ] Diseñar un nuevo logotipo y favicon, sustituyendo el monograma CP.
+- [ ] Conservar el nombre CinePass y su identidad cinematográfica.
+- [ ] Homologar encabezados, pies de página, componentes y recursos visuales.
+- [ ] Retirar etiquetas DEMO innecesarias sin ocultar funciones simuladas.
+- [ ] Mejorar diseño adaptable, accesibilidad y navegación.
+- [ ] Revisar textos, errores visuales y detalles funcionales.
+- [ ] Actualizar documentación y recursos de identidad.
+
+---
+
+## v1.2.0 — A tu manera
+**Estado:** Planeada
+**Responsables:** Robert
+**Objetivo:** Personalizar la experiencia del usuario.
+
+### Mejoras previstas
+- [ ] Incorporar películas favoritas.
+- [ ] Permitir la edición del perfil.
+- [ ] Incorporar una sección de próximos estrenos.
+- [ ] Implementar reseñas y valoraciones de usuarios.
+- [ ] Sustituir valoraciones ficticias por información verificable.
+- [ ] Permitir cancelaciones de clientes bajo condiciones configuradas.
+
+---
+
+## v1.3.0 — Nuevos cimientos
+**Estado:** Planeada
+**Responsables:** Robert
+**Objetivo:** Fortalecer la arquitectura, persistencia y seguridad del sistema.
+
+### Mejoras previstas
+- [ ] Evaluar PostgreSQL y proveedores compatibles.
+- [ ] Diseñar un modelo relacional y una estrategia de migración.
+- [ ] Migrar progresivamente desde Vercel Blob.
+- [ ] Fortalecer autenticación, sesiones y permisos.
+- [ ] Incorporar recuperación de contraseña y verificación de correo.
+- [ ] Mejorar el control de concurrencia de reservaciones.
+- [ ] Establecer respaldos y procedimientos de recuperación.
+
+---
+
+## v1.4.0 — Tu entrada inteligente
+**Estado:** Planeada
+**Responsables:** Robert
+**Objetivo:** Convertir los boletos digitales en instrumentos verificables de acceso.
+
+### Mejoras previstas
+- [ ] Generar códigos QR verificables.
+- [ ] Implementar validación de boletos desde el servidor.
+- [ ] Incorporar un escáner para personal autorizado.
+- [ ] Prevenir la reutilización de entradas.
+- [ ] Registrar accesos y validaciones.
+- [ ] Incorporar notificaciones de reservación.
+
+---
+
+## v1.5.0 — Control de cabina
+**Estado:** Planeada
+**Responsables:** Robert
+**Objetivo:** Ampliar las herramientas de administración y supervisión.
+
+### Mejoras previstas
+- [ ] Incorporar un panel administrativo avanzado.
+- [ ] Mostrar indicadores de ocupación y reservaciones.
+- [ ] Generar reportes y estadísticas.
+- [ ] Incorporar filtros por periodos.
+- [ ] Ampliar roles y permisos administrativos.
+- [ ] Registrar operaciones administrativas relevantes.
+
+---
+
+## v1.6.0 — Juntos al cine
+**Estado:** Planeada
+**Responsables:** Robert
+**Objetivo:** Facilitar reservaciones grupales y experiencias compartidas.
+
+### Mejoras previstas
+- [ ] Sustituir el límite fijo de seis boletos por una configuración administrativa.
+- [ ] Permitir límites personalizados según las políticas del cine.
+- [ ] Validar los límites y la disponibilidad desde el servidor.
+- [ ] Adaptar la selección de asientos y sus mensajes.
+- [ ] Incorporar reservaciones grupales.
+- [ ] Explorar herramientas para organizar salidas al cine.
+
+---
+
+## v1.7.0 — Más que una película
+**Estado:** Planeada
+**Responsables:** Robert
+**Objetivo:** Ampliar la experiencia cinematográfica con servicios complementarios.
+
+### Mejoras previstas
+- [ ] Incorporar un catálogo de alimentos y bebidas.
+- [ ] Gestionar productos y precios desde Administración.
+- [ ] Incorporar promociones y paquetes.
+- [ ] Integrar pedidos complementarios a las reservaciones.
+- [ ] Evaluar inventario y disponibilidad.
+- [ ] Evaluar servicios adicionales sin comprometer el flujo principal.
+
+---
+
+## v1.8.0 — Cine en tu bolsillo
+**Estado:** Planeada
+**Responsables:** Robert
+**Objetivo:** Mejorar la experiencia móvil e incorporar asistencia inteligente.
+
+### Mejoras previstas
+- [ ] Evaluar e implementar capacidades PWA.
+- [ ] Mejorar la experiencia de instalación móvil.
+- [ ] Incorporar notificaciones compatibles con los dispositivos.
+- [ ] Desarrollar CinePass Assistant.
+- [ ] Explorar recomendaciones según preferencias y presupuesto.
+- [ ] Permitir asistencia para organizar funciones y salidas grupales.
+- [ ] Utilizar únicamente información disponible y verificable.
+
+---
+
+## v1.9.0 — Nuevos horizontes
+**Estado:** Planeada
+**Responsables:** Robert
+**Objetivo:** Expandir CinePass hacia un ecosistema de múltiples establecimientos cinematográficos.
+
+### Mejoras previstas
+- [ ] Incorporar múltiples cines y sucursales.
+- [ ] Permitir mapas de asientos personalizados.
+- [ ] Adaptar la administración a diferentes establecimientos.
+- [ ] Desarrollar CinePass Connect.
+- [ ] Incorporar enlaces a plataformas oficiales de cadenas externas.
+- [ ] Evaluar fuentes autorizadas para comparar funciones y precios.
+- [ ] Evaluar integraciones directas únicamente mediante acuerdos o APIs autorizadas.
+
+---
+
+## v2.0.0 — La gran función
+**Estado:** Objetivo
+**Responsables:** Robert
+**Objetivo:** Consolidar CinePass como un ecosistema cinematográfico integrado.
+
+### Mejoras previstas
+- [ ] Consolidar las funcionalidades desarrolladas durante la serie 1.x.
+- [ ] Revisar arquitectura, rendimiento y escalabilidad.
+- [ ] Realizar una auditoría integral de seguridad y accesibilidad.
+- [ ] Ampliar pruebas automatizadas y documentación.
+- [ ] Revisar la viabilidad de servicios e integraciones externas.
+- [ ] Evaluar pagos reales únicamente si existen condiciones técnicas y operativas adecuadas.
+- [ ] Preparar una publicación estable de la nueva generación de CinePass.
+
+---
+
+## Control histórico de la rúbrica del profesor (100 puntos)
 
 | Criterio | Puntos | Evidencia final a verificar |
 | --- | ---: | --- |
@@ -247,7 +431,13 @@ La versión queda preparada para publicación. El estado Publicada se registra a
 
 ## Mantenimiento del roadmap
 
-- Actualizar la versión por pantalla integrada hasta v0.7.0 y por hito funcional después.
-- Probar cada módulo antes de marcarlo como implementado; no confundir una maqueta DEMO con una función real.
-- Actualizar `public/data/version.json`, `package.json`, `package-lock.json`, README y los indicadores HTML al publicar una nueva versión.
-- El video conceptual no sustituye al video de demostración final.
+- Conservar los hitos académicos y sus responsables originales.
+- Actualizar el estado de cada versión según su avance comprobado.
+- Registrar correcciones menores y versiones de parche en CHANGELOG.md.
+- Utilizar ramas independientes, commits descriptivos y Pull Requests.
+- Ejecutar pruebas antes de marcar una funcionalidad como implementada.
+- No confundir funcionalidades planeadas, simuladas y operativas.
+- Actualizar version.json, package.json, package-lock.json, README e indicadores HTML al publicar una nueva versión.
+- Mantener intacta la etiqueta académica v1.0.0.
+- Revisar la viabilidad técnica de cada integración antes de implementarla.
+- Mantener la planificación flexible, sin establecer fechas de publicación no confirmadas.
