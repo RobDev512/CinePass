@@ -1,8 +1,8 @@
-# CinePass 🎬
+# CinePass
 
-**Versión: v1.0.0 — Estreno oficial** · Demostración académica.
+**Versión vigente: v1.0.0 — Estreno oficial** · Transición al desarrollo personal.
 
-Proyecto final de **Programación Web** — Equipo 5: Los HTTPepes.
+Proyecto personal mantenido por **Robert**, originalmente desarrollado como proyecto final de **Programación Web** por el Equipo 5, Los HTTPepes, del Instituto Tecnológico de Tepic. La versión académica se conserva mediante la etiqueta v1.0.0.
 
 CinePass es una aplicación web para consultar películas, elegir funciones, seleccionar asientos y gestionar reservaciones y boletos digitales. Actualmente se han integrado las siete interfaces previstas: Inicio, Cartelera, Confirmación, Mis boletos, Detalle de película, Selección de asientos y Administración. Con Express, catálogo, salas, funciones, disponibilidad, cuentas y reservaciones se conectan a la API REST. En desarrollo local los datos se conservan en memoria; en Vercel se utiliza un archivo JSON en Blob privado. GitHub Pages ofrece una demostración estática independiente.
 
@@ -132,7 +132,7 @@ Vuelve a ejecutar `npm ci` cuando cambien las dependencias del proyecto.
 
 Para subir cambios al repositorio, pide primero que te agreguen como colaborador y **acepta la invitación**.
 
-Cada integrante debe desarrollar sus tareas en una rama propia, sin modificar directamente `main`. Por ejemplo:
+Las nuevas funcionalidades y correcciones se desarrollan en ramas independientes, sin modificar directamente `main`. Por ejemplo:
 
 ```powershell
 git switch main
@@ -148,13 +148,13 @@ git commit -m "Agregar avances de mi modulo"
 git push -u origin feat/nombre-del-modulo
 ```
 
-En GitHub, crea un **Pull Request** desde tu rama hacia `main` para revisar e integrar el trabajo. Sustituye `nombre-del-modulo` por un nombre descriptivo y distinto al de tus compañeros.
+En GitHub, crea un **Pull Request** desde tu rama hacia `main` para revisar e integrar el trabajo. Sustituye `nombre-del-modulo` por un nombre descriptivo de la actualización.
 
 > **No ejecutes `git init` dentro de la copia clonada**, porque ya es un repositorio Git. Tampoco subas `node_modules`, credenciales ni contraseñas.
 
 ## Versiones y roadmap
 
-CinePass utiliza versiones con nombre. La versión de entrega es **v1.0.0 — Estreno oficial**. Cada versión hasta v0.7.0 representa la integración de una pantalla; las versiones v0.3.0 y v0.4.0 se publicaron juntas. Las versiones v0.8.0 y v0.9.0 incorporaron la API y las reservaciones; v1.0.0 añade el despliegue persistente y el cierre.
+CinePass utiliza versiones con nombre. La versión de cierre académico y base del desarrollo personal es **v1.0.0 — Estreno oficial**. Cada versión hasta v0.7.0 representa la integración de una pantalla; las versiones v0.3.0 y v0.4.0 se publicaron juntas. Las versiones v0.8.0 y v0.9.0 incorporaron la API y las reservaciones; v1.0.0 añade el despliegue persistente y el cierre.
 
 | Versión | Nombre | Alcance | Estado |
 | --- | --- | --- | --- |
@@ -175,7 +175,27 @@ CinePass utiliza versiones con nombre. La versión de entrega es **v1.0.0 — Es
 
 La versión se muestra en las páginas mediante `public/data/version.json`. Cuando se publique una actualización, hay que cambiar ese archivo, `package.json`, `package-lock.json`, los indicadores HTML, el nombre de versión aquí y la etapa correspondiente del roadmap.
 
-## Material de referencia
+
+### Desarrollo personal
+
+| Versión | Nombre | Enfoque |
+| --- | --- | --- |
+| v1.1.0 | Nueva identidad | Identidad visual y experiencia |
+| v1.2.0 | A tu manera | Personalización |
+| v1.3.0 | Nuevos cimientos | Arquitectura y persistencia |
+| v1.4.0 | Tu entrada inteligente | Boletos verificables |
+| v1.5.0 | Control de cabina | Administración avanzada |
+| v1.6.0 | Juntos al cine | Reservaciones grupales |
+| v1.7.0 | Más que una película | Servicios complementarios |
+| v1.8.0 | Cine en tu bolsillo | PWA y CinePass Assistant |
+| v1.9.0 | Nuevos horizontes | Múltiples cines y CinePass Connect |
+| v2.0.0 | La gran función | Consolidación del ecosistema |
+
+Las versiones futuras son propuestas sujetas a revisión técnica.
+
+Consulta el [CHANGELOG](CHANGELOG.md) para conocer los cambios realizados y el [ROADMAP](public/docs/ROADMAP.md) para consultar la planificación.
+
+## Material de referencia histórico
 
 Los siguientes materiales ayudan a organizar el trabajo y visualizar el resultado esperado:
 
@@ -193,7 +213,7 @@ Los siguientes materiales ayudan a organizar el trabajo y visualizar el resultad
 - **Backend e integración (Robert):** API REST, validación de precios y ocupación, rechazo de duplicados, registro, login, cookies y permisos. Datos en memoria local o Blob privado en Vercel; sesiones locales o firmadas según el entorno.
 - **Cuenta:** pantalla de acceso y registro adicional a los siete módulos originales.
 
-La entrega final deberá demostrar las siete pantallas funcionales (la rúbrica exige cinco o más), HTML semántico, CSS consistente, navegación, JavaScript/DOM y fetch, formularios validados, API REST GET/POST/PUT/DELETE, CRUD desde la interfaz (persistencia en JSON privado en Vercel, comprobada en Preview), colaboración en GitHub y video funcional de 12 a 15 minutos. La lista de control de los diez criterios y sus 100 puntos se encuentra en [ROADMAP.md](public/docs/ROADMAP.md).
+La rúbrica de la entrega académica contempló las siete pantallas funcionales (la rúbrica exige cinco o más), HTML semántico, CSS consistente, navegación, JavaScript/DOM y fetch, formularios validados, API REST GET/POST/PUT/DELETE, CRUD desde la interfaz (persistencia en JSON privado en Vercel, comprobada en Preview), colaboración en GitHub y video funcional de 12 a 15 minutos. La lista de control de los diez criterios y sus 100 puntos se encuentra en [ROADMAP.md](public/docs/ROADMAP.md).
 
 ### Aplicación en línea
 
@@ -259,9 +279,9 @@ de Filmoteca de la Unidad 5.
 2. Configura las variables `CINEPASS_ADMIN_EMAIL`, `CINEPASS_ADMIN_PASSWORD` y `CINEPASS_SESSION_SECRET` desde el panel de Vercel para Preview y Production. Usa una contraseña distinta y fuerte para el despliegue público, no la de desarrollo local. Nunca incluyas secretos en Git, Postman exportado o capturas.
    Genera un secreto independiente de 32 bytes (`node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`) y guarda los 64 caracteres hexadecimales en `CINEPASS_SESSION_SECRET`. El mismo secreto debe estar disponible en todas las instancias del entorno. No lo compartas.
    Conecta el almacén privado `cinepass-storage` con el token `BLOB_READ_WRITE_TOKEN` para Preview y Production. Mantén disponibles las variables de sistema `VERCEL` y `VERCEL_ENV`. No descargues el token al entorno local si quieres usar la memoria.
-3. Conserva `main` como rama de producción. Prueba primero la rama `feat/estreno-oficial` mediante un Preview, sin fusionar hasta verificar el funcionamiento.
+3. Conserva `main` como rama de producción. Prueba cada rama de actualización mediante un Preview, sin fusionar hasta verificar el funcionamiento.
 4. Abre la URL HTTPS del Preview y comprueba Inicio, Cartelera, `/api/salud`, `/api/peliculas` y `/api/funciones`. Después verifica cuentas, reservaciones y CRUD desde la interfaz y Postman. Si el Preview requiere autenticación de Vercel, utiliza el acceso autorizado del proyecto; no publiques credenciales de acceso.
-5. Fusiona el Pull Request a `main` cuando las verificaciones de Preview estén completas. Comprueba Production con sus propios datos y después publica la Release v1.0.0.
+5. Fusiona el Pull Request a `main` cuando las verificaciones de Preview estén completas. Comprueba Production con sus propios datos y publica la Release correspondiente cuando se trate de una nueva versión.
 
 El punto de entrada es `src/server.js`, que exporta Express. Vercel sirve los recursos de `public/` mediante su infraestructura estática; Express conserva `express.static` para el entorno local. No se requiere una base de datos externa para el alcance de demostración seleccionado por el equipo.
 
@@ -279,7 +299,7 @@ Documentación oficial: https://vercel.com/docs/frameworks/backend/express
 - Persistencia verificada en Preview: los boletos se consultaron inmediatamente y se conservaron tras un redespliegue (comprobación manual del equipo). Production se valida de forma independiente. Consulta [ALMACENAMIENTO.md](docs/ALMACENAMIENTO.md).
 
 
-## Documentación de entrega
+## Documentación técnica e histórica
 
 - [Cierre v1.0.0 y rúbrica](docs/CIERRE_V1.0.0.md): evidencias, pruebas y publicación.
 - [Manual de usuario](docs/MANUAL_USUARIO.md): recorridos del cliente y administrador.

@@ -64,3 +64,47 @@
 
     .etapa-encabezado h2 { font-size: 18px; }
 }
+
+
+/* Transicion al desarrollo personal */
+
+.roadmap-filtros-etapa {
+    margin-bottom: 14px;
+}
+
+.etapa-roadmap[data-fase="personal"] {
+    border-left: 3px solid #8b7cf6;
+}
+
+.roadmap-expandir {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 14px;
+    padding: 9px 15px;
+    border: 1px solid #75efd0;
+    border-radius: 8px;
+    background: transparent;
+    color: #75efd0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.roadmap-expandir:hover {
+    background: #75efd01a;
+}
+
+.roadmap-expandir:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+.etapa-lista li[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .roadmap-expandir {
+        width: 100%;
+    }
+}

@@ -16,7 +16,7 @@ async function iniciarRoadmap() {
     if (!listado || !canvas || !esquema) return;
 
     let etapas = [];
-    let filtro = "todas";
+    let filtro = "todas"; let filtroEtapa = "todas";
     let cuadroSolicitado = false;
 
     try {
@@ -41,13 +41,20 @@ async function iniciarRoadmap() {
     function mostrarEtapas() {
         listado.replaceChildren();
         const visibles = etapas.filter(function (etapa) {
-            return filtro === "todas" || etapa.estado === filtro;
+            return (filtro === "todas" || etapa.estado === filtro) && (filtroEtapa === "todas" || etapa.fase === filtroEtapa);
         });
+
+        if (!visibles.length) {
+            const mensaje = document.createElement("p");
+            mensaje.className = "info-aviso";
+            mensaje.textContent = "No hay versiones que coincidan con los filtros seleccionados.";
+            listado.appendChild(mensaje);
+        }
 
         visibles.forEach(function (etapa) {
             const tarjeta = document.createElement("article");
             tarjeta.className = "etapa-roadmap";
-            tarjeta.dataset.estado = etapa.estado;
+            tarjeta.dataset.estado = etapa.estado; tarjeta.dataset.fase = etapa.fase;
             tarjeta.dataset.paso = String(etapas.indexOf(etapa) + 1);
 
             const fila = document.createElement("div");
@@ -71,19 +78,57 @@ async function iniciarRoadmap() {
 
             const lista = document.createElement("ul");
             lista.className = "etapa-lista";
-            etapa.tareas.slice(0, 6).forEach(function (tarea) {
+            etapa.tareas.forEach(function (tarea, indice) {
                 const elemento = document.createElement("li");
                 elemento.textContent = (tarea.hecha ? "✓ " : "○ ") + tarea.texto;
                 if (tarea.hecha) elemento.className = "tarea-hecha";
-                lista.appendChild(elemento);
+                if (indice >= 6) elemento.hidden = true; lista.appendChild(elemento);
             });
 
             tarjeta.append(fila, objetivo, responsables, lista);
+
+            if (etapa.tareas.length > 6) {
+                const boton = document.createElement("button");
+                boton.type = "button";
+                boton.className = "roadmap-expandir";
+                boton.setAttribute("aria-expanded", "false");
+                lista.id = "tareas-" + etapa.version.replace(/\./g, "-");
+                boton.setAttribute("aria-controls", lista.id);
+                boton.textContent = "Ver todas las tareas (" + etapa.tareas.length + ")";
+
+                boton.addEventListener("click", function () {
+                    const expandido = boton.getAttribute("aria-expanded") === "true";
+                    Array.from(lista.children).forEach(function (elemento, indice) {
+                        elemento.hidden = expandido && indice >= 6;
+                    });
+                    boton.setAttribute("aria-expanded", String(!expandido));
+                    boton.textContent = expandido
+                        ? "Ver todas las tareas (" + etapa.tareas.length + ")"
+                        : "Mostrar menos";
+                    solicitarDibujo();
+                });
+
+                tarjeta.appendChild(boton);
+            }
             listado.appendChild(tarjeta);
         });
 
         solicitarDibujo();
     }
+
+    document.querySelectorAll("[data-filtro-etapa]").forEach(function (boton) {
+        boton.addEventListener("click", function () {
+            filtroEtapa = boton.dataset.filtroEtapa;
+
+            document.querySelectorAll("[data-filtro-etapa]").forEach(function (elemento) {
+                const activo = elemento === boton;
+                elemento.classList.toggle("seleccionado", activo);
+                elemento.setAttribute("aria-pressed", String(activo));
+            });
+
+            mostrarEtapas();
+        });
+    });
 
     document.querySelectorAll("[data-filtro-roadmap]").forEach(function (boton) {
         boton.addEventListener("click", function () {
@@ -222,7 +267,7 @@ function interpretarRoadmap(markdown) {
             }
         });
         etapas.push({
-            version: secciones[i],
+            version: secciones[i], fase: (/^v0\./.test(secciones[i]) || secciones[i] === "v1.0.0") ? "academica" : "personal",
             nombre: secciones[i + 1],
             estado: obtener("Estado"),
             responsables: obtener("Responsables"),

@@ -31,14 +31,19 @@
   </header>
 <main>
 <section class="info-hero"><div class="contenedor">
-<p class="etiqueta">BITÁCORA DE PRODUCCIÓN · ESTRENO OFICIAL</p><h1>El camino hacia el <span>gran estreno.</span></h1>
-<p>Consulta la evolución de CinePass, desde las primeras interfaces hasta la versión de entrega. Las comprobaciones académicas se documentan por separado.</p>
-<div class="info-metadatos"><span data-version>v1.0.0 · Estreno oficial</span><span>Demostración académica</span><span id="resumen-roadmap">Cargando progreso…</span></div>
+<p class="etiqueta">BITÁCORA DE PRODUCCIÓN · EVOLUCIÓN DE CINEPASS</p><h1>Una historia que <span>sigue creciendo.</span></h1>
+<p>Explora la historia de CinePass, desde su origen académico hasta las próximas etapas de su desarrollo personal.</p>
+<div class="info-metadatos"><span data-version>v1.0.0 · Estreno oficial</span><span>Transición al desarrollo personal</span><span id="resumen-roadmap">Cargando progreso…</span></div>
 <div class="info-acciones"><a class="boton" href="cartelera.html">Explorar cartelera</a><a class="boton boton-secundario" href="demo.html">Ver demo conceptual</a></div>
 </div></section>
 <section class="contenedor seccion" aria-labelledby="titulo-roadmap">
 <p class="etiqueta">EVOLUCIÓN DE CINEPASS</p><h2 id="titulo-roadmap">Roadmap por versiones</h2>
-<p class="descripcion">La información proviene de ROADMAP.md. Filtra las etapas y consulta sus responsables.</p>
+<p class="descripcion">Consulta las versiones académicas y personales, filtra su estado y explora las tareas de cada actualización.</p>
+<div class="roadmap-filtros roadmap-filtros-etapa" role="group" aria-label="Filtrar etapa de desarrollo">
+<button type="button" data-filtro-etapa="todas" class="seleccionado" aria-pressed="true">Todas las etapas</button>
+<button type="button" data-filtro-etapa="academica" aria-pressed="false">Desarrollo académico</button>
+<button type="button" data-filtro-etapa="personal" aria-pressed="false">Desarrollo personal</button>
+</div>
 <div class="roadmap-filtros" role="group" aria-label="Filtrar versiones">
 <button data-filtro-roadmap="todas" class="seleccionado" aria-pressed="true">Todas</button>
 <button data-filtro-roadmap="Publicada" aria-pressed="false">Publicadas</button>
@@ -48,13 +53,13 @@
 </div>
 <p id="aviso-roadmap" class="info-aviso">Cargando ROADMAP.md...</p>
 <div class="roadmap-esquema" id="diagrama-roadmap"><canvas id="lienzo-roadmap" aria-hidden="true"></canvas><div class="roadmap-listado" id="etapas-roadmap" aria-live="polite"></div></div>
-<div class="info-panel"><h2>Documentación del equipo</h2>
+<div class="info-panel"><h2>Documentación e historial</h2>
 <p class="descripcion">Al actualizar el Markdown, este mapa reflejará los cambios en la siguiente publicación.</p>
 <div class="info-enlaces"><a href="docs/ROADMAP.md">Leer ROADMAP.md</a><a href="https://github.com/RobDev512/CinePass/blob/main/docs/Guia_Equipo_CinePass.pdf">Guía del equipo (PDF)</a><a href="https://github.com/RobDev512/CinePass">Repositorio GitHub</a></div></div>
 </section></main>
 <footer class="cp-site-footer">
     <div class="cp-site-footer-inner">
-      <p><strong>CinePass</strong> · <span data-version>v1.0.0 · Estreno oficial</span> · Proyecto final de Programación Web</p>
+      <p><strong>CinePass</strong> · <span data-version>v1.0.0 · Estreno oficial</span> · Proyecto de origen académico en evolución personal</p>
       <nav class="cp-site-footer-links" aria-label="Enlaces del proyecto">
         <a href="roadmap.html">Roadmap</a>
         <a href="demo.html">Video conceptual</a>
